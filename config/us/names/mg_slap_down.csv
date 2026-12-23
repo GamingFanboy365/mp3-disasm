@@ -1,0 +1,31 @@
+address,name,status,note
+80106290,state_set,solid,stores the main state byte
+80106534,angle_step_toward,solid,fixed step; no reference found
+801066A4,background_create,solid,garden picture object
+801066E4,player_textures_free,solid,hand pictures and animations of four players
+80106780,com_update,solid,presses A with chances by level
+80106900,player_update,solid,slap; hit test; result by main state
+80107858,player_init,solid,character; hand; box and drum models
+80107DCC,players_create,solid,four players in random places
+80107FDC,table_set_flower,solid,swaps the middle picture of the table
+80108064,table_textures_free,solid,five pictures and the animation
+801080D0,spare_texture_free,inferred,frees one file and animation; no reference found
+801080FC,table_update,solid,cycles the flowers; stops on the asked one
+8010820C,table_init,solid,table model with five flowers
+80108340,table_create,solid,one object
+80108380,panel_set_picture,solid,swaps the picture of one panel
+80108420,panels_textures_free,solid,six pictures and nine animations
+801084BC,panel_update,solid,shows random flowers and question marks
+80108BAC,panel_init,solid,panel model at one of nine places
+80108E44,panels_create,solid,nine panels in random order
+80108FE4,rank_sign_update,solid,hand and place sprite grow at the end of a round
+8010924C,rank_sign_init,solid,hand frame and four place sprites
+80109640,rank_signs_create,solid,four objects
+801096E4,round_rank,solid,orders the players by slap time
+801099C0,result_rank,solid,compares the totals and stores win or lose
+80109E14,exit_scene,solid,frees all pictures and returns
+80109EE8,main_update,solid,ten state switch
+8010A2B8,main_init,solid,creates every object group; clears the state
+8010A550,scene_init,solid,the real start code; the entry only calls it
+80106608,background_init,solid,same code as mg_stacked_deck 8010669C with other constants
+80109D54,camera_init,solid,same code as mg_stacked_deck 8010E590 with other constants

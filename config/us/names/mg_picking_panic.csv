@@ -1,0 +1,13 @@
+address,name,status,note
+80105D3C,game_state_init,solid,clears state and sorts players into teams
+80106020,scene_main,solid,jump table by scene state
+8010664C,stage_init,solid,loads tree flower and monkey models and ten sprites
+80106E84,split_update,solid,widens the half of the winning team
+80107A48,backdrop_draw,solid,display list of the background tiles for both halves
+80109C00,frame_draw,solid,callback that draws the border and score parts
+8010B11C,model_motion_time_set,solid,writes the time field of the motion data
+8010B1C0,player_three_init,solid,third player with the update of the second team
+8010B220,player_init,solid,loads the character with motions by index
+8010B8D0,first_team_update,solid,team_update with 0
+8010B8EC,second_team_update,solid,team_update with 1
+8010B908,team_update,solid,swing catch and drop of both members

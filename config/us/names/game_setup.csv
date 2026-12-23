@@ -1,0 +1,121 @@
+address,name,status,note
+80105C4C,scene_exit_watch,solid,rumble while the lift leaves; waits for the end flag and fades out
+80105DB4,scene_exit_go,solid,after the fade shuts windows down and changes scene
+80105E90,scene_props_load_until_end,solid,scene_props_load for a table that ends with -1; nothing calls it
+80105F7C,scene_prop_place,solid,position and rotation of a model from its table row
+80106030,scene_props_load,solid,loads models from a table and places them
+80106260,camera_preset_set,solid,copies target angles distance and field of view from a table row
+80106320,camera_update,solid,builds eye target and up from angles and distance
+801068F4,camera_path_play,solid,moves the camera along spline key points
+80106DF8,controllers_init,solid,maps connected pads to the four player slots
+80106FC0,shaft_piece_random_place,inferred,random angle and height for a passing model
+801070FC,shaft_update,inferred,moves the ring and piece models past the lift and wraps them
+80107428,shaft_create,inferred,loads the repeating models that pass by the lift
+801077E0,royal_step_player_count,solid,runs chooser 1 (message 1503h)
+80107840,royal_step_characters,solid,runs chooser 2 then lets the figures appear
+80107964,royal_step_skill,solid,runs chooser 3 if computer players take part
+80107A58,royal_step_handicap,solid,chooser 6 (yes or no) and then 4 (stars)
+80107B8C,royal_step_board,solid,runs chooser 8 with the figures hidden
+80107CF4,royal_step_turns,solid,runs chooser 5
+80107D84,royal_step_minigames,solid,runs chooser 13 (normal or easy mini-games)
+80107E48,royal_step_bonus,solid,runs chooser 7 (bonus stars)
+80107ECC,royal_step_confirm,solid,question 152Dh; -2 starts the game
+80107F88,camera_music_start,solid,starts song 9 at frame 31h of the camera path
+80107FB4,royal_setup_process,solid,Battle Royal setup: intro then the step table 80119434
+80108464,duel_step_player_count,solid,runs chooser 9 (message 2403h)
+801084C4,duel_step_characters,solid,runs chooser 2 for two figures
+801085D4,duel_step_skill,solid,runs chooser 3 if a computer player takes part
+801086C8,duel_step_handicap,solid,chooser 11 (yes or no) and then 10
+801087F4,duel_step_board,solid,runs chooser 8
+801088A8,duel_step_turns,solid,runs chooser 5
+80108938,duel_step_minigames,solid,runs chooser 13
+801089FC,duel_step_confirm,solid,question 241Bh; -2 starts the game
+80108AB8,duel_setup_process,solid,Duel setup: intro then the step table 80119458
+80108F74,story_players_set,solid,board turns opponents and handicaps from the story stage
+80109218,story_royal_setup_process,solid,messages 1A00h on; shows the opponents and asks to start
+80109868,story_duel_setup_process,solid,messages 2900h on; shows the opponent and asks to start
+80109EA0,minigame_step_intro,solid,messages 4900h and 4902h
+80109F04,minigame_story_step_intro,solid,messages 4A00h and 4A02h with the character name
+80109F7C,minigame_story_step_characters,solid,chooser 2 for the three computer players
+8010A10C,minigame_story_step_skill,solid,runs chooser 3
+8010A204,minigame_step_confirm,solid,question 4919h
+8010A2B0,minigame_story_step_confirm,solid,question 4919h; hides only the computer players again
+8010A35C,minigame_setup_process,solid,Mini-Game Room setup for a step table; goes to scene 69h
+8010A780,minigame_party_setup_process,solid,minigame_setup_process with table 80119510
+8010A7A0,minigame_story_setup_process,solid,fixed first player and table 80119524
+8010A7EC,lesson_setup_process,solid,reads five messages and starts a map with fixed players
+8010AC78,royal_lesson_setup_process,solid,lesson_setup_process 0: messages 1701h to 1705h
+8010AC94,duel_lesson_setup_process,solid,lesson_setup_process 1: messages 2601h to 2605h
+8010ACC0,host_drop_in,solid,the host falls with a growing shadow and bounces
+8010AF40,host_enter,solid,sound and motions after host_drop_in
+8010B1F4,host_process,solid,loads the host and shadow; enters or hides on command
+8010B388,host_face_load,inferred,loads a face texture animation on the host model
+8010B4B8,host_face_set,inferred,starts or stops that texture animation
+8010B5D0,messages_process,solid,three message windows; opens the one given by 8011A990
+8010B82C,message_set,solid,win_set_message in the present window
+8010B858,message_wait,solid,waits for the text and a button; returns the answer
+8010B8E0,message_wait_no_result,solid,the same without a result; nothing calls it
+8010B968,message_set_insert,solid,win_set_insert_text in the present window
+8010B998,message_clear,solid,win_draw_now in the present window
+8010B9B8,message_wait_attr,solid,waits until attribute bits have a value
+8010BA10,message_set_attr,inferred,win_set_attr in the present window; nothing calls it
+8010BA3C,message_get_button,inferred,returns the last button word of the window
+8010BA6C,figures_create_from,solid,creates figure_process for players from a first index
+8010BBF4,figures_create,solid,figures_create_from 0
+8010BC18,figures_remove_from,solid,lets the figures vanish and kills their processes
+8010BE8C,figures_remove,solid,figures_remove_from 0
+8010BEB0,figure_get_command,inferred,returns and optionally sets the command of a figure; nothing calls it
+8010BEF8,figure_process,solid,player figure with shadow and icons; follows its command word
+8010CC70,burst_particles_set,inferred,stores four values and gives them to each particle
+8010CD14,burst_particles_emit,solid,starts the first free particle at a position with a random angle
+8010D234,cursor_find_neighbour,solid,nearest usable position in the pushed direction
+8010D4DC,cursor_find_neighbour_pad,solid,reads stick and pad and calls cursor_find_neighbour
+8010D5EC,pad_get_held,solid,held buttons with the stick turned into d-pad bits
+8010D684,pad_get_pressed,solid,new bits since the last call
+8010D6D0,slide_sprite_process,solid,sprite that fades and slides between table positions
+8010DAC4,arrows_update,solid,fades the two arrows and shakes the chosen one
+8010DDD8,arrows_delete,solid,frees them
+8010DE38,arrows_create,solid,loads pictures 20/18 and 20/19 at two positions
+8010E00C,sparkle_set_count,solid,number of points that emit particles (up to 4)
+8010E044,sparkle_set_point,solid,position and spread of one point
+8010E09C,sparkle_update,solid,emits particles with random offsets
+8010E21C,sparkle_create,solid,particle effect object with picture 17/18
+8010E32C,cards_create_with_mode,solid,creates cards as clones or as separate models
+8010E4BC,cards_create,solid,cards_create_with_mode 1
+8010E4D8,cards_free_dynamic,solid,model_free_dynamic on all cards
+8010E52C,cards_move_to,solid,moves cards to new places and scales extra models along
+8010E8C8,cards_spin_move,solid,moves cards vertically with rotation scaling and sparkle
+8010EB94,summary_process,solid,small copies of the chosen settings; fades them by command
+8010F2BC,summary_create,solid,starts summary_process
+8010F2F4,summary_set_command,solid,stores the command if none is running
+8010F320,summary_set_item,solid,hands over a model and its picture
+8010F43C,model_node_project,solid,screen position of a point on a model node
+8010F4E0,player_count_cards_turn,solid,carousel move between the card places
+8010F87C,choose_player_count,solid,chooser 1: message 1503h; sets human and computer counts
+8011035C,partner_info_process,solid,Duel partner panel for the marked character
+80110954,character_cursor_process,solid,cursor of one player on the eight faces
+80111650,choose_characters,solid,chooser 2: board with eight faces; humans then computers
+80112804,skill_board_sprites_process,solid,letters on the skill board that fade in groups
+80112E08,choose_skill_mode,solid,message 1514h: same level or individual
+80112F5C,choose_skill_level,solid,messages 1517h and 1518h
+801132C4,choose_skill,solid,chooser 3: runs the two parts on one turning board
+801138F8,choose_yes_no,solid,card with two pictures and three messages
+80113DEC,choose_handicap_use,solid,chooser 6: messages 1519h on
+80113E20,choose_bonus,solid,chooser 7: messages 152Ah on
+80113E54,choose_duel_handicap_use,solid,chooser 11: the same code as chooser 6
+80113E88,choose_minigame_set,solid,chooser 13: messages 1530h or 2431h on
+80113ED4,choose_board,solid,chooser 8: board pictures; the sixth needs flag 31h or 30h
+801145D0,show_story_board,solid,chooser 12: only shows the board picture of the stage
+80114AA0,choose_handicap_stars,solid,chooser 4: 0 to 9 stars for each player
+801150A0,stick_get_quadrant,solid,stick angle to one of four quarters
+801152C4,choose_turns_royal,solid,dial with 20 35 50 and custom turns
+801157B8,choose_turns_custom,solid,message 1529h: nine steps of turns
+80115A9C,choose_turns_duel,solid,dial with 20 turns and no limit
+80115E78,model_move_by,solid,adds an offset to the position; nothing calls it
+80115EE0,choose_turns,solid,chooser 5: loads the dial and runs the parts
+801167B8,choose_duel_player_count,solid,chooser 9: message 2403h
+80116FE0,choose_duel_handicap,solid,chooser 10: message 2413h for each player
+80117820,chooser_process,solid,runs the function from table 80119FF0 for the command
+80117910,sprite_set_world_position,inferred,projects a point and scales the sprite by distance
+80117A3C,new_story_picker_process,solid,one of three pickers: character level or mini-game set
+80118D48,new_story_process,solid,messages 6000h on; resets the story record and saves

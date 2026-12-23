@@ -1,0 +1,55 @@
+address,name,status,note
+80105BD4,scene_exit_watch,solid,waits for the end flag or a skip and starts the fade out
+80105CB4,scene_exit_go,solid,after the fade shuts windows down and changes scene
+80105DB8,scene_prop_place,solid,position and rotation of a model from its table row
+80105E6C,scene_props_load,solid,loads models from a table and places them
+8010609C,camera_preset_set,solid,copies target angles distance and field of view from a table row
+8010615C,camera_update,solid,builds eye target and up from angles and distance
+80106720,camera_process,solid,runs camera_update each frame
+8010674C,camera_path_play,solid,moves the camera along spline key points
+80106C50,controllers_init,solid,maps connected pads to the four player slots
+80106E20,credits_process,solid,runs title roll cast scene and final scene in order
+801073EC,firework_set_random,solid,random end point start point and delay for one rocket
+80107508,fireworks_process,solid,three character face fireworks launched again and again
+80107740,stars_create,solid,four sprite groups of star pictures with random position and colour
+80107A9C,stars_delete,solid,frees the four groups
+80107B1C,stars_set_speed,solid,scales the falling speed of all stars
+80107BA0,stars_move,solid,moves the stars down and restarts them at the top
+80107DBC,stars_twinkle,solid,random alpha of the stars
+80107EB8,background_process,solid,night sky with stars shooting stars and a castle outline that slides away
+801091CC,arc_get_point,solid,point on a large ellipse from an angle
+80109264,arc_models_process,solid,two models cross the sky on the ellipse
+801095E4,path_model_process,solid,one model flies along two spline paths
+8010992C,roll_model_release,solid,marks a model slot as free for the loader
+8010998C,roll_model_take,solid,hands out the next loaded model and shows it by its display type
+80109D08,roll_model_set_position,solid,stores the position of the slot that owns the model
+80109D74,roll_models_load_first,solid,loads the first three models of the list
+80109F34,roll_model_load_next,solid,frees a slot and loads the next model spread over frames
+8010A848,roll_models_animate_process,solid,moves each model by its display type
+8010B1E0,roll_models_loader_process,solid,keeps three slots filled from the model list
+8010B430,sprite_group_move,solid,adds an offset to a sprite; nothing calls it
+8010B4B4,sprite_group_set_scale_y,inferred,sets one float of a sprite if changed; nothing calls it
+8010B514,text_lines_create,solid,loads a letter set and makes sprite groups for the lines
+8010B794,text_lines_delete,solid,frees them
+8010B8C0,text_line_show,solid,shows or hides all letters of a line
+8010B9BC,text_line_set_position,solid,moves the line group
+8010BA30,text_line_set_text,solid,picks a letter picture per character and centres the line
+8010BE20,debug_windows_create,inferred,makes plain windows for an array; nothing calls it
+8010BF84,roll_process,solid,scrolls the credit rows with headings names pictures and models
+8010C680,cast_walker_update,inferred,moves the lead model left and right with slowed turns
+8010C8F4,cast_flyers_update,inferred,sine bobbing and circling of three models
+8010CD74,cast_flyers_create,inferred,three copies of model 10/350 at different sizes
+8010CFD4,cast_characters_load,solid,eight character models with face texture and motion
+8010D1E8,cast_scene_process,solid,own camera; characters and flyers until told to stop
+8010D450,shadow_update,solid,shadow scale and position from the height
+8010D580,final_tumble_bounce,solid,Tumble model A0075h falls twice with rumble and rocks until it stands
+8010D998,final_scene_process,solid,game box picture; the falling model; then three letters fade in
+8010DE50,firework_create,solid,allocates the record and starts firework_process
+8010DEDC,firework_set_picture,solid,stores the picture file; nothing calls it
+8010DEE4,firework_set_start,solid,stores the start point
+8010DEF4,firework_set_end,solid,stores the end point
+8010DF04,firework_set_time,solid,stores the flight time
+8010DF0C,firework_change_attr,solid,masks and sets flag bits
+8010DF24,firework_get_attr,solid,returns the flags
+8010DF2C,firework_set_size,inferred,stores one halfword used by the trail; nothing calls it
+8010DF34,firework_process,solid,rocket with trail and sound then the picture burst

@@ -1,0 +1,48 @@
+address,name,status,note
+80105E68,world_to_screen,solid,multiplies by the view matrix and scales to 320x240
+80105F74,screen_to_world,solid,inverse of world_to_screen at a given depth
+80106068,stage_create,solid,creates the stage object and clears both scores
+801060E8,stage_init,solid,nine windows from a table; targets; shots; shutters 83/9; score sprites
+801068D0,points_popup_create,solid,three-sprite group shown at a hit target
+80106A44,scene_update,solid,jump table: banners; 30 second timer; compare scores; exit; draws both scores
+8010704C,shots_and_targets_update,solid,flies 128 shots; hit within 48 changes the score; animates nine targets
+80107A54,players_create,solid,loads the sight; ball and hit images and makes two players
+80107B20,player_init,solid,loads the character; sight sprite and popgun on item_hook
+801080DC,player_load,solid,allocates the character work and loads model and shadow
+80108398,player_update,solid,jump table on scene state; aiming by stick; fires on A
+8010880C,com_control,solid,picks a random raised target; delay and errors depend on the COM level
+80108A78,player_fire,solid,takes a free shot; starts at item_hook and flies to the aimed target
+80108CF0,hit_mark_create,solid,takes one of 16 sprite slots and shows it with position and rotation
+80108E74,angle_360,solid,atan2 in degrees moved into 0 to 360
+80108EF4,distance_3d,solid,
+80109260,spr3d_init,solid,allocates 104-byte billboard records and three display list buffers
+801093A8,spr3d_load_texture,solid,display list for texture and palette loading by colour depth
+80109718,spr3d_build_list,solid,builds the drawing list of one billboard from its sprite data
+8010A024,spr3d_create,solid,takes a free record; allocates vertices and builds the list
+8010A62C,spr3d_change_image,solid,frees and rebuilds a record with another image
+8010ABB4,spr3d_set_image,solid,swaps the sprite data and resets colour and frame
+8010AC34,spr3d_set_frame,solid,stores frame and clears the counter
+8010AC74,spr3d_set_speed,solid,stores the frame step
+8010ACB4,spr3d_set_pivot,solid,sets the flag 0x4000000 and three offsets
+8010AD54,spr3d_set_position,solid,
+8010ADA4,spr3d_move,solid,adds to the position
+8010AEAC,spr3d_set_attr,solid,
+8010AEF0,spr3d_clear_attr,solid,
+8010AF38,spr3d_get_attr,solid,
+8010AF78,spr3d_set_priority,inferred,stores the byte at 0x1A
+8010B038,spr3d_scroll_texture,inferred,writes texture coordinates of a four-vertex record
+8010B0D4,spr3d_set_color,solid,stores three bytes and a fourth value of up to 256
+8010B120,spr3d_delete,solid,frees the list and the vertices and clears the record
+8010B200,spr3d_set_normals,inferred,switches vertices between normals and white colour with flag 0x10000
+8010B300,spr3d_flip_x,solid,swaps the horizontal texture coordinates
+8010B3D0,spr3d_flip_y,solid,swaps the vertical texture coordinates
+8010B508,spr3d_set_callback,solid,stores the function that spr3d_animate calls
+8010B544,spr3d_set_wrap,inferred,stores two bytes and rebuilds the list
+8010B5B4,spr3d_reset_colors,inferred,writes 255 or 0 style bytes to all vertices
+8010B64C,spr3d_alloc_list,solid,sizes and allocates the display list for this frame
+8010B7A0,spr3d_sort,solid,inserts the visible records into depth ordered lists
+8010BA44,spr3d_draw,solid,model callback: camera matrix; sort; draw and animate
+8010BC6C,spr3d_draw_one,solid,render modes; matrices and list of one record
+8010C32C,spr3d_animate,solid,runs callbacks and advances the frames
+8010C4EC,spr3d_shutdown,solid,deletes all records and buffers
+80105AFC,camera_init,solid,same code as mg_tidal_toss 80105B04 with other constants

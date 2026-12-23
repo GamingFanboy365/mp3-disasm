@@ -1,0 +1,56 @@
+address,name,status,note
+80105B64,scene_direct_entry,solid,scene event 0: board number 6 and restart through the launcher scene
+80105BA0,scene_new_game,solid,scene event 1: loads board 19; places players 0 and 1 with one partner each
+801062AC,attack_camera_on,solid,same code as in duel_gate_guy
+8010B594,bowser_fire_on,solid,same instructions as in duel_gate_guy with other constants
+8010B5A8,bowser_fire_off,solid,same instructions as in duel_gate_guy with other constants
+8010DA60,scene_objects_init,solid,loads board 30; owned spaces; windup host and star machines
+8010DAE8,wipe_close_wait,solid,same code as in party_board_tutorial
+8010DB24,wipe_open_wait,solid,same code as in party_board_tutorial
+8010DB60,space_bubble_create,solid,frame 19/0 and 19/1 with a space picture from a table
+8010DD5C,space_bubble_delete,solid,frees the three sprite pieces
+8010DDA4,quit_menu,solid,dark screen and message 253A about ending the explanation
+8010E0EC,pause_process,solid,START opens quit_menu; then leaves the scene
+8010E268,next_player,solid,other player gets the turn; players face the front again
+8010E31C,camera_snap,solid,same instructions as in party_board_tutorial with other constants
+8010E37C,dice_roll_forced,solid,same instructions as in party_board_tutorial with other constants
+8010E408,dice_roll_forced_start,solid,dice with a fixed result; sets a hold flag; does not wait
+8010E494,dice_roll_finish,inferred,clears the hold flag of the dice; waits for the dice process
+8010E4B4,player_walk,solid,moves step by step; battle check on the way; optional step count
+8010E8D4,player_walk_dice,solid,player_walk with the dice result
+8010E8F4,space_result,solid,coins or a claimed space; Toad case with messages 1F1B and 1F1C
+8010EC1C,player_turn_reverse,solid,swaps next and previous space; sets the reverse bits
+8010EC60,player_turn_forward,solid,swaps next and previous space; clears the reverse bits
+8010ECA0,host_say,solid,message in the host window; waits for a button; closes
+8010ED98,host_hop,solid,host jumps and lands
+8010EDF8,host_window_move,solid,host window height changes in 14 steps while he jumps
+8010EEE4,host_motion_process,solid,plays a requested motion then the idle motion
+8010F114,windup_host_create,solid,model 10/283 at space 20
+8010F258,blue_machine_shake_process,solid,same code as in duel_gate_guy
+8010F3D4,blue_machine_shake_start,solid,same code as in duel_gate_guy
+8010F474,blue_machine_shake_stop,solid,same code as in duel_gate_guy
+8010F620,blue_machine_eject_process,solid,same code as in duel_gate_guy
+8010F738,blue_machine_eject_start,solid,same code as in duel_gate_guy
+8010F764,blue_machine_reset,solid,same code as in duel_gate_guy
+8010F864,red_machine_shake_process,solid,same code as in duel_gate_guy
+8010F9E0,red_machine_shake_start,solid,same code as in duel_gate_guy
+8010FA80,red_machine_shake_stop,solid,same code as in duel_gate_guy
+8010FC2C,red_machine_eject_process,solid,same code as in duel_gate_guy
+8010FD44,red_machine_eject_start,solid,same code as in duel_gate_guy
+8010FD70,red_machine_reset,solid,same code as in duel_gate_guy
+8010FDC0,battle_comment,inferred,message 2524 about attack and stamina at the second call
+8010FE0C,explanation_process,solid,the whole explanation: messages from 250D on
+80111D0C,scene_start,solid,scene event 2: objects; events; explanation and pause processes
+80111FDC,partner_roulette_process,solid,window drops in; pictures of partners pass; stops on a fixed one
+801127A8,partner_roulette_run,solid,player hits the machine; returns the partner
+80112E74,start_space_event,solid,partner choice in front or behind with messages 1F02 to 1F05
+80113644,partner_give,solid,sets a partner; new actor; panel picture
+801136B4,partners_take_away,solid,clears partners; actors and panel pictures
+801136F0,partner_place_puff,solid,three effects 78 at the front or back place; no direct caller
+80113840,partner_give_puff,solid,partner_give with effects and sound 1CB
+80113970,partners_take_away_puff,solid,partners vanish with effects and sound 1CB
+80113AF4,snifit_find_coins,solid,Snifit partner digs up four coins
+80114140,windup_host_count_down,solid,host turns the bell; counter goes down; no mini-game
+8011450C,happening_event_start,solid,banner HAPPENING 19/259 drops in
+801148D8,happening_event_finish,solid,event roulette; removes the banner
+80114940,players_meet_check,inferred,compares the next space with the space of the opponent

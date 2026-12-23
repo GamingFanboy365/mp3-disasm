@@ -1,0 +1,138 @@
+address,name,status,note
+80105D94,atan_series,solid,continued fraction with six terms
+80105EE4,view_angles_from_points,solid,pitch yaw and distance of target and eye
+80106260,debug_print,solid,stores a value then calls the debug font print; no caller
+8010628C,garden_update,solid,ground model sinks with the rocket speed and hides out of view
+8010654C,garden_init,solid,loads model 46/0 and two shadows
+801066F0,garden_create,solid,creates the garden object
+80106724,hills_update,solid,hills sink at a fraction of the rocket speed
+8010682C,hills_init,solid,loads model 46/3
+80106894,hills_create,solid,creates the hills object
+80106A38,clouds_create,solid,creates the cloud object
+80106A6C,sky_update,solid,recolours the backdrop by height and scrolls it
+80107338,sky_init,solid,loads backdrops 46/1 and 46/2
+8010745C,sky_create,solid,creates the backdrop object
+8010749C,flash_draw,solid,display list of a full screen white picture with alpha
+8010775C,flash_update,solid,alpha rises waits and falls
+8010780C,flash_init,solid,loads sprite 46/30 with a draw callback
+801078B4,flash_create,solid,creates the flash object
+801078EC,pump_burst_smoke,solid,starts a smoke object above the pump
+80107964,pump_follow_player,solid,pump motion time follows the player and the gauge blinks
+80107A8C,pump_update,solid,follows in the pumping state then smokes and hides
+80107B40,pump_init,solid,loads pump 46/5 with red or blue textures
+80107E5C,pumps_create,solid,creates four pumps
+80107EB8,hose_feed,solid,hose motion runs while the two pumpers gain power
+8010811C,hose_finish,solid,plays the last motion then hides the hose
+801082AC,hose_update,solid,jump table by game state
+80108358,hose_init,solid,loads hose 46/9 and its two motions
+80108504,hoses_create,solid,creates two hoses
+80108560,height_meter_frame_draw,solid,display list of the frame picture 46/21
+80108810,height_meter_digits_draw,solid,display list of the rolling digit strip 46/22
+80108B0C,height_meter_digits_set,solid,splits both heights into decimal digits
+80108CFC,height_meter_update,solid,sets digits and fades both meters in and out
+80108E74,height_meter_init,solid,loads both meter pictures with draw callbacks
+80108FA8,height_meter_create,solid,creates the meter object
+80108FE0,launch_smoke_step,solid,plays models 46/23 and 46/25 then sinks and fades
+8010921C,launch_smoke_update,solid,runs the step in the flight states
+80109280,launch_smoke_init,solid,loads two smoke models with motions
+80109470,launch_smokes_create,solid,one per rocket
+801094CC,parachute_open,solid,two motions above the falling rocket with a sound
+801098E0,parachute_land,solid,plays the second motion at the rocket when it has landed
+801099D4,parachute_update,solid,chooses open or land by state
+80109A50,parachute_init,solid,loads model 46/27 and two motions
+80109B48,parachute_create,solid,creates the parachute object
+80109B80,trail_smoke_spawn,solid,free entry of 20 at the rocket tail
+80109C30,trail_smoke_update,solid,sinks grows and fades
+80109D74,trail_smoke_init,solid,loads smoke 46/19
+80109E3C,trail_smokes_create,solid,creates 14 smoke objects
+80109E98,rocket_swell,solid,plays the swell motion when a pumper gains power
+8010A150,rocket_swell_end,solid,runs the swell motion back to its start
+8010A390,rocket_launch,solid,sets the flight and smoke states and plays a sound
+8010A3F0,rocket_trail,solid,one smoke for every 300 units of height
+8010A468,sky_objects_stop,solid,sets the end flag of signs stars and flyers
+8010A570,rocket_fly,solid,height and speed states until the shorter flight ends
+8010AD24,rocket_flight_step,solid,no flight without power else rocket_fly
+8010ADA0,rocket_drop_out,solid,the lost rocket sinks with the speed of the other
+8010AE40,rocket_flight_update,solid,launch then flight then drop out
+8010AED4,rocket_return_start,solid,start height of the way down for each rocket
+8010AF70,rocket_return,solid,comes down with parachute or falls and hits the ground
+8010B274,rocket_update,solid,jump table by game state
+8010B370,rocket_init,solid,loads rocket 46/13 with red or blue textures
+8010B5D4,rockets_create,solid,creates two rockets
+8010B630,player_com_input,solid,presses A and B at level based intervals
+8010B898,player_pump,solid,press at the right frame gives power by timing
+8010BC14,player_pump_hold,solid,stops the pump motion at its ends
+8010BD80,player_turn_to_rocket,solid,turns by 10 degrees up to 180
+8010BF14,player_watch_flight,solid,changes motion when the own rocket is out and sinks from view
+8010C060,player_rocket_down,solid,motion and voice when the own rocket is down
+8010C1C8,player_turn_to_front,solid,turns by 10 degrees back to the camera
+8010C3E0,player_win,solid,win motion and voice
+8010C4D0,player_update,solid,jump table by game state
+8010C6E4,player_init,solid,character model with six motions and a shadow
+8010CBF0,players_create,solid,creates four players and sets their team
+8010CCBC,record_save,solid,stores the higher flight if it beats the record
+8010CDF4,record_digits_get,solid,splits the saved record into digits without leading zeros
+8010CEE8,record_display_update,solid,new record digits with a scale pulse
+8010D1B8,record_display_init,solid,label digits and yards sprite 46/35
+8010D458,record_display_create,solid,creates the display object
+8010D48C,record_line_update,solid,places the line at the record height
+8010D620,record_line_init,solid,loads model 46/31 and reads the record
+8010D6C0,record_line_create,solid,creates the line object
+8010D6F4,height_sign_a_update,solid,next hundred mark in view with its digits
+8010D95C,height_sign_b_update,solid,same for the second sign
+8010DC68,height_sign_update,solid,chooses by index and hides at the end
+8010DD24,height_sign_init,solid,loads model 46/32 with digit textures 46/33
+8010E098,height_signs_create,solid,creates two signs
+8010E0F4,shy_guy_update,solid,appears at a set height and flies from side to side
+8010E45C,shy_guy_init,solid,loads model 46/17 and random side and speed
+8010E65C,shy_guys_create,solid,creates four
+8010E6B8,bullet_bill_update,solid,appears at a set height and flies from side to side
+8010E98C,bullet_bill_init,solid,loads model 10/98 with random side and speed
+8010EB68,bullet_bills_create,solid,creates four
+8010EBC4,star_update,solid,appears at a set height and drifts
+8010F024,star_init,solid,loads model 46/34 at a random side
+8010F20C,stars_create,solid,creates six
+8010F268,smiling_cloud_update,solid,appears at a set height and drifts
+8010F688,smiling_cloud_init,solid,loads model 35/5 at a random side
+8010F8A4,smiling_clouds_create,solid,creates six
+8010F900,camera_init,solid,sets angles from eye and target once
+8010FA28,scene_leave_delay,solid,counts down then ends the last state
+8010FA64,scene_wait_winner_banner,solid,waits for the banner then sets 20 frames
+8010FAA8,record_is_beaten,solid,compares the higher flight with the saved record
+8010FB70,winner_banner_show,solid,two names and music by record or not
+8010FC64,scene_winner,solid,draw banner or winner banner
+8010FD34,scene_wait_record_banner,solid,waits for the banner then goes on
+8010FD94,scene_record,solid,record banner if the record is beaten
+8010FE2C,scene_wait_finish_banner,solid,waits for the banner
+8010FE6C,scene_finish,solid,finish banner and music fade
+8010FEB4,scene_wait_landing,solid,waits until both rockets are down
+8010FEF8,scene_wait_flash,solid,waits for the end of the flash
+8010FF28,scene_flash_start,solid,starts the flash when both flights are over
+8010FF70,scene_wait_flight,solid,waits for the end of the flights
+80110034,scene_launch,solid,sets 45 frames and rumbles the pads
+801100F0,flight_power_set,solid,sums the power of both teams and keeps 40 apart
+80110260,scene_launch_delay,solid,counts down to the launch
+80110290,scene_power_delay,solid,counts down then sets the flight power
+801102E4,scene_timer,solid,shows the seconds and stops at zero
+8011038C,scene_timer_start,solid,start banner and 301 frames
+801103D8,scene_wait_start_banner,solid,starts music at frame 33
+80110458,scene_ready,solid,first banner
+8011054C,scene_state_advance,solid,adds the pending step to the state
+80110574,scene_main,solid,advances the state and fades at the last one
+801105D8,players_reset,solid,clears four player records
+80110638,pumps_reset,solid,clears the pump records
+8011066C,hoses_reset,solid,clears two hose records
+801106AC,rockets_reset,solid,clears two rocket records
+80110718,height_meters_reset,solid,clears two meter records
+8011078C,launch_smokes_reset,solid,clears two records
+801107C4,parachute_reset,solid,clears the record
+801107E4,trail_smokes_reset,solid,clears 20 records
+80110824,height_signs_reset,solid,clears two records
+80110868,record_line_reset,solid,clears the record
+80110888,shy_guys_reset,solid,clears four records
+801108D8,bullet_bills_reset,solid,clears four records
+8011091C,stars_reset,solid,clears six records
+801109BC,scene_state_reset,solid,zeroes the state and calls every reset
+80110A78,objects_create,solid,calls every create function
+80110B34,scene_start,solid,objects then fade in and the state object
+80110D28,scene_setup,solid,heaps cameras lights and first objects

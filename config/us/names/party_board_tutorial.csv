@@ -1,0 +1,56 @@
+address,name,status,note
+801059D0,scene_direct_entry,solid,sets board number 6 and restarts through the launcher scene
+80105A0C,scene_new_game,solid,places four players on the start and gives them fixed characters
+80105AB8,host_star_create,solid,Millennium Star model 58 floats over space 37
+80105B70,host_star_init,solid,clears the pointer then host_star_create
+80105B90,boo_model_create,solid,model 10 hidden at space 36
+80105C28,boo_model_init,solid,clears the pointer then boo_model_create
+80105C48,bank_coin_create,solid,coin model 19/344 beside space 47
+80105D6C,bank_coins_init,solid,creates two coin models with bank_coin_create
+80105DC4,view_wait_still,solid,waits until the view stops then 3 frames
+80105E08,junction_choice_end,solid,empty here; called after the arrows are deleted
+80105E10,junction_event,solid,arrows at space 39; the COM player presses right more often each time
+80105F20,players_set_com,solid,sets the COM bit for all four players
+80105F64,wipe_close_wait,solid,closes the wipe and waits
+80105FA0,wipe_open_wait,solid,opens the wipe and waits
+80105FDC,space_bubble_create,solid,speech bubble 19/0 with a space picture from a table
+801061E8,space_bubble_delete,solid,frees the bubble sprites
+80106230,bonus_star_picture_show,solid,picture from a table shown while the three bonus stars are explained
+80106314,picture_frame_open,solid,frame 19/21 unfolds
+8010649C,bonus_star_picture_delete,solid,frees the picture
+801064C8,picture_frame_close,solid,frame folds up and is freed
+80106574,camera_follow_process,solid,fades in; view follows the player; a space or a fixed point
+80106670,camera_go_to_space,solid,sets the space for camera_follow_process and the view speed
+8010669C,camera_wait_arrive,solid,waits until the view stands and resets the speed
+801066E8,panel_colors_reset,solid,clears the panel colour of all players
+80106730,hud_panel_colors_refresh,solid,copies the panel colours to the HUD
+80106774,next_player,solid,next player number; all players face front at their spaces
+8010681C,camera_snap,solid,only calls camera_snap_to
+80106838,turn_start_wait,solid,runs the turn start banner for the current player
+8010687C,dice_roll_forced,solid,the dice block gives the number that is passed
+80106908,player_walk,solid,moves the player over as many spaces as the dice shows
+80106DEC,space_result,solid,sets the panel colour and gives or takes 3 coins
+80106ED8,host_say,solid,message in the host window; waits for a button and closes
+80106F40,host_say_begin,solid,message in the host window without waiting
+80106F7C,host_say_keep,solid,message in the host window; waits for its end and leaves it open
+80106FE0,host_say_end,solid,waits for a button and closes the host window
+80107028,host_say_auto,inferred,message in the host window with text settings changed until its end
+801070B8,host_hop_process,solid,hops then plays the idle motion
+8010714C,host_window_move,solid,host hops while the window glides to a height in 14 steps
+80107228,host_motion_process,solid,plays the motion that host_motion_request asks for
+80107344,host_motion_request,solid,stores the request for host_motion_process
+80107350,visitor_bob_update,solid,Toad or Baby Bowser and the star platform move on a sine
+801073C8,battle_goomba_bob_update,solid,model moves up and down on a sine
+80107444,toad_visit_process,solid,Toad model 9 on a star platform with sparks: message 1613
+80107780,baby_bowser_visit_process,solid,Baby Bowser model 57 on a star platform: message 1614
+80107ABC,battle_goomba_process,solid,Goomba model 12 with parachute 31: message 1615
+80107D64,game_guy_process,solid,Game Guy model 62 comes down; floats and leaves: message 1616
+80107F0C,shop_show_process,solid,shop building at space 43 grows and Toad or Baby Bowser steps out
+801084CC,action_time_ui_process,solid,ACTION TIME sprites as in board_chilly_waters
+80108F28,rolling_ball_process,solid,ball 19/397 at space 46 turns while the flag is set
+80109050,ball_dodge_process,solid,player jumps over the ball or runs out of its way
+80109444,explanation_process,solid,whole explanation: messages 1608 to 1632
+8010AF68,hidden_blocks_show,solid,star; coin and item from hidden blocks: messages 1617 to 1619
+8010B12C,quit_menu,solid,message 1633: end the explanation or go on
+8010B434,pause_process,solid,START opens quit_menu; leaves the board on yes
+8010B5A4,scene_start,solid,scene event 2: loads board 21; creates models and the scene processes

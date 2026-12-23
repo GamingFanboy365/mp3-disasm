@@ -1,0 +1,37 @@
+address,name,status,note
+80105BB4,dbg_print_zoom_rotation,solid,prints Zoom and Rot; no reference found
+80105CBC,dbg_camera_control,solid,pad moves the cameras; prints values; no reference found
+80106290,state_set,solid,stores the main state byte
+8010629C,host_shift_motion,solid,blends only when the motion number changes
+80106338,fall_step,solid,subtracts gravity and returns the new height
+80106354,card_set_face,solid,swaps the picture on the card
+801063F4,stick_toward,solid,stick values from one point to another
+8010655C,floor_init,solid,invisible collision box
+80106654,floor_create,solid,one object
+8010669C,background_init,solid,stage picture
+80106738,background_create,solid,one object
+80106780,com_update,solid,walks to a random card nobody took
+801069A0,player_check_card,solid,ground pound within the card area takes it
+80106BC8,player_update,solid,switch on the main state
+80108E48,player_init,solid,character; motions and place
+8010969C,players_create,solid,four objects
+801097D4,card_update,solid,deals; mixes; turns and removes cards
+8010C188,card_init,solid,card models and the six faces
+8010C524,cards_create,solid,twelve objects
+8010C5C8,host_update,solid,characters that come out of the cards
+8010D58C,host_init,solid,one of three characters with motions
+8010D8E8,hosts_create,solid,three objects
+8010D98C,smoke_update,solid,follows the opened card; plays its frames
+8010DAE4,smoke_init,solid,loads the smoke effect
+8010DBF4,smoke_create,solid,one object
+8010DC2C,hit_flash_update,solid,placed at the hit player; rumble
+8010DDAC,hit_flash_init,solid,loads the burst sprite effect
+8010DEBC,hit_flash_create,solid,one object
+8010DEF4,question_mark_update,solid,turning speed by state
+8010E368,question_mark_init,solid,model at one of three places
+8010E4EC,question_marks_create,solid,three objects
+8010E590,camera_init,solid,focus; angle and distance once
+8010E650,exit_scene,solid,frees the card faces and returns
+8010E78C,main_update,solid,eighteen state switch
+8010ED44,main_init,solid,clears the state; creates every object group
+8010F134,scene_init,solid,the real start code; the entry only calls it

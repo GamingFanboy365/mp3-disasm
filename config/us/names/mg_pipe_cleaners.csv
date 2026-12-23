@@ -1,0 +1,54 @@
+address,name,status,note
+80105A74,slots_clear,solid,resets ten records of 132 bytes
+80105BB4,background_update,solid,keeps the two sprites in place
+80105C50,background_init,solid,room picture and pipe frame sprites
+80105DB4,background_create,solid,one object
+80105DF0,pipes_init,solid,pipe and pipe mouth models
+80105E60,pipes_create,solid,one object
+80105E94,smoke_show,solid,shows the smoke effect of one player
+80105F00,smoke_init,solid,loads the hidden smoke effect
+80106078,smokes_create,solid,four objects
+801060D4,hit_stars_show,solid,sets the flag of one pipe
+801060FC,hit_stars_update,solid,plays the star model once
+80106204,hit_stars_init,solid,star model at one of 16 pipes
+8010638C,hit_stars_create,solid,sixteen objects
+801063E8,com_press,solid,button and stick for one of four pipes
+80106540,com_choose_pipe,solid,random open pipe by a chosen strategy
+801066E4,com_update,solid,chance values decide hit; wrong pipe or wait
+8010698C,player_set_face,solid,swaps the face texture animation
+80106A70,player_set_motion,solid,blends to 0; starts the others at once
+80106B18,hammer_throw_start,solid,detaches the hammer and starts motion 7
+80106BF8,hammer_throw_update,solid,the hammer rises and spins
+80106CB4,hammer_throw_end,solid,hides the hammer
+80106CF4,player_set_win,solid,motion 5; particles and face
+80106DA4,player_set_lose,solid,motion 6 and face
+80106E10,player_idle_update,solid,A or B with stick up or down picks a pipe
+80106FD8,player_shadow_update,solid,shadow size by swing frame
+80107114,player_swing_update,solid,hit test at frame 16; score; back to idle
+8010731C,player_win_update,solid,holds the last frame of the motion
+8010742C,player_update,solid,COM input; state switch; hammer after the finish
+80107598,player_init,solid,character; faces; motions; hammer
+80107A48,players_create,solid,four objects
+80107B28,kid_hidden_update,solid,waits in the pipe
+80107C08,kid_rise_update,solid,comes out by a step table
+80107D84,kid_wait_update,solid,stays 29 or 119 frames
+80107E3C,kid_retreat_update,solid,goes back by the same table
+8010801C,kid_hit_update,solid,hit motion then retreat
+801080F4,kid_update,solid,switch on five states
+80108194,kid_init,solid,Koopa Kid model at one of 16 pipes
+80108428,kids_create,solid,sixteen objects
+80108484,schedule_make,solid,random pipe order for sixty slots per player
+80108708,schedule_update,solid,starts kids every 15 frames; all at the end
+801088AC,sprite_grow,solid,scale up to 1 in steps of 0.1
+80108964,sprite_shrink_fade,solid,scale and alpha down
+80108A4C,result_update,solid,counts the kids of all players up with sound
+80108F18,result_init,solid,kid icon; x and digit sprites
+801091E4,result_create,solid,one object
+80109218,result_rank,solid,sorts the four scores
+801093A4,result_decide,solid,winners; draw; coins; banner and music
+801096C0,cameras_init,solid,fixed focus; distance and angle for four views
+80109784,exit_scene,solid,frees the face data and returns
+801098DC,main_update,solid,eight state switch from banner to exit
+80109B74,main_init,solid,creates every object group
+80109BFC,views_init,solid,four camera windows
+80109D70,scene_init,solid,the real start code; the entry only calls it

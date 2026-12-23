@@ -1,0 +1,76 @@
+address,name,status,note
+80105C24,main_init,solid,calls every init function
+80105CB0,main_update,solid,intro; race; photo finish replay; result
+80106B28,players_create,solid,four players from the settings table
+80106DC8,player_init,solid,character on a rocking horse; ghost clones; lane post
+801071D8,player_update,solid,ghosts; motion speed; state switch
+8010769C,com_update,solid,alternates the buttons with waits by level
+80107958,player_input_update,solid,A then B or Z adds rocking and costs stamina
+80107A38,player_stamina_update,solid,empty stamina starts a stumble; refills
+80107BFC,player_stumble_update,solid,spins 30 degrees a frame with smoke
+80107D04,player_move,solid,speed along the track to position and angles
+80107E78,ghosts_store,solid,copies place and size of every player once
+8010803C,players_rank,solid,sorts by lap; segment and distance
+80108464,find_finisher,solid,player whose nose passed 340 in the last segment
+80108578,carrots_init,solid,eight good and bad carrot models; two per lane
+80108760,carrot_place,solid,takes a free carrot with position and speed
+80108864,carrots_update,solid,swaps good and bad after a time
+80108A80,carrot_check_hit,solid,distance under 60; returns which kind
+80108BAC,players_check_carrots,solid,good gives a boost; bad a stumble
+80108D84,flashes_init,solid,twelve hidden effect models
+80108ED4,flashes_update,solid,hides models whose motion ended
+80108F8C,flash_show,solid,places a free one facing the camera
+80109044,flashes_save,solid,copies all models before the replay
+80109134,flashes_restore,solid,writes the copies back
+80109208,smokes_init,solid,sixteen sprite models of the smoke picture
+80109384,smokes_update,solid,moves them and steps the frame
+801094EC,smoke_show,solid,free one with position; speed and size
+801096A0,player_make_smoke,solid,smoke behind the horse
+801097A0,smokes_save,solid,copies all before the replay
+801098D8,smokes_restore,solid,writes the copies back
+801099AC,stage_create,solid,one object
+80109A04,stage_init,solid,stage models; board faces and digits; background
+80109D00,board_draw_ranks,solid,puts the faces on the board
+80109DA8,track_init,solid,curve points; lengths and angles of four lanes
+8010A258,track_get_position,solid,distance to segment; position and angles
+8010A48C,track_get_segment_type,inferred,table value of one segment
+8010A504,replay_sprite_init,solid,REPLAY sprite; gauge pictures
+8010A5E4,stamina_gauge_create,solid,face; frame and digit sprites of one player
+8010A990,hud_update,solid,blinks REPLAY; draws four gauges
+8010AAAC,stamina_gauge_draw,solid,percent value; size change while boosted
+8010B124,time_hud_init,solid,two rows of eight digit sprites
+8010B2B8,time_hud_update,solid,time and best time digits
+8010B5DC,time_split,solid,frames to minutes; seconds and hundredths
+8010B774,camera_move_init,solid,first camera values and its object
+8010B89C,dbg_camera_test,solid,CAMERA TEST_MODE text and pad control; no reference found
+8010C0D8,camera_move_update,solid,blends from the start to the end values
+8010C7CC,camera_move_to,solid,end values and frame count; 65535 keeps a value
+8010C9BC,camera_move_stop,solid,clears the update callback
+8010C9CC,camera_move_start,solid,sets the update callback again
+8010CA1C,follow_camera_create,solid,point list and its object
+8010CADC,follow_camera_add_point,solid,position and weight
+8010CB5C,follow_camera_add_player,solid,two points around a player
+8010CC10,follow_camera_find_center,solid,from the weighted points
+8010CE90,follow_camera_update,solid,keeps every point on the screen
+8010D104,follow_camera_stop,solid,clears the update callback
+8010D114,follow_camera_start,solid,sets the update callback again
+8010D288,world_to_screen,solid,look at matrix and field of view
+8010D5B8,replay_init,solid,buffer for thirty frames
+8010D600,replay_record,solid,ranks; time; players and effects of one frame
+8010D944,replay_get_frame,solid,ring buffer index to address
+8010D9C4,replay_apply,solid,blends two frames for the slow replay
+8010E08C,replay_spread_finish,solid,moves the winner 20 ahead and the others back
+8010E2E4,sound_queue_init,solid,sixteen empty entries
+8010E344,sound_queue_add,solid,sound; delay; kind and player
+8010E39C,sound_queue_update,solid,plays entries whose delay ended
+8010E7C8,lerp,solid,a plus t times b minus a
+8010E840,bezier_point,solid,quadratic curve of three values
+8010E8A0,vec3_bezier_point,solid,bezier_point for three axes
+8010E93C,bezier_slope,solid,derivative of the same curve
+8010E994,vec3_bezier_direction,solid,slope for three axes with unit length
+8010EB04,angle_from_xy,solid,atan2 wrapped to 0 to 360
+8010EB84,direction_to_angles,solid,pitch and yaw of a vector
+8010EC8C,smoke_model_create,solid,flat model built from sprite data
+8010FFB8,board_model_create,solid,flat model built from sprite data for the board
+80110C38,board_set_faces,solid,face frame and place per rank
+80110D90,board_set_digits,solid,digit frame and place of two times

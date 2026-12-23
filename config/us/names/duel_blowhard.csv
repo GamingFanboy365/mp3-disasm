@@ -1,0 +1,98 @@
+address,name,status,note
+80105B64,scene_direct_entry,solid,same role as in duel_gate_guy
+80105BA0,scene_new_game,solid,same role as in duel_gate_guy
+80106244,attack_camera_on,solid,same code as in duel_gate_guy
+8010B52C,bowser_fire_on,solid,same code as in duel_gate_guy
+8010B540,bowser_fire_off,solid,same code as in duel_gate_guy
+8010D9F8,scene_objects_init,solid,same role as in duel_gate_guy
+8010DA88,scene_start,solid,same role as in duel_gate_guy
+8010DB10,scene_return,solid,same code as in duel_gate_guy
+8010DCB8,windup_host_create,solid,same role as in duel_gate_guy
+8010DDFC,blue_machine_shake_process,solid,same code as in duel_gate_guy
+8010DF78,blue_machine_shake_start,solid,same code as in duel_gate_guy
+8010E018,blue_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E1C4,blue_machine_eject_process,solid,same code as in duel_gate_guy
+8010E2DC,blue_machine_eject_start,solid,same code as in duel_gate_guy
+8010E308,blue_machine_reset,solid,same code as in duel_gate_guy
+8010E408,red_machine_shake_process,solid,same code as in duel_gate_guy
+8010E584,red_machine_shake_start,solid,same code as in duel_gate_guy
+8010E624,red_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E7D0,red_machine_eject_process,solid,same code as in duel_gate_guy
+8010E8E8,red_machine_eject_start,solid,same code as in duel_gate_guy
+8010E914,red_machine_reset,solid,same code as in duel_gate_guy
+8010E964,spinner_create,solid,turntable 19/336 at space 32 with animated texture
+8010EA74,spinner_init,solid,clears the model pointer and calls spinner_create
+8010EA94,spinner_free,solid,registered shutdown hook; frees the texture animation
+8010EAF0,spinner_start,solid,speeds the motion up; wind swirl begins
+8010EC0C,spinner_stop,solid,slows the motion down; wind swirl ends
+8010ECFC,com_front_chance,inferred,same role as in duel_gate_guy
+80111EB8,windup_host_event,solid,same role as in duel_gate_guy
+80112694,happening_return_to_start,solid,same role as in duel_gate_guy
+80113D74,com_route_30_from_20_red,inferred,COM table condition at space 30 coming from space 20 when player 2 decides
+80113F04,com_route_30_from_20_blue,inferred,COM table condition at space 30 coming from space 20 when player 1 decides
+8011407C,com_route_30_from_22_red,inferred,COM table condition at space 30 coming from space 22 when player 2 decides
+801141DC,com_route_30_from_22_blue,inferred,COM table condition at space 30 coming from space 22 when player 1 decides
+80114294,com_route_30_from_spinner_red,inferred,COM table condition at space 30 coming from the spinner when player 2 decides
+801143F8,com_route_30_from_spinner_blue,inferred,COM table condition at space 30 coming from the spinner when player 1 decides
+801144E0,com_route_37_from_14_blue,inferred,COM table condition at space 37 coming from space 14 when player 1 decides
+8011463C,com_route_37_from_14_red,inferred,COM table condition at space 37 coming from space 14 when player 2 decides
+80114724,com_route_37_from_12_blue,inferred,COM table condition at space 37 coming from space 12 when player 1 decides
+80114884,com_route_37_from_12_red,inferred,COM table condition at space 37 coming from space 12 when player 2 decides
+80114950,com_route_37_from_spinner_blue,inferred,COM table condition at space 37 coming from the spinner when player 1 decides
+80114AE4,com_route_37_from_spinner_red,inferred,COM table condition at space 37 coming from the spinner when player 2 decides
+80114C60,com_route_34_from_8_blue,inferred,COM table condition at space 34 coming from space 8 when player 1 decides
+80114DF4,com_route_34_from_8_red,inferred,COM table condition at space 34 coming from space 8 when player 2 decides
+80114F70,com_route_34_from_6_blue,inferred,COM table condition at space 34 coming from space 6 when player 1 decides
+801150D0,com_route_34_from_6_red,inferred,COM table condition at space 34 coming from space 6 when player 2 decides
+80115188,com_route_34_from_spinner_blue,inferred,COM table condition at space 34 coming from the spinner when player 1 decides
+801152F0,com_route_34_from_spinner_red,inferred,COM table condition at space 34 coming from the spinner when player 2 decides
+801153D8,com_route_33_from_3_red,inferred,COM table condition at space 33 coming from space 3 when player 2 decides
+8011553C,com_route_33_from_3_blue,inferred,COM table condition at space 33 coming from space 3 when player 1 decides
+80115624,com_route_33_from_24_red,inferred,COM table condition at space 33 coming from space 24 when player 2 decides
+80115780,com_route_33_from_24_blue,inferred,COM table condition at space 33 coming from space 24 when player 1 decides
+80115834,com_route_33_from_spinner_red,inferred,COM table condition at space 33 coming from the spinner when player 2 decides
+801159C4,com_route_33_from_spinner_blue,inferred,COM table condition at space 33 coming from the spinner when player 1 decides
+80115B3C,com_spinner_from_19_first,inferred,COM table condition for the first arrow after coming from space 19
+80115DA8,com_spinner_from_19_second,inferred,COM table condition for the second arrow after coming from space 19
+80116168,com_spinner_from_13_first,inferred,COM table condition for the first arrow after coming from space 13
+801163C0,com_spinner_from_13_second,inferred,COM table condition for the second arrow after coming from space 13
+8011678C,com_spinner_from_7_first,inferred,COM table condition for the first arrow after coming from space 7
+801169EC,com_spinner_from_7_second,inferred,COM table condition for the second arrow after coming from space 7
+80116DA0,com_spinner_from_25_first,inferred,COM table condition for the first arrow after coming from space 25
+80117004,com_spinner_from_25_second,inferred,COM table condition for the second arrow after coming from space 25
+801173C8,space_30_choose_route,solid,direction arrows; COM table for each way in
+801176F0,space_37_choose_route,solid,direction arrows; COM table for each way in
+80117A14,space_34_choose_route,solid,direction arrows; COM table for each way in
+80117D38,space_33_choose_route,solid,direction arrows; COM table for each way in
+80118060,space_1_route,solid,sets the next or previous space by the walking direction
+801180B4,space_20_route,solid,sets the next or previous space by the walking direction
+80118108,space_18_route,solid,sets the next or previous space by the walking direction
+8011815C,space_14_route,solid,sets the next or previous space by the walking direction
+801181B0,space_11_route,solid,sets the next or previous space by the walking direction
+80118204,space_8_route,solid,sets the next or previous space by the walking direction
+80118258,space_5_route,solid,sets the next or previous space by the walking direction
+801182AC,space_3_route,solid,sets the next or previous space by the walking direction
+80118300,space_22_route,solid,sets the next or previous space by the walking direction
+8011835C,space_19_route,solid,sets the next or previous space by the walking direction
+801183B4,space_12_route,solid,sets the next or previous space by the walking direction
+80118410,space_13_route,solid,sets the next or previous space by the walking direction
+80118468,space_6_route,solid,sets the next or previous space by the walking direction
+801184C4,space_7_route,solid,sets the next or previous space by the walking direction
+8011851C,space_24_route,solid,sets the next or previous space by the walking direction
+80118578,space_25_route,solid,sets the next or previous space by the walking direction
+801185D0,space_21_route,solid,sets the next or previous space by the walking direction
+8011860C,space_23_route,solid,sets the next or previous space by the walking direction
+80118648,space_2_route,solid,sets the next or previous space by the walking direction
+80118684,space_4_route,solid,sets the next or previous space by the walking direction
+801186C0,space_9_route,solid,sets the next or previous space by the walking direction
+801186FC,space_10_route,solid,sets the next or previous space by the walking direction
+80118738,space_15_route,solid,sets the next or previous space by the walking direction
+80118774,space_17_route,solid,sets the next or previous space by the walking direction
+801187B0,return_get_previous_space,inferred,same code as in duel_gate_guy
+801187B8,players_meet_check,inferred,compares the next space and the walking directions with the opponent
+80118850,spinner_choose_route,solid,after the spin: direction arrows for three ways out by the way in
+80118D14,spinner_turn_player,solid,player and partners rise and spin; partners change places; go down again
+80119840,spinner_go_straight,solid,next space is the way opposite to the way in
+801198EC,spinner_event,solid,spin then choice of the way
+80119910,opponent_to_windup_host,solid,teleports the other player to space 32 for the bonus mini-game
+80119A30,windup_host_leave_event,solid,direction arrows with four ways after the bonus mini-game at space 32

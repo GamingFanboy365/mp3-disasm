@@ -1,0 +1,40 @@
+address,name,status,note
+80105AE8,camera_init,solid,
+80105B64,background_init,solid,sprite 94/0 in the world; models 94/3 and 94/4
+80105D04,player_init,solid,character with bow parts from 94/21 on and its own balloon
+80106260,player_update,solid,sine float; bow; balloon and string follow
+801064C0,player_fall,solid,hides own balloon; falling motion and smoke
+801065C8,clouds_init,solid,cloud strips 94/1; 94/2; 94/19 and 94/20 eight pieces
+801068B0,clouds_update,solid,two scroll speeds; wraps by 2000
+80106A34,scene_update,solid,phases of the game: intro camera; timer; shot; result; exit
+80106CC0,balloons_init,solid,five balloons in a row with their own bob speeds
+80106F44,balloons_update,solid,sine bob of 200 with angle steps
+80107130,balloons_stop,solid,swaps flag 1 for 2 on all five
+80107174,arrow_hit_check,solid,arrow tip within 50 of a balloon; pop sound with pan
+8010728C,strings_init,solid,seven copies of 94/6
+80107368,strings_update,solid,strings under the five balloons and the own balloon
+801074CC,items_init,solid,item sprites in shuffled order inside the balloons
+80107830,items_update,solid,item follows its balloon; or floats to the player with sparkles
+801079E8,item_get_start,solid,stores the hit index and item; starts the process
+80107A7C,item_get_process,solid,pops the balloon and moves the item to the player in 30 frames
+80107C74,camera_zoom_out_process,solid,1000 to 1500 in 30 frames
+80107D78,camera_zoom_in_process,solid,1500 back to 1000
+80107E94,camera_to_bowser_process,solid,started when Bowser has come in
+80107F94,timer_process,solid,ten second banner timer; ends when the shot is made
+8010805C,arrow_init,solid,model 94/5
+8010817C,arrow_update,solid,flies 23 per frame; hit gives the item and a miss starts the return
+8010829C,arrow_shoot,solid,starts at the player with the bow sound
+80108354,arrow_return_process,solid,missed arrow flies up and comes down on the own balloon
+801088C0,shoot_input_process,solid,waits for A; COM waits until its balloon is in an angle window by level
+80108C18,burst_create,solid,models 94/17 and 94/18 coloured per character
+80108E5C,burst_update,solid,grows for 30 frames then hides
+80108F2C,burst_start,solid,places it; own colour when at the own balloon
+80109044,smoke_init,solid,93/8 for five places
+801090EC,smoke_update,solid,hides after the motion ends
+801091FC,balloons_vanish,solid,all balloons; strings and items replaced by smoke
+8010934C,smoke_at_player,solid,
+801093DC,bowser_init,solid,model 10/238 at the side
+801094B0,bowser_update,solid,position; turns the head part c162_000-atama
+80109594,bowser_laugh_process,solid,slides in; camera; nods the head with sound 2a0
+80109680,deflect_effect_init,inferred,model 11/3
+801096E8,deflect_effect_show,inferred,shown when the arrow bounces

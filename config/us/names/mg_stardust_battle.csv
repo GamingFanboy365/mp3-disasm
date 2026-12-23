@@ -1,0 +1,95 @@
+address,name,status,note
+80105D18,objects_create,solid,
+80105DA0,scene_update,solid,jump table over the scene number from entrance to ending
+801065D8,abort_check,solid,fades out and leaves when the pause menu asks for it
+80106690,win_sequence,solid,new record banner saved in value 9; winner banner and music
+80106A3C,lose_sequence,solid,boss motion; lose banner and bgm 6b
+80106B60,win_boss_leave,solid,player turns to the boss while it leaves
+80106C30,lose_boss_leave,inferred,player is hit out while the boss changes state
+80106D0C,player_create,solid,human player and its work
+80106EB0,player_init,solid,loads character with item hook and motions
+801073F4,player_update,solid,star hits; floor changes; shadow; carry and throw
+80107760,player_carry_update,solid,picks up a landed star at item_hook; holds and throws it
+80107DCC,player_floor_change,solid,leave; enter; update and draw functions from tables
+80107E84,player_texture_swap,solid,exchanges texture pointer with the second model
+80107F34,player_turn_to_boss,solid,
+80107FA4,player_look_start,inferred,
+80107FE8,player_look_is_done,inferred,tests step 2 and counter
+80108074,player_walk_back_start,inferred,
+801080EC,player_script_clear,solid,
+80108120,player_look_script,inferred,motions 28 and 29 in order
+801081FC,player_walk_back_script,inferred,walks to a fixed point when it is outside the middle
+801082C4,player_play_script,inferred,keeps the player idle and facing front for the boss states
+80108404,player_normal_enter,solid,table entry; jump speed and gravity
+80108454,player_water_enter,solid,table entry; lower jump speed for the water floor
+801084B0,player_water_update,solid,table entry; slows the stick input
+801086E8,player_water_draw,solid,table entry; makes wave rings on steps and landing
+8010882C,player_ice_enter,inferred,mirrored model as reflection; third floor kind with low friction
+801089BC,player_ice_draw,inferred,table entry; mirrored model follows below the floor
+80108AC4,player_ice_leave,inferred,table entry; deletes the mirrored model
+80108B34,stage_create,solid,
+80108C14,stage_init,solid,round floor; floor models 98/2 to 98/4 and background
+80108D84,stage_update,solid,scrolls the background texture
+80108EC4,model_texture_scroll,solid,sets tile size offsets for one part
+80109128,floor_change,solid,leave and enter functions of three floor kinds
+8010929C,floor_get,solid,
+801092F0,player_keep_inside,solid,limits the distance to 525
+801093CC,floor_normal_enter,solid,table entry; friction values
+80109424,floor_water_enter,solid,table entry; collects the vertices for waves; prints VTX OVER
+80109B18,floor_water_update,solid,moves the vertices by the wave rings
+80109F94,floor_water_leave,solid,frees the buffers
+80109FE4,waves_init,solid,64 rings of 60 bytes
+8010A04C,wave_add,solid,
+8010A204,wave_add_near_vertices,inferred,wave where the star touches the water
+8010A418,waves_update,solid,radius and strength of each ring
+8010A5A4,waves_free,solid,
+8010A5E0,floor_ice_enter,inferred,table entry; low friction; part comet-nagare
+8010A690,floor_ice_update,inferred,scrolls the comet part
+8010A74C,boss_init,solid,model 10/290 with motions
+8010AAC4,boss_update,solid,jump table with 18 states: hover; drop stars; charge; hit; leave
+8010BFE4,boss_move_height,solid,target height and frame count
+8010C06C,boss_damage_start,inferred,state 11 unless it is in state 7
+8010C0C8,boss_fly_to_view,solid,path to a point before the camera
+8010C1F8,boss_set_motion,solid,number; time; speed and attribute
+8010C2CC,boss_set_motion_time,solid,
+8010C44C,boss_state15_start,inferred,motion 1 and state 15
+8010C498,boss_leave_start,solid,state 17 with sound 50b
+8010C508,boss_get_state,solid,
+8010C538,star_angles_init,solid,
+8010C5A8,star_angles_shuffle,solid,even angles with random offset in random order
+8010CA48,star_angle_get,solid,
+8010CB34,stars_init,solid,ten star slots with two star models and a shadow
+8010CE5C,stars_update,solid,jump table: fall; bounce; lie; carried; thrown; hit
+8010DADC,star_create,solid,first free slot with position and speed
+8010DE64,star_drop,solid,from height 600 to a random point
+8010DF70,star_delete,solid,
+8010E03C,star_find_nearest,solid,landed stars in reach and in front of the player
+8010E300,star_get,solid,
+8010E35C,star_throw,solid,speed 32 along the facing with the player voice
+8010E46C,star_set_position,solid,
+8010E524,star_hit_check,solid,falling or thrown stars against player or boss within 135
+8010EA04,stars_push_player,solid,
+8010ED7C,stars_clear,solid,effect at each star; then deletes it
+8010EE7C,timers_init,solid,digit sprites for time and record
+8010F0E8,timers_update,solid,pulse and slide of the two time displays
+8010F400,timer_set_frames,solid,frames to minutes; seconds and hundredths
+8010F580,timer_pulse_start,solid,
+8010F5B0,timer_leave_start,solid,
+8010F5E0,particles_init,solid,
+8010F73C,particles_update,solid,
+8010F890,particle_create,solid,
+8010FA60,hit_effects_init,solid,
+8010FBCC,hit_effects_update,solid,hides after the motion ends
+8010FCBC,hit_effect_create,solid,
+8010FE74,boss_rays_init,inferred,sixteen ray models in random order around the boss
+80110364,boss_rays_update,inferred,
+80110758,boss_rays_set_position,inferred,
+80110780,boss_rays_show,inferred,first n of sixteen
+801107C4,boss_rays_spread_start,inferred,
+801107E4,camera_init,solid,
+80111004,camera_update,solid,jump table for the ease kinds; keeps angles in 0 to 360
+80111C2C,angle_approach,solid,turns towards a target by at most the step
+80112220,player_part_get_matrix,solid,player transform times a named part
+801122D0,ray_model_create,inferred,custom model with its own drawing list
+801127B8,ray_model_draw,inferred,
+80112980,particle_model_create,solid,custom model from sprite data

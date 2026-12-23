@@ -1,0 +1,53 @@
+address,name,status,note
+80105B94,game_state_init,solid,allocates shared state 16 items players and teams
+80105DBC,stage_create,solid,creates objects and sorts players into two rafts
+80106064,stage_init,solid,pond 50/0 and thrower 10/279 with its tasks
+80106988,water_init,solid,loads model 50/1
+801069FC,water_update,solid,scrolls the water with a sine
+80106B6C,model_attach_to_part,solid,stores a model tree in a named part of another
+80106CE4,player_init,solid,character paddle by hand and tasks
+801073AC,player_update,solid,task group and motion tick
+801073E4,rafts_init,solid,loads raft 50/2 twice and adds the raft tasks
+801075B8,camera_place_task,solid,sets view once then ends
+80107638,score_update,solid,tens and units of both teams capped at 99
+8010788C,timer_task,solid,counts 900 frames then the finish banner
+801079D4,start_task,solid,sound start banner and the input tasks
+80107B2C,winner_task,solid,compares results and plays motions voices and banner
+80107E1C,thrower_turn_task,solid,random direction every time; back to front at the end
+80108178,thrower_motion_task,solid,waits a random time then plays the throw motion
+80108368,thrower_throw_task,solid,throws two or more items at frame 30
+801087DC,items_update_task,solid,flight splash floating and sinking of 16 items
+80108D10,items_vanish_task,solid,smoke for every item at the end
+80108E2C,item_launch,solid,start speed by angle and life time by kind
+8010910C,item_find_free,solid,searches the part of the pool for one kind
+801091F8,player_com_task,solid,row rhythm by COM level
+801094C4,player_input_task,solid,A press rows and stick turns
+80109718,player_motion_update,solid,applies the requested motion
+80109804,player_motion_set,solid,stores motion and request flag
+80109814,player_motion_queue,solid,stores the next motion
+8010981C,com_steer_task,solid,turns the raft to the nearest floating item
+80109BD4,rowers_place_task,solid,puts both players on the raft and picks the row motion
+8010A224,player_blink_task,solid,hides and shows a hit player for 21 steps
+8010A398,raft_move_task,solid,sums the strokes of both rowers into speed and turn
+8010ABCC,raft_collide_task,solid,raft against raft pond edge and items
+8010B574,input_tasks_start,solid,pad or COM task per player
+8010B820,pools_init,solid,allocates sprite effect picture and task pools
+8010B8B4,task_group_init,solid,allocates n task records and the order list
+8010BEE8,hud_sprite_add,solid,pool of 20 sprites
+8010C16C,hud_sprites_update,solid,hides sprites whose animation has ended
+8010C4D0,effect_play,solid,transform rotation and delay of an effect entry
+8010C664,effects_update,solid,start delay and end of the animation
+8010C804,picture_add,solid,billboard from a sprite file into a pool of 16
+8010C98C,picture_find_free,solid,hidden entry of the wanted kind
+8010CA30,picture_play,solid,shows an entry at a position
+8010CAD4,picture_follow,solid,shows an entry tied to three pointers
+8010CC64,picture_get,solid,pointer to entry n
+8010CC9C,picture_model_get,solid,model record of entry n
+8010CCF0,pictures_update,solid,follows the camera and steps the frames
+8010F410,task_end_self,solid,ends the task that calls it
+8010F44C,collider_set_points,solid,replaces points and height
+8010F580,body_check_colliders,solid,tests one body against its list by shape type
+801059BC,scene_setup,solid,same code as mg_baby_bowser_broadside 801059BC with other constants
+8010C214,effect_add,solid,same code as mg_baby_bowser_broadside 8010A8C4 with other constants
+8010C324,effect_add_clone,solid,same code as mg_baby_bowser_broadside 8010A9D4 with other constants
+8010C42C,effect_find_free,solid,same code as mg_baby_bowser_broadside 8010AADC with other constants

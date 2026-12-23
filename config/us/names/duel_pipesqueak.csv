@@ -1,0 +1,46 @@
+address,name,status,note
+80105B64,scene_direct_entry,solid,same role as in duel_gate_guy
+80105BA0,scene_new_game,solid,same role as in duel_gate_guy
+80106244,attack_camera_on,solid,same code as in duel_gate_guy
+8010B52C,bowser_fire_on,solid,same code as in duel_gate_guy
+8010B540,bowser_fire_off,solid,same code as in duel_gate_guy
+8010D9F8,scene_objects_init,solid,same role as in duel_gate_guy
+8010DB04,scene_return,solid,same code as in duel_gate_guy
+8010DCAC,windup_host_create,solid,same role as in duel_gate_guy
+8010DDF0,blue_machine_shake_process,solid,same code as in duel_gate_guy
+8010DF6C,blue_machine_shake_start,solid,same code as in duel_gate_guy
+8010E00C,blue_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E1B8,blue_machine_eject_process,solid,same code as in duel_gate_guy
+8010E2D0,blue_machine_eject_start,solid,same code as in duel_gate_guy
+8010E2FC,blue_machine_reset,solid,same code as in duel_gate_guy
+8010E3FC,red_machine_shake_process,solid,same code as in duel_gate_guy
+8010E578,red_machine_shake_start,solid,same code as in duel_gate_guy
+8010E618,red_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E7C4,red_machine_eject_process,solid,same code as in duel_gate_guy
+8010E8DC,red_machine_eject_start,solid,same code as in duel_gate_guy
+8010E908,red_machine_reset,solid,same code as in duel_gate_guy
+8010E958,pipe_create,solid,one of four pipe models at spaces 25 27 32 33
+8010EA1C,pipes_init,solid,creates all four pipes
+8010EA74,com_front_chance,inferred,same role as in duel_gate_guy
+80111C30,windup_host_event,solid,same role as in duel_gate_guy
+80112400,happening_return_to_start,solid,same role as in duel_gate_guy
+80113AE0,com_pipe_36_red,inferred,COM table condition at space 36 when player 2 decides
+80114030,com_pipe_36_blue,inferred,COM table condition at space 36 when player 1 decides
+8011454C,com_pipe_37_red,inferred,COM table condition at space 37 when player 2 decides
+8011485C,com_pipe_37_blue,inferred,COM table condition at space 37 when player 1 decides
+80114D80,com_pipe_34_blue,inferred,COM table condition at space 34 when player 1 decides
+801152E0,com_pipe_34_red,inferred,COM table condition at space 34 when player 2 decides
+8011580C,com_pipe_35_blue,inferred,COM table condition at space 35 when player 1 decides
+80115B18,com_pipe_35_red,inferred,COM table condition at space 35 when player 2 decides
+80116000,pipe_travel,solid,player and partners jump in; fade; come out of one of the other pipes at random
+80116C54,space_36_choose_pipe,solid,direction arrows; may enter the pipe at 25
+80116D84,space_37_choose_pipe,solid,direction arrows; may enter the pipe at 27
+80116EB4,space_34_choose_pipe,solid,direction arrows; may enter the pipe at 32
+80116FE4,space_35_choose_pipe,solid,direction arrows; may enter the pipe at 33
+80117124,space_11_route,solid,next space 35 when walking up
+801171C4,space_9_route,solid,previous space is 35 after a step in reverse
+80117210,space_12_route,solid,sets the previous space by the walking direction
+8011725C,return_get_previous_space,inferred,same code as in duel_gate_guy
+80117264,players_meet_check,inferred,compares the next space with the space of the opponent
+801172D4,opponent_to_windup_host,solid,teleports the other player to space 38 for the bonus mini-game
+801173F0,windup_host_leave_event,solid,empty here; second event of space 38

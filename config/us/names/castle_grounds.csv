@@ -1,0 +1,167 @@
+address,name,status,note
+801059D0,scene_init,solid,camera lights text and window setup shared by the three event entries
+80105C7C,sprites_clear,solid,marks 64 sprite slots and their data handles as free
+80105D24,sprite_get,solid,returns the sprite object of a slot
+80105D40,sprite_data_load,solid,loads sprite data and keeps the handle in a table
+80105D78,sprite_data_free,solid,frees the handle of a table entry
+80105DD0,sprite_create,solid,creates a sprite from a loaded handle and puts it at 160 120
+80105E38,sprite_delete,solid,deletes the sprite of a slot
+80105EA8,sprite_load_and_create,solid,sprite_data_load then sprite_create with the same slot
+80105EDC,sprite_load_and_create_attr,solid,as before and sets attribute 4000h
+80105F84,sprite_show,solid,sprobj_show on a slot
+80105FB4,sprite_hide,solid,sprobj_hide on a slot
+80105FE4,sprite_enable,solid,only calls sprite_show
+80106000,sprite_disable,solid,only calls sprite_hide
+8010601C,sprite_set_position,solid,stores x y in the slot and moves the sprite
+80106074,sprite_get_position,solid,reads the stored x y
+801060A4,sprite_set_scale,solid,stores and applies the scale
+801060F4,sprite_set_alpha,solid,sprobj_set_alpha on a slot
+8010612C,sprite_set_attr,solid,sprobj_set_attr on a slot
+80106160,sprite_clear_attr,solid,sprobj_clear_attr on a slot
+80106194,sprite_set_priority,solid,sprobj_set_priority on a slot
+801061C8,sprite_set_animation,solid,sets the frame then animation number and mode of a slot
+80106234,models_clear,solid,marks 64 model slots as free
+80106280,model_slot_load,solid,loads a model into a slot and resets its transform
+8010631C,model_slot_load_motion,solid,loads a motion file and stores its handle in a slot
+801063A4,model_slot_delete,solid,deletes the model and the motion of a slot
+8010648C,model_slot_get,solid,returns the model number of a slot
+801064D4,model_slot_set_rotation,solid,stores and applies the rotation
+8010653C,model_slot_set_position,solid,stores and applies the position
+801065B0,model_slot_set_scale,solid,stores and applies the scale
+80106618,model_slot_get_position,solid,reads the stored position
+8010666C,model_slot_get_rotation,solid,reads the stored rotation
+801066FC,model_slot_hide,solid,model_change_attr with mask 4 set
+8010673C,model_slot_show,solid,model_change_attr with mask 4 cleared
+8010677C,model_slot_set_motion_attr,solid,replaces all motion attribute bits
+801067C0,model_slot_shift_motion,solid,blends to the motion held by another slot
+80106830,model_slot_change_motion_attr,solid,masked change of the motion attribute bits
+80106874,model_slot_set_motion_speed,solid,model_set_motion_speed on a slot
+801068AC,model_slot_set_motion_time,solid,converts an integer frame and sets the motion time
+80106910,model_slot_wait_motion_end,solid,yields until the motion time equals the motion length
+801069B0,model_slot_is_motion_end,solid,compares the motion time with the motion length
+80106A38,model_slot_link_motion,inferred,joins the motion handle of one slot to another slot's model
+80106AA8,background_sprite_create,solid,loads one picture and shows it at the screen centre
+80106B0C,background_sprite_delete,solid,deletes that sprite and its data
+80106B38,message_copy_if_text,solid,passes message numbers through and copies strings held in RAM
+80106BA0,window_open,solid,jump table on the style picks one of six window builders
+80106DEC,window_create_style_0,solid,builder for style 0
+80106F38,window_create_style_1,solid,builder for style 1
+801070A0,window_create_style_2,solid,builder for style 2
+80107248,window_create_style_3,solid,builder for style 3
+80107314,window_create_style_4,solid,builder for style 4
+801073E0,window_create_style_5,solid,builder for style 5
+801074AC,windows_clear,solid,marks 32 window slots as free
+801074F0,window_close,solid,closes and deletes a window slot and frees its copied text
+801075D4,windows_close_all,inferred,walks the 32 window slots and calls window_close
+80107638,window_set_scale,solid,win_set_scale on a slot
+80107668,window_set_position,solid,win_set_position on a slot
+801076D0,window_show,solid,win_show on a slot
+80107700,window_hide,solid,win_hide on a slot
+80107730,window_set_message,solid,finishes the old text and starts another message in a slot
+801077FC,window_set_insert,solid,sets one inserted text argument of a slot
+80107838,window_choice,solid,returns the answer index of a yes/no message
+8010788C,window_wait,solid,yields until win_wait says the text is finished
+801078E0,wait_button,solid,yields until one of the given buttons is pressed
+8010791C,window_set_priority,solid,win_set_priority on a slot
+80107954,debug_wait_camera_print,solid,prints a number and the camera position target and up vector until a button is pressed
+80107B08,assign_pads,solid,gives connected pads to the four players and unused numbers to the rest
+80107CB0,scene_start,solid,clears the slots and creates the main process
+80107CEC,main_process,solid,intro and greeting; runs the destination menu then changes to the chosen scene
+801088AC,camera_model_process,solid,each frame copies the camera from the camera model
+801088F8,camera_process,solid,each frame applies the stored camera vectors
+8010893C,camera_model_apply_and_kill,solid,applies the camera model once and ends the given process
+8010899C,camera_start,solid,takes the current camera vectors and starts camera_process
+801089DC,camera_get,solid,copies position target and up vector out of the stored camera
+80108A34,camera_set,solid,copies position target and up vector into the stored camera
+80108A94,camera_model_apply,solid,reads the camera model and applies it
+80108AE0,camera_model_read,solid,reads eye and target from the camera model and derives the up vector
+80108F8C,camera_apply,solid,cam_set_lookat and cam_build_matrices
+80108FC4,camera_move_clear,solid,clears the pointer to the camera move object
+80108FD0,camera_move_update,solid,interpolates the camera target with a sine over the given frames
+80109154,camera_move_stop,solid,deletes the camera move object
+80109188,camera_move_to,solid,starts a move of the camera target to a destination
+80109290,camera_shake_update,solid,adds random offsets to the stored camera and ends after 33 frames
+80109408,camera_shake_stop,solid,deletes the shake object
+80109444,camera_shake_start,solid,creates the shake object with the current camera saved
+801094A8,angle_between,inferred,atan2 of the difference of two points
+801094F0,direction_interpolate,inferred,blends two horizontal directions the short way round and returns a unit vector
+801096D4,camera_turn_update,inferred,moves the target along an arc by interpolating its direction
+80109968,camera_turn_to,inferred,like camera_move_to with the arc update; nothing calls it
+80109A58,stick_to_dpad,solid,turns the stick into direction button bits once per push
+80109B74,lifts_clear,inferred,clears the records of the three star lifts
+80109BC0,lift_float_update,inferred,sine bobbing of a star lift
+80109C8C,lift_float_stop,inferred,deletes the bobbing object of a star lift
+80109CEC,lift_float_start,inferred,creates the bobbing object with a random phase
+80109DB8,lift_land_update,inferred,lowers the star lift to height 10 over ten frames
+80109E90,lift_land_start,inferred,replaces the bobbing by the landing
+8010A068,lift_leave_drop_update,inferred,last part: the chosen lift drops 400 units and is hidden
+8010A1C4,lift_leave_wait_update,inferred,holds 21 frames then plays the sound and starts the drop
+8010A2E8,lift_leave_spin_update,inferred,spins the lift in place
+8010A420,lift_leave_approach_update,inferred,moves the chosen lift to 0 200 300 while spinning
+8010A674,star_float_update,solid,sine bobbing of the Millennium Star model; it turns to the camera
+8010A84C,star_enter_update,solid,flies the Millennium Star to 0 25 300 then switches to floating
+8010A9B8,star_enter_start,solid,creates the entrance of the Millennium Star
+8010AA48,star_float_start,solid,creates the floating of the Millennium Star at its place
+8010AAC0,star_exit_update,solid,moves the star down to y -400 over 20 frames
+8010ABB4,star_exit_start,solid,creates the exit of the star
+8010AC3C,star_face_camera,solid,turns model slot 10 towards the camera
+8010ACA8,star_jump_fall_update,inferred,last part of the jump: the star drops 400 units and is hidden
+8010AD74,star_jump_wait_update,inferred,waits 31 frames
+8010ADC8,star_jump_rise_update,inferred,moves the star along an arc to the point in front of the camera
+8010AF18,star_jump_start,inferred,starts the arc used when the final battle is accepted
+8010AF90,models_load,solid,loads castle star lifts cannon statues star and cloud models and places them
+8010B6B0,models_delete,solid,deletes every model slot of the scene
+8010B75C,lift_set_transform,inferred,stores the position of a lift and applies it
+8010B790,lift_set_position,inferred,stores position and floor height of a lift
+8010B804,lift_set_angle,solid,stores the angle of a lift
+8010B824,lift_apply_transform,inferred,writes the matrices of the lift and of the part that follows it
+8010B940,lift_add_angle,solid,adds to the angle and wraps at 360
+8010B9C4,camera_model_start,solid,plays the opening camera model and starts camera_model_process
+8010BA70,menu_run,solid,destination menu loop: cursor A and B; then the leaving animation of the choice
+8010C094,saved_games_draw,solid,creates the sprites for the saved Battle Royal and Duel games (characters map turns)
+8010C874,saved_games_show,solid,shows those sprites and leaves out unused digits and COM marks
+8010CA30,saved_games_hide,solid,hides them
+8010CB34,saved_games_delete,solid,deletes them
+8010CC38,saved_games_choose,solid,lets the player pick one of the two saved games with left and right
+8010CD00,menu_select,solid,A on a destination: jump table with rules questions overwrite warnings and results
+8010D8DC,menu_move,solid,moves the cursor between destinations; jump table on the current one
+8010DC6C,menu_describe,solid,shows the message of the destination under the cursor
+8010DE88,menu_focus,solid,moves camera target and cursor to the destination
+8010DF70,cursor_create,solid,creates the hand cursor sprite in slot 1
+8010DFB4,cursor_delete,solid,deletes sprite slot 1
+8010DFD0,cursor_update,solid,puts the cursor on the current destination
+8010E000,destination_get_screen_position,solid,projects the 3D point of a destination to the screen
+8010E138,destination_get_position,solid,returns the 3D point the camera looks at for a destination
+8010E22C,sprite_move_y,inferred,adds to the y position of a slot
+8010E280,cursor_slide,solid,moves the cursor in eight frames to the next destination
+8010E3A4,highlight_apply,solid,pulses or spins the model of the selected destination
+8010E50C,highlights_clear,solid,clears 21 highlight records
+8010E558,highlight_stop,solid,deletes the highlight object of a destination
+8010E5B8,highlights_stop_all,solid,stops all 21
+8010E5F0,highlight_update,solid,counts frames and calls highlight_apply
+8010E6D8,highlight_start,solid,creates the highlight object with its period
+8010E790,camera_process_end,inferred,kills the camera process and clears a model setting
+8010E7B4,saved_games_read,solid,loads both saved board games and keeps characters COM bits map and turns
+8010E984,status_create,solid,creates the panel with story difficulty and character or the party mode panel
+8010EBC4,status_delete,solid,deletes sprites 6 to 9
+8010EBF8,status_show,solid,shows sprites 6 to 9
+8010EC74,angle_to,inferred,atan2 used to face the camera
+8010ECAC,rumble_pulse_update,solid,short rumble every 12 frames
+8010ED00,rumble_pulse_start,solid,creates the rumble object
+8010ED3C,star_level_chart_run,solid,shows the Star Level chart (message 5F01h) and switches its two pages with left and right
+8010F204,board_get_name_index,solid,maps the story stage number to the board name index
+8010F214,board_get_index_in_mode,solid,board number within its own mode (index minus 6 for Duel boards)
+8010F234,board_get_mode,solid,returns 1 for Battle Royal boards and 2 for Duel boards
+801064B0,model_slot_get_motion,solid,returns the motion handle of a slot (second table)
+801066B4,model_slot_get_scale,solid,reads the stored scale
+80109FCC,model_replay_update,inferred,sets the motion attributes every 50 frames
+8010A020,model_replay_start,inferred,creates the replay object; nothing calls it
+8010A62C,lift_leave_start,inferred,creates the object that runs the four leaving parts of a lift
+8010EC40,status_hide,solid,hides sprites 6 to 9
+80105C50,slots_clear,solid,clears the sprite model and window slots
+80105F20,sprite_unload,solid,sprite_delete then sprite_data_free
+80105F4C,sprites_unload_all,solid,sprite_unload on all 64 slots
+80106454,models_delete_all,solid,model_slot_delete on all 64 slots
+80105BD8,start_event_0,solid,entry of the event table for event 0
+80105BFC,start_event_1,solid,entry of the event table for event 1
+80105C20,start_event_2,solid,entry of the event table for event 2

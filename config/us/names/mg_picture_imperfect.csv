@@ -1,0 +1,15 @@
+address,name,status,note
+80105BA8,sprites_load,solid,picture parts by the chosen picture type
+80105E68,game_params_init,solid,fills the engine's game settings block
+80105EF4,cameras_init,solid,four cameras on quarter screens
+80106154,main_update,solid,switch on phase; fade and return
+8010629C,player_init,solid,character; ! block; part sprites for one screen
+80107820,player_update,solid,jump into the block; stops a part; result
+801081E4,com_update,solid,presses A when a wanted part is shown by level odds
+801083C0,part_cycle_tick,inferred,steps four part counters at different rates with a sound
+80108688,part_select_update,solid,cycles the current part and scores the stopped one
+80108A64,parts_hide,solid,hides the five sprites of the current part
+80108C20,result_show,inferred,colours; scales and shows the points of one player
+80109284,score_roll_show,solid,random digits then the real score
+80109608,screen_init,solid,frames; divider and sample picture sprites
+80109AC4,intro_picture_update,solid,shows the sample picture then fades it

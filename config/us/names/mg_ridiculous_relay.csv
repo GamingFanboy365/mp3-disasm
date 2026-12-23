@@ -1,0 +1,17 @@
+address,name,status,note
+80105D40,scene_main_init,solid,clears the race variables and sorts the players by group
+80105F48,scene_main,solid,jump table: start race winner fade and return
+80106610,particle_sprite_create,solid,loads a texture file and makes an effect with it
+801066A0,stage_init,solid,loads sprites 40/17 to 40/41 and models of props snow and finish line
+80106D28,stage_update,solid,calls stage_draw then the pause check
+80106D4C,stage_draw,solid,writes display lists for ground sprites button hints and progress on both halves
+80108DE8,background_draw,solid,layer 0 callback with the scrolling sky and hills of both halves
+8010AE4C,player_init_0,solid,racer_init with index 0 and the race update as callback
+8010AE80,player_init_1,solid,racer_init with index 1
+8010AEAC,player_init_2,solid,racer_init with index 2
+8010AED8,player_init_3,solid,racer_init with index 3
+8010AF04,racer_init,solid,loads character motions and the vehicle by group and leg
+8010B474,world_to_screen_x,inferred,projects a point and returns the first screen coordinate
+8010B4A8,race_update,solid,input COM movement and animation of all legs; largest function here
+80110BF4,sfx_play_if_enabled,solid,returns 0 when sound is off in the demo
+80110C3C,player_voice_play,solid,adds the character number to the sound; same demo test

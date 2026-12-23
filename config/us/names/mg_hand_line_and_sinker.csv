@@ -1,0 +1,39 @@
+address,name,status,note
+80105CF0,scene_main_init,solid,clears the scene variables and sets scene_main
+80105D28,scene_main,solid,jump table over the engine state: opening play ending exit
+80105EE8,stage_init,solid,loads pond models and the water texture parameters
+80105FA4,stage_update,solid,scrolls the water grid texture
+80106040,player_init_0,solid,player_init with index 0
+80106070,player_init_1,solid,player_init with index 1
+801060A0,player_init_2,solid,player_init with index 2
+801060D0,player_init_3,solid,player_init with index 3
+80106100,player_init,solid,loads the angler with rod or a fish by group
+8010689C,angler_update,solid,angler states: aim cast wait reel and throw
+80107420,angler_com_input,solid,random aim spread by COM level then stick values
+80107A3C,angler_com_pick_fish,solid,random choice between fish that are free
+80107B24,lure_update,solid,flight of the hand lure then sinking hit test and line length
+801080F0,lure_find_fish,solid,returns the fish close to the lure
+801081D0,fish_update,solid,fish states: swim dash with A caught
+80108880,fish_com_input,solid,random swim direction and dash by COM level
+80108C5C,fish_jump_update,solid,jump table free states: tilt rise turn and splash into the pond
+80108F44,fish_gather_update,solid,swims to the pond centre while keeping distance from others
+801092B8,stick_to_cast_power,solid,projects the stick on its angle and limits it to 70
+801093A4,opening_update,solid,fade in and camera move then the fish jump
+80109584,angler_win_update,inferred,ending when every fish is caught: shows angler and moves camera
+80109B9C,ending_update,solid,waits for the lure counts the fish left and plays the ending
+8010A554,fish_find_center,solid,fish nearest to the origin
+8010A5F0,splash_models_load,solid,loads six copies of models 34/4 and 34/5
+8010A6D0,splash_create,solid,takes a free slot and starts splash model 34/4 or 34/5
+8010A904,splash_small_update,solid,follows its parent and deletes itself at the end of the motion
+8010AAEC,line_solve_curve,solid,Newton iteration with a numeric slope
+8010ABD4,line_length_error,solid,parabola arc length minus the wanted length
+8010AD7C,line_build,solid,points of the hanging fishing line between rod and lure
+8010B0FC,lure_sound_update,solid,sound volume from the distance to the angler
+8010B1E4,fish_move,solid,moves a fish with collision against others and the pond edge
+8010B5B0,camera_init,solid,one camera with the default callback
+8010B5EC,camera_move_start,solid,stores start and end views and creates the mover
+8010B750,camera_move_update,solid,interpolates eye target and zoom
+8010BA64,scene_exit,solid,returns one scene
+8010BA80,line_create,solid,custom model with vertex and display list buffers and a colour
+8010BB58,line_draw,solid,writes line vertices; error string Line Count err
+8010BE6C,line_delete,solid,frees the line model and its buffers

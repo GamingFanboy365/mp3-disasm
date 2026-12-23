@@ -1,0 +1,96 @@
+address,name,status,note
+801059D0,scene_init,solid,objects camera scissor lights and windows
+80105C08,start_event_0,solid,entry of the event table for event 0
+80105C2C,start_event_1,solid,entry of the event table for event 1
+80105C50,start_event_2,solid,entry of the event table for event 2
+80105C80,start_common,solid,only clears the end flag
+80105C9C,title_start,solid,creates title_process
+80105CD8,opening_start,solid,creates opening_process
+80105D14,opening_create_story_child,solid,creates opening_story_process as a child of the caller
+80105D6C,opening_process,solid,runs the opening story; Start ends it early; then the castle or the title
+80105F68,title_create_logo_child,solid,creates title_logo_process as a child of the caller
+80105FC0,title_process,solid,title screen loop: Start goes to scene 121 and the timeout to scene 88
+80106188,is_start_pressed,solid,Start on controller 1 when a pad was found at boot
+801061C0,end_flag_clear,solid,clears the flag that ends the scene
+801061CC,end_flag_set,solid,stores the flag that ends the scene
+801061D8,end_flag_get,solid,returns that flag
+801061F0,slots_clear,solid,clears the sprite model and window slots
+801062C4,sprite_get,solid,returns the sprite object of a slot
+801064C0,sprite_unload,solid,sprite_delete then sprite_data_free
+801064EC,sprites_unload_all,solid,sprite_unload on all 64 slots
+80106584,sprite_enable,solid,only calls sprite_show
+801065A0,sprite_disable,solid,only calls sprite_hide
+801067D4,models_clear,solid,marks 160 model slots as free
+801069F4,models_delete_all,solid,model_slot_delete on all 160 slots
+80106A50,model_slot_get_motion,solid,returns the motion handle of a slot
+80106B50,model_slot_set_scale,solid,stores and applies the scale
+80106C54,model_slot_get_scale,solid,reads the stored scale
+80107048,background_sprite_create,solid,loads one picture and shows it at the screen centre
+801070AC,background_sprite_delete,solid,deletes that sprite and its data
+801080A8,opening_init,solid,clears slots camera effects and the board background data
+80108118,narration_window_open,solid,opens a style 4 window at 160 194
+80108148,opening_story_process,solid,whole opening story: star birth to Millennium Star and Bowser scene; messages 4D00h to 4D26h
+80110B3C,opening_exit,solid,frees windows effects models sprites and background
+80110B90,screen_shake_clear,solid,clears the pointer to the shake object
+80110B9C,screen_shake_stop,solid,restores the viewport and deletes the shake object
+80110C04,screen_shake_update,solid,moves the viewport up and down by a random falling amount
+80110D8C,screen_shake_start,solid,creates the shake object with frame count and strength
+80110DE8,character_create,inferred,loads a character model at a position with looping motion off
+80110E80,shadow_create,inferred,loads model 0/9 at a floor position
+80110F10,models_unload,solid,only calls models_delete_all
+80110F2C,sprites_unload,solid,only calls sprites_unload_all
+80110F48,camera_init,solid,default eye target and up vectors
+80110FB0,camera_set,solid,stores eye and target and creates the camera object
+8011105C,camera_apply,solid,cam_set_lookat and cam_build_matrices on the stored vectors
+80111090,camera_update,solid,object callback that calls camera_apply
+801110AC,camera_get_vectors,solid,returns the stored eye and target
+801110F0,camera_set_vectors,solid,replaces the stored eye and target
+801111AC,angle_step,inferred,turns an angle towards another by a limited amount
+8011124C,direction_turn,inferred,angle between two directions with wrap at 360 and a blend factor
+80111490,angle_interpolate,inferred,blends an angle towards a direction the short way round
+80111580,star_birth_run,solid,120 frames in which two particle systems spiral into the centre
+801117D4,sparkles_create,solid,loads model 17/18 and gives it a particle array
+80111984,star_dust_create,solid,the same model with the other particle callback
+80111C88,sparkles_emit,solid,starts one free particle at a position with random size and direction
+80111DDC,star_dust_emit,solid,starts one free particle with a given lifetime
+80111F58,sparkles_update,inferred,callback of sparkles_create
+80112120,star_dust_update,solid,moves and ages each particle of star_dust_create
+8011225C,title_init,solid,loads the title pictures 16/0 to 16/4 as sprites
+801124B4,title_logo_process,solid,fades the title picture and zooms the logo in; then blinks the text and waits 780 frames
+801128E0,title_exit,solid,frees the title sprites and slots
+80112944,effects_clear,solid,clears the object pointers of 16 effect records
+80112978,effects_stop_all,solid,effect_stop on all 16 records
+801129B0,effect_stop,solid,deletes the object of an effect record
+80112A10,effect_start,solid,replaces the object of a record by a callback and stores the record number
+80112A74,motion_alternate_update,solid,switches a model between two motions after a number of frames
+80112BA0,motion_alternate_start,solid,starts motion_alternate_update
+80112C8C,motion_repeat_update,solid,restarts a motion at time 0 every given number of frames
+80112D30,motion_repeat_start,solid,starts motion_repeat_update
+80112DD8,character_vanish_update,solid,narrows a character and its shadow to nothing inside sparkles
+80112FE4,character_vanish_start,solid,creates the sparkles at a character and starts the update
+801130B8,sparkle_burst_update,solid,emits sparkles at a point for 50 frames and frees them after 80
+80113240,sparkle_burst_start,solid,creates the sparkles at a model and starts the update
+80113314,bob_update,solid,moves a model up and down with a sine
+80113418,bob_start,solid,starts bob_update with position height and period
+801134FC,nodes_set_transform,solid,writes the matrices of two nodes of a model
+8011361C,nodes_bob_update,solid,sine movement of the two nodes
+8011373C,nodes_jump_update,solid,moves the two nodes in an arc to a target and then bobs
+801139B0,nodes_jump_start,solid,finds the two nodes and starts the arc
+80113AE8,hover_update,inferred,random swaying flight around a point with the model facing its path
+80113E8C,hover_leave_update,inferred,swaying flight from the present place to a target
+80114150,hover_leave_start,inferred,switches a hovering model to hover_leave_update
+80114250,hover_start,inferred,starts hover_update with random phases
+80114384,fade_rect_draw,solid,display list callback that fills the screen with the stored colour
+80114464,fade_set_color,solid,stores red green blue and alpha
+801144A8,fade_in_update,solid,lowers the alpha to 0 and then deletes the fade
+80114628,fade_out_update,solid,raises the alpha to full and keeps it
+8011477C,fade_delete,solid,deletes the callback model and its effect record
+801147D4,fade_in_start,solid,creates the callback model with fade_in_update
+8011487C,fade_out_start,solid,creates the callback model with fade_out_update
+80114924,fade_in_from_white,solid,fade_in_start with colour white
+80114964,fade_out_to_white,solid,fade_out_start with colour white
+80114A10,message_delay,solid,only calls prc_sleep; used after each narration text in demo mode
+80114A2C,no_controller_sprite_create,solid,loads picture 16/5 when no pad was found at boot
+80114AA8,no_controller_sprite_show,solid,shows that sprite when no pad was found at boot
+80114AD8,no_controller_sprite_hide,solid,hides it
+80114B08,no_controller_sprite_delete,solid,deletes it

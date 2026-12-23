@@ -1,0 +1,29 @@
+address,name,status,note
+80105C68,game_params_init,solid,fills the engine's game settings block
+80105CDC,camera_init,solid,one full screen camera
+80105E0C,camera_to_wide,inferred,eases the distance to 2200
+80105F60,camera_to_close,inferred,eases the distance to 700
+801060B0,camera_start_to_wide,inferred,eases the distance from 1060 to 2200
+80106204,camera_wide_to_start,inferred,eases the distance back to 1060
+80106358,main_update,solid,switch on phase; result; fade and return
+80106708,dancer_init,solid,eight Shy Guy sprites in a ring with torches
+80106BE0,dancer_torch_update,inferred,moves the torch and flame with its dancer
+80106E40,dancer_update,solid,ring movement and sprite direction
+80107504,leader_init,solid,masked Shy Guy with the three drums
+8010775C,leader_update,solid,plays the shown note and its motion
+801080DC,sequence_init,solid,first four random buttons; the rest empty
+80108198,sequence_random_button,solid,A B or Z; not repeating
+80108324,player_init,solid,character model; motions and start place
+80108810,player_update,solid,repeats the sequence; error; result pose
+8010A5FC,player_get_button,solid,pad press or COM choice by level and length
+8010A88C,note_record,solid,marks a note and stores a new one at the end
+8010A94C,drum_hit,inferred,drum motion; sound and rumble
+8010AD60,camera_loser_update,inferred,zooms out; waits 40 frames and zooms in
+8010AF10,smoke_trail_update,inferred,four smoke models follow a player
+8010B058,ground_init,solid,adds the water texture mizu_DEF
+8010B0E0,ground_update,solid,water blend by time
+8010B17C,hud_init,solid,note and frame sprites
+8010B6DC,hud_update,solid,shows the notes of the sequence
+8010C0F4,hud_note_position,solid,screen place of one note
+8010C14C,hud_clear_notes,solid,hides the note sprites
+8010C1A4,vec_direction,solid,angle from one point to another

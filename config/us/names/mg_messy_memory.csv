@@ -1,0 +1,42 @@
+address,name,status,note
+80105A3C,slots_clear,solid,resets 136 records of 132 bytes
+80105B7C,state_set,solid,stores the main state byte
+80105B88,divider_draw,solid,display list callback for the screen divider sprites
+801060E0,divider_update,solid,shows the divider in state 8 and hides it in state 12
+80106140,divider_init,solid,creates the callback model
+801061AC,divider_create,solid,loads the two divider sprites and its object
+8010622C,background_update,solid,scales the full and four way room pictures by state
+801063FC,background_init,solid,one full room picture and one split in four
+80106588,backgrounds_create,solid,two objects
+80106800,cursors_draw,solid,display list callback drawing the four player cursors
+80106C60,player_cursor_update,solid,moves the cursor; grabs items; Z toggles the curtain
+80107C88,com_cursor_update,solid,moves a COM cursor by level
+8010ACE4,com_update,solid,runs the COM cursor only in the playing state
+8010AD40,cursor_update,solid,grows the cursor then calls COM or player code
+8010B32C,cursor_init,solid,loads the character cursor sprite and start position
+8010B4CC,cursors_create,solid,four objects
+8010B5C8,player_update,solid,character motions; turning; result pose
+8010C03C,player_init,solid,loads the character model and motions
+8010C37C,players_create,solid,four objects
+8010C478,item_update,solid,chooses the shown items and places them per screen
+8010D55C,item_init,solid,sprite per item and screen
+8010D910,items_create,solid,ten items on five screens
+8010DA64,item_shadow_update,solid,follows the item sprite and scale
+8010E29C,item_shadow_init,solid,loads the shadow sprite
+8010E500,item_shadows_create,solid,ten shadows on five screens
+8010E654,toad_update,solid,seven Toads walk in and leave
+8010EBB0,toad_init,solid,loads the Toad model; clones for the others
+8010EE6C,toads_create,solid,seven objects
+8010EF10,smoke_update,solid,fades the smoke model in and out with sound
+8010F04C,smoke_init,solid,loads the smoke model hidden
+8010F15C,smoke_create,solid,one object
+8010F19C,curtain_update,solid,opens and closes by the player's curtain flag
+8010F3DC,curtain_init,solid,loads the curtain; position by player
+8010F644,curtains_create,solid,four objects
+8010F6E8,score_update,solid,counts up to the points of each player
+8010FA38,score_init,solid,two digits and the Pts sprite
+8010FBB0,scores_create,solid,three sprites for four players
+8010FDF0,main_update,solid,eighteen state switch with timer; result and exit
+801109BC,main_init,solid,clears the tables and creates every object group
+80110EC4,scene_init,solid,the real start code; the entry only calls it
+8010FC90,camera_place,solid,same code as mg_crazy_cogs 8010AF94 with other constants

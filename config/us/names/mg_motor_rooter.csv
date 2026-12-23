@@ -1,0 +1,67 @@
+address,name,status,note
+801059BC,scene_init,solid,heap; objects; lights; two cameras and the game work
+80105C1C,game_work_init,solid,finds the two players; allocates the player records; builds path and course
+80105F04,camera_wrap_angles,solid,keeps the angles of all cameras within 0 to 360
+80106044,scene_start,solid,fog; creates every object; installs the task lists and fades in
+80106298,camera_object_update,solid,runs task list 1 then wraps the camera angles
+801062BC,tunnel_init,solid,loads the tunnel pieces 87/3 to 87/6
+801064EC,tunnel_update,solid,
+80106508,barrier_init,solid,loads the electric ball and lightning sprites 87/8 to 87/14
+80106998,booster_init,solid,loads 87/2 for the speed panels of one player
+80106B7C,booster_object_update,solid,runs task list 3
+80106BAC,player_init,solid,loads the character and its shell shaped vehicle 87/0 or 87/1
+801070CC,player_object_update,solid,runs the task list of the player; motion update; wraps the angles
+80107210,hud_init,solid,speed lamps; face and barrier marks on the progress bar
+801076AC,hud_update,inferred,fades the lamps when the speed level changes
+801079E8,shock_effect_init,solid,loads shock 87/15 and smoke 87/16 as sprite models
+80107D50,shock_effect_update,solid,random smoke puffs and the shock animation
+801081D4,camera_init,solid,puts both cameras at the first path point
+801082E0,camera_follow_path,solid,position and angles from the path at the distance of the player
+80108514,camera_goal_move,solid,moves the camera to a path point 90 ahead over 30 frames
+801087C0,goal_check,solid,first player at the last point wins; random choice when both arrive together
+801089B8,timer_update,solid,60 second banner timer; time up starts the draw ending
+80108BF0,start_sequence,solid,START banner; music and start of the driving tasks
+80108E6C,winner_sequence,solid,winner banner and music then the exit task
+80108FDC,draw_sequence,solid,draw banner and music then the exit task
+80109134,scene_exit,solid,fade out then return one level
+801091A0,barrier_place,solid,matrices from path point and lane angle for the balls and bolts
+8010961C,barrier_animate,solid,next frame of the seven sprites in three slots
+8010972C,barrier_update,solid,shows near barriers; hit test; shock sound; rumble and speed loss
+80109C94,barrier_set_lanes,solid,lanes of a barrier by its type: fixed or rotating
+80109EFC,booster_place,solid,
+8010A174,booster_check,solid,same point and lane: speed level up to 6; sound and rumble
+8010A440,com_control,solid,looks at the next barrier and picks the direction by COM level
+8010ABC4,control_update,solid,stick or buttons start a lane change; three control types
+8010AF0C,ride_update,solid,moves along the path; bobbing; places the character
+8010B394,vehicle_update,solid,places the vehicle in the tunnel; tilt and shock state
+8010B970,lane_change,solid,turns by 45 degrees over four frames; eight lanes
+8010BB78,speed_update,solid,speed level falls with time; engine pitch follows
+8010BCD0,motion_request_update,solid,starts the stored motion when the current one ended
+8010BDE4,motion_request_set,solid,stores motion number and force flag
+8010BDF0,ride_start,solid,engine sound and start of ride_update and vehicle_update
+8010C084,winner_leave_tunnel,solid,turns upright; stops the smoke and jumps out
+8010C44C,winner_land,solid,flies to a point 60 ahead with a voice
+8010C824,loser_spin,solid,slows down and turns three times
+8010CB2C,shock_effect_place,solid,random angle near the vehicle for smoke; exact for the shock
+8010CD84,path_init,solid,segment lengths and directions from a point table
+8010D03C,path_find_segment,solid,segment index for a distance
+8010D0AC,path_get_point,solid,position and angles at a distance
+8010D1A8,course_add_barrier,solid,
+8010D2E4,course_generate,solid,random patterns of boosters and barriers over the path
+8010DC3C,course_add_booster,solid,
+8010DD10,debug_control_type,solid,prints CONT TYPE and changes it with a button; not referenced
+8010DDC0,task_lists_init,solid,allocates the task lists with their sizes
+8010DE8C,task_list_init,solid,allocates 68-byte tasks
+8010DF68,task_add,solid,stores function; id and parameters; prints SetFunc Error when full
+8010E084,task_remove,solid,clears the task and marks the list as changed
+8010E0EC,task_remove_by_id,solid,not referenced
+8010E194,task_list_clear,solid,not referenced
+8010E248,task_list_run,solid,calls each task in order of priority
+8010E3CC,sprite_slot_create,solid,loads a sprite file and fills an 8-byte slot
+8010E650,sprite_slots_update,solid,ends one-shot animations; not referenced
+8010E708,model_slot_set_transform,solid,position; rotation; scale; not referenced
+8010E888,sprite_model_create_simple,inferred,variant of sprite_model_create that is not referenced
+8010EFF8,sprite_model_create,solid,custom model that shows one sprite image
+80110A00,sprite_model_build_vertices,solid,vertices and texture coordinates from the sprite size
+801114B0,vec_transform,solid,multiplies a vector by the 3x3 part of a matrix
+8010E340,task_list_sort,solid,same code as mg_cheep_cheep_chase 8010D9E8 with other constants

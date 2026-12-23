@@ -1,0 +1,31 @@
+address,name,status,note
+801059BC,scene_init,solid,
+80105C08,objects_create,solid,
+80105CDC,com_target_choose,solid,COM only: random target; reaction delay and speed by level
+80105EE0,scene_update,solid,jump table: fade; intro; START; play; FINISH; result; exit
+80106154,intro_sequence,solid,bgm; entrance of Bowsers; player and chests by stage
+80106290,play_sequence,solid,300 frame timer; runs player and target updates
+801064A4,result_sequence,solid,hit or miss flow and player motions
+801066BC,scene_fade_out,solid,
+80106704,scene_exit_wait,solid,
+80106764,player_init,solid,character with hammer 97/2 and motions
+801069CC,player_update,solid,shadow scale by height; step sound
+80106AD0,player_scripted_move,solid,runs in from z 1500; turns; later walks to the prize
+801072D0,player_play_update,solid,delayed stick movement and hammer swing; hit check on five targets
+80107CEC,bowsers_init,solid,five small Bowsers 10/265 with shadows
+80107F00,bowsers_motion_update,solid,motion by the state of each
+80108158,bowsers_enter,solid,walk in along position tables
+8010897C,bowsers_wander,solid,random turns; walking; blocked by player; others and the field edge
+801092B4,bowsers_exit,solid,the others run off screen; the hit one is thrown back
+801099E8,bowsers_line_up,solid,sorted by x and moved to the row positions
+8010A0E4,chests_init,solid,five chests 97/1 with shadows
+8010A3FC,chests_drop_in,solid,fall and appear at the start
+8010A780,chests_carry,solid,each chest is held in front of its Bowser
+8010A994,chest_fall,solid,the chest of the hit one drops to the floor
+8010AA3C,chest_open,solid,opening motion; item appears and goes to the player
+8010B01C,chests_shadow_update,solid,scale by height
+8010B100,effects_init,solid,stars 97/4; smoke 97/5 and effect 11/6
+8010B23C,effects_update,solid,smoke at the others and star at the hit one
+8010B920,player_near_bowser,solid,any of five within 100 of the front point
+8010BA40,bowser_near_player,solid,player within 150 of the front point
+8010BB88,bowser_near_other,solid,another one in front

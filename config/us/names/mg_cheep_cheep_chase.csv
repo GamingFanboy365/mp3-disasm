@@ -1,0 +1,70 @@
+address,name,status,note
+801059BC,scene_init,solid,camera; lights; tables and first tasks
+80105BBC,race_data_init,solid,allocates the tables; random spike lanes
+80105F50,main_init,solid,creates every object; loads the effect pool
+8010619C,main_update,solid,runs task list 1 then the effects
+801061C8,castle_init,solid,five wall pieces and the gate
+8010636C,castle_update,solid,runs task list 2
+80106388,water_init,solid,four water strips
+80106484,water_update,solid,waves; moves strips from behind to the front
+8010665C,torches_init,solid,three torch wall pieces
+801067B0,torches_update,solid,moves pieces from behind to the front
+80106978,spikes_init,solid,eight spiked balls in two rows
+80106AA0,spikes_update,solid,bobbing and turning; reuses a passed row
+80106E80,player_init,solid,character; swim motions; warning star
+8010732C,player_update,solid,runs the task list of one player
+80107440,chaser_init,solid,big Cheep Cheep in two models and its tasks
+80107698,chaser_update,solid,runs task list 3
+801076B4,camera_start_task,solid,first camera values then ends
+80107760,dbg_camera_task,solid,pad moves the camera and prints it; no reference found
+80107BDC,camera_to_race_task,solid,forty frames from the start to the race view
+80107E3C,camera_to_winner_task,solid,forty frames to the winner
+801080C8,camera_follow_task,solid,keeps the lead swimmer in view
+80108170,intro_task,solid,timed start; banner; gives every player its tasks
+801085FC,race_watch_task,solid,all caught or one left; starts the winner task
+801088F8,ambient_sound_fade_task,solid,fades the sound started in the intro
+8010896C,win_exit_task,solid,winner banner; coins; fade and return
+80108AF4,draw_exit_task,solid,finish and draw banners; fade and return
+80108C98,castle_layout_task,solid,first places of all scenery
+80108F78,walls_scroll_task,solid,hides passed walls and places the next one
+801090E0,start_wall_task,solid,hides the first wall when it is passed
+801091FC,wall_set_position,solid,sums the lengths of the walls before it
+801092B8,gate_open_task,solid,sound and one run of the gate motion
+801093CC,water_place_next,solid,next 500 unit slot
+80109444,torches_place_next,solid,next 1000 unit slot
+801094C0,spikes_place_row,solid,next lane distance; random phase
+80109750,player_dive_in_task,solid,falls from 1060 into the water with splash
+80109CAC,player_warning_task,solid,turns around; star appears above
+8010A08C,player_win_task,solid,climbs out; walks; win motion
+8010A57C,com_task_mash,solid,A taps by level; B before a spike
+8010A938,com_task_alternate,solid,A and B in turn; Z before a spike
+8010ACD8,com_clear_input,solid,zeroes stick and buttons of one pad
+8010AD14,player_input_task_mash,solid,A strokes; B or Z dives
+8010AF70,player_input_task_alternate,solid,A then B strokes; Z dives
+8010B148,player_swim_task,solid,forward speed from the stroke on a sine
+8010B33C,player_dive_task,solid,sine path under the spikes with body tilt
+8010B52C,player_motion_task,solid,starts the requested motion when the last ends
+8010B63C,player_request_motion,solid,stores motion and flag
+8010B648,player_ripple_task,inferred,wake effects and the near chaser warning
+8010BB9C,player_hit_spike_task,solid,distance test under 90; rumble and voice
+8010BEA4,player_stun_task,solid,thirty frame shake then free again
+8010C004,player_eaten_task,solid,pulled into the chaser; voice
+8010C440,chaser_move_task,solid,follows the last swimmer and catches in 300
+8010C8EC,model_blend_vertices,solid,blends two model vertex sets
+8010C988,chaser_mouth_task,solid,blend goes up and down between the two models
+8010CAD4,chaser_motion_loop_task,solid,restarts the motion at its end
+8010CBBC,chaser_foam_task,inferred,random effects around the chaser
+8010D02C,chaser_push_spikes_task,solid,spikes within 200 get the throw task
+8010D198,spike_thrown_task,solid,spike flies away on a curve
+8010D560,tasks_init,solid,eight task lists and the effect table
+8010D62C,task_list_init,solid,allocates the entries of one list
+8010D6F4,task_add,solid,takes a free entry; can call it at once
+8010D7F4,task_end,solid,clears an entry and marks its list
+8010D85C,task_list_clear,solid,clears all entries of a list
+8010D8FC,task_list_run,solid,calls entries by priority
+8010D9E8,task_list_sort,solid,links the entries of each priority
+8010DA84,sprite_show,solid,table of sprites; no reference found
+8010DB24,sprite_hide,solid,table of sprites; no reference found
+8010DB8C,effect_load,solid,adds a hidden model to the pool of 40
+8010DC7C,effect_show,solid,place; angle; size and delay of a pool model
+8010DDF4,effects_update,solid,delays; then hides models whose motion ended

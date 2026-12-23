@@ -1,0 +1,49 @@
+address,name,status,note
+80105B98,stage_create,solid,calls every create function and fades in
+80105C08,scene_main,solid,jump table: start timer winner and exit
+8010614C,teams_create,solid,sorts players into two teams
+80106560,player_init,solid,character and motions
+80106878,team_update,solid,five states: spin stop compare and prize
+80106CCC,team_score_add,solid,adds to the team score
+80106CF0,team_state_get,solid,returns the team state
+80106D0C,team_rumble,solid,six rumble patterns for both players
+80106E8C,player_update,solid,engine update with input held back while blocks do not spin
+80107108,player_com_input,solid,waits for the wanted face by COM level
+801075D4,stage_objects_create,solid,crowd blocks pipes and stage object
+80107794,stage_init,solid,floor and background sprites 53/7-10
+80107A88,crowd_alloc,solid,24 records of 44 bytes
+80107B00,crowd_add,solid,position kind and side of one spectator
+80107BAC,crowd_init,solid,sprites 53/3-6 for every spectator
+80107D54,crowd_update,solid,jumps by sine for a random number of times
+8010800C,crowd_cheer,solid,starts the spectators of one kind and side
+80108238,blocks_create,solid,four blocks 53/0 and 53/1
+80108428,blocks_update,solid,speeds up spins stops and vanishes
+80108848,block_find_hitting_player,solid,head height and distance of four players
+801089F8,block_spin_start,solid,speed grows with the time left
+80108A7C,block_is_still,solid,state is zero
+80108AA8,block_face_get,solid,face from the angle in quarters
+80108B74,block_face_after,solid,face after a number of frames
+80108C88,block_face_lookup,solid,table by block and quarter
+80108CD0,block_vanish,solid,sets the end state
+80108D14,block_wish_set,inferred,stores the face wanted by the COM player
+80108D3C,pipes_create,solid,two pipes 53/2 with vertex lists
+801091D8,pipes_update,solid,moves the bulge and redraws the vertices
+801092B8,pipe_bulge_vertices,solid,widens the vertices near the bulge
+801094E0,pipe_bulge_start,solid,start height and speed of the bulge
+80109508,prizes_create,solid,five records with four figure models
+80109754,prizes_update,solid,comes out of the pipe adds points and leaves
+80109FA4,prize_spawn,solid,free record at the pipe of a team
+8010A178,prize_is_done,solid,true if the record is free or finished
+8010A1D0,prizes_free,solid,deletes models and motions
+8010A308,sprite_move,solid,sets a new position and the redraw flag
+8010A39C,score_init,solid,frame and label sprites 53/11 53/12
+8010A480,score_side_init,solid,face icons and digits of one team
+8010A7D0,score_update,solid,counts one by one with a scale pulse
+8010AA9C,score_set,solid,stores the new target score
+8010AF38,camera_init,solid,start view and update object
+8010C384,lerp,solid,a plus t times the difference
+8010C47C,motion_file_load,solid,loads a motion file and registers it
+8010AAB8,puffs_init,solid,same code as mg_log_jam 8010A724 with other constants
+8010AC14,puffs_update,solid,same code as mg_log_jam 8010A880 with other constants
+8010AD68,puff_play,solid,same code as mg_log_jam 8010A9D4 with other constants
+8010C4C0,billboard_make_coloured,solid,same code as mg_log_jam 8010CB64 with other constants

@@ -66,9 +66,8 @@ position.
 
 The Japan and prototype indices equal the USA index. Every overlay has a name, but
 the evidence is not equally strong. The names of 73 and 75 come from the order of the
-board name strings, and the mini-game type handled by 116 is an inference. Overlays 107 to
-111 are known to be packs of story cutscenes, but which stage each sub-scene belongs
-to has not been worked out.
+board name strings, and the type handled by 116 follows from its code, which splits the battle coin pot. Overlays 107 to
+111 are packs of story cutscenes; see [Story scenes](#story-scenes).
 
 Mini-game names come from the English name strings in the USA ROM, which are in the
 same order as the overlays.
@@ -177,8 +176,8 @@ same order as the overlays.
 | 99 | 99 | `duel_results_table` | Duel final results table |
 | 100 | 100 | `duel_board_opening` | Duel opening on a normal board |
 | 101 | 101 | `duel_tutorial_opening` | Duel opening on the rule map |
-| 102 | 102 | `debug_player_viewer` | Text dump of the four player records |
-| 103 | 103 | `save_corrupted_notice` | Message shown at boot when save data was erased |
+| 102 | 102 | `debug_player_viewer` | Text dump of the story record; the page for the four players is never started |
+| 103 | 103 | `save_corrupted_notice` | Message pictures (MainFS 32/0 to 32/4) shown at boot when save data was erased |
 | 104 | 104 | `minigame_stage_select` | Stage and point-target selection before some mini-games |
 | 105 | 105 | `minigame_room` | Mini-Game Room |
 | 106 | 107 | `chance_time` | Chance Time |
@@ -191,7 +190,7 @@ same order as the overlays.
 | 113 | 114 | `minigame_results_battle_royal` | Mini-game results, Battle Royal |
 | 114 | 115 | `minigame_results_game_guy` | Game Guy mini-game results |
 | 115 | 116 | `minigame_results_duel` | Mini-game results, duel |
-| 116 | 117 | `minigame_results_item` | Results for another mini-game type (probably item mini-games) |
+| 116 | 117 | `minigame_results_battle` | Mini-game results, Battle: shares out the coin pot by placement |
 | 117 | 118 | `story_dispatcher` | Story mode step dispatcher |
 | 118 | 119 | `debug_message_check` | Message viewer |
 | 119 | 120 | `castle_grounds` | Castle Grounds hub |
@@ -218,7 +217,7 @@ search does not follow would be missed.
 |---|---|---|---|
 | 0 | tidied debug menu | no caller found | button held at boot |
 | 127 | full debug menu | no caller found | button held at boot |
-| 102 | player record viewer | no caller found | button held at boot |
+| 102 | story record viewer | no caller found | button held at boot |
 | 89 | save data setup | no caller found | button held at boot |
 | 87 | second animation viewer | no caller found | no caller found |
 | 86 | animation viewer | full debug menu only | full debug menu only |
@@ -244,6 +243,35 @@ pointer to the label, and four flag bytes. Scene 1000 marks a blank entry.
 The full lists of USA and the prototype are the same. Japan adds `LAST5TURN`
 (scene 81). Europe adds `STAFF`, `MLANGSEL`, `MGROOM` and `MESS`.
 
+## Story scenes
+
+Story mode runs through 15 steps. `story_dispatcher` (117) picks the overlay with
+the jump table at `0x80105B40` and writes the number of the sub-scene; the result
+screens turn the finished stage into the next step (`story_rating`,
+`0x8010A9C8`). Each scene plays before the stage in the last column. Message
+numbers are string ids.
+
+| Step | Overlay / sub-scene | What happens | Messages | Then |
+|---|---|---|---|---|
+| 1 | 122 | opening | | Chilly Waters |
+| 2 | 108 / 1 | Wit Stamp disputed (Wario) | `5A0F`-`5A13` | Gate Guy |
+| 3 | 107 / 0 | Wit Stamp awarded | `5A14`-`5A1E` | Deep Bloober Sea |
+| 4 | 108 / 2 | Kindness Stamp disputed (Yoshi) | `5A1F`-`5A22` | Arrowhead |
+| 5 | 107 / 1 | Kindness Stamp awarded | `5A23`-`5A2C` | Spiny Desert |
+| 6 | 108 / 3 | Strength Stamp disputed (Donkey Kong) | `5A2D`-`5A30` | Pipesqueak |
+| 7 | 107 / 2 | Strength Stamp awarded | `5A31`-`5A37` | Woody Woods |
+| 8 | 108 / 4 | Love Stamp disputed (Peach) | `5A38`-`5A3B` | Blowhard |
+| 9 | 111 / 0 | Love Stamp awarded | `5A3C`-`5A44` | Creepy Cavern |
+| 10 | 109 / 1 | Courage Stamp disputed (Mario) | `5A45`-`5A48` | Mr. Mover |
+| 11 | 111 / 1 | Courage Stamp awarded, Daisy claims the Beauty Stamp | `5A49`-`5A59` | Backtrack |
+| 12 | 109 / 0 | Beauty Stamp awarded, Waluigi has the Mischief Stamp | `5A5A`-`5A6F` | Waluigi's Island |
+| 13 | 110 / 0 | Mischief Stamp awarded, the star is the last opponent | `5A70`-`5A78` | final battle |
+| 14 | 110 / 1 | ending | `5A79`-`5A7E` | |
+| 15 | 108 / 0 | after a loss, asks whether to try again | `5A7F`-`5A82` | |
+
+If the player is the usual rival, Luigi takes the part with messages
+`5B00`-`5B4D`. Save flags `0x33` to `0x3F` record that scenes 2 to 14 were seen.
+
 ## Boot
 
 The main segment normally starts scene 88 (logos), or 103 if the save data had to be
@@ -254,7 +282,7 @@ checks the controller first:
 |---|---|
 | A, B and Z | 127, full debug menu |
 | A | 0, tidied debug menu |
-| Z | 102, player record viewer |
+| Z | 102, story record viewer |
 | B | 89, save data setup, only if a byte at 0x800CEF18 is 0x91; otherwise 88 |
 
 In the prototype, overlay 103 has the same A button check when it leaves its

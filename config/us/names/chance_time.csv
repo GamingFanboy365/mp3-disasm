@@ -1,0 +1,100 @@
+address,name,status,note
+80105E08,show_update,solid,24 steps: opening; machine falls; welcome; three prompts with a hit each; result; fade out
+80106154,camera_init,solid,fixed angles; target and zoom
+801061B8,quit_check,inferred,on the quit flag fades out; closes the windows and returns
+80106240,background_create,solid,stage pictures 28/1 and 28/5
+801062DC,windows_close,solid,window shutdown and removal of the pair of player boxes
+80106320,player_main,solid,process: the player whose turn it is with the ! block (28/11)
+80106760,player_idle,solid,empty state
+80106768,player_destructor,solid,empty; registered as destructor
+80106770,player_walk_in,solid,moves from x 360 to 180
+8010684C,player_turn_to_front,solid,turns 90 degrees and shows the small block
+80106A2C,block_grow,solid,scale 0.2 to 0.7 with a sound
+80106B18,player_start_walk_in,solid,shows the player and sets player_walk_in
+80106BB8,player_is_ready,solid,flag set after the turn to the front
+80106BC4,player_request_hit,solid,stores the reel number and starts player_hit_block
+80106BE0,player_hit_is_done,solid,flag set at the end of player_hit_block
+80106BEC,player_hit_block,solid,waits for A or a random COM delay; jumps and stops the reel
+80106F10,player_react_happy,solid,sound; voice and motion when the player gained
+8010705C,player_react_let_down,solid,sound; voice and motion when nothing changed or only one coin came
+801071A8,player_react_sad,solid,same for a loss of coins or stars
+80107300,toads_main,solid,process: two Toads (10/0) as hosts with trumpets (28/8)
+80107A80,toads_done,solid,empty state after an action
+80107A88,toads_idle,solid,empty first state
+80107A90,toads_destructor,solid,empty; registered as destructor
+80107A98,toads_get_ready,inferred,motion change before the turn to the middle; only in the unused trumpet scene
+80107B18,toads_turn_inward,solid,both turn 45 degrees against each other; unused trumpet scene
+80107C84,toads_raise_trumpets,solid,motion; then the trumpets appear; unused trumpet scene
+80107D60,toads_attach_trumpets,solid,trumpet on the item_hook of both and a flash effect
+80107E40,toads_lower_trumpets,solid,trumpets and motion back; unused trumpet scene
+80107F58,toads_put_away_trumpets,solid,flash effect and trumpets hidden
+801080EC,toads_turn_apart,solid,left one to the front and right one to the side exit
+8010827C,right_toad_walk_off,solid,moves 250 to the right; hides; then calls the player in
+80108414,toads_jump,solid,sine hop of both when the machine lands (10 frames; height 50)
+80108578,toads_jump_low,solid,same with height 20 in 5 frames; no reference
+801086DC,toads_start_trumpets,solid,next state toads_get_ready; no reference
+801086F0,toads_end_trumpets,solid,next state toads_lower_trumpets; no reference
+80108704,toads_start_jump,solid,next state toads_jump
+8010872C,toads_jump_is_done,solid,flag set at the end of the hop
+80108738,trumpets_show_flash,inferred,effect model at the item_hook of both Toads
+80108A88,toads_stop_talking,solid,motion back when the window closes
+80108B50,toads_start_talking,solid,motion when the window opens
+80108C08,model_set_texture_animation,solid,stops a model's texture animations and starts the given one from frame 0
+80108CDC,back_toad_main,solid,process: Toad in the middle at the back; the others are clones
+80108EDC,back_toad_dance,solid,opening dance; starts the title logo; jumps down and leaves
+801094CC,front_toad_1_main,solid,process: clone at x -210
+8010963C,front_toad_1_dance,solid,opening dance; then leaves to the left
+80109A00,front_toad_2_main,solid,process: clone at x -70
+80109B70,front_toad_2_dance,solid,opening dance; then leaves
+80109F34,front_toad_3_main,solid,process: clone at x 70
+8010A0A4,front_toad_3_dance,solid,opening dance; then leaves
+8010A468,front_toad_4_main,solid,process: clone at x 210
+8010A5D8,front_toad_4_dance,solid,opening dance; then leaves
+8010A99C,left_toad_main,solid,process: left host during the opening
+8010AA90,left_toad_dance,solid,opening dance; jumps down; sets the opening flag and stays
+8010B030,right_toad_main,solid,process: right host during the opening
+8010B124,right_toad_dance,solid,opening dance; jumps down and leaves to the right
+8010B6F4,motion_is_over,solid,no blend left and frame past the motion length
+8010B7A0,motion_wait_end,solid,15 frames; then waits for motion_is_over
+8010B7EC,obj_walk_to,solid,takes x y z; faces the target
+8010B818,obj_walk_to_vec,solid,takes a vector; faces the target
+8010B834,obj_move_over_time,solid,model and shadow in n steps; optional turn to the target
+8010BA68,obj_turn_over_time,solid,rotation in n steps
+8010BC10,obj_turn_to,solid,takes x y z angles
+8010BC3C,vec_get_direction,solid,angle from one point to another
+8010BC88,obj_turn_and_walk_to,solid,turn in 10 frames; then walk
+8010BD40,title_logo_main,solid,process: CHANCE TIME picture (28/6) pops up and fades while growing
+8010BF3C,opening_is_done,solid,flag set by left_toad_dance
+8010BF48,left_toad_turn_to_player,solid,45 degrees in 10 frames
+8010BF80,machine_main,solid,process: slot machine with three reels (28/9) and ? covers
+8010C5F4,machine_update_reels,solid,state that calls reels_update
+8010C610,machine_fall,solid,falls in with a bounce; starts the hop of the Toads
+8010C870,machine_wait_toads,solid,fixed place; waits for toads_jump_is_done
+8010C98C,machine_destructor,solid,empty; registered as destructor
+8010C994,machine_draw_callback,solid,model callback that draws the machine picture (28/0) in strips
+8010CF78,reels_init,solid,random player order on two reels and 13 prizes by game phase on the third
+8010D320,reels_update,solid,speed up; slow down; stop on a picture and store the result
+8010D6A4,reel_start,solid,spin sound 4F9 to 4FB; second player reel without the first winner
+8010D92C,reel_stop,solid,stops the spin sound and lets the reel run to the next picture
+8010DA24,machine_start_fall,solid,shows its sprites and sets machine_fall
+8010DAA4,machine_has_landed,solid,flag set in machine_wait_toads
+8010DAB0,reels_hide,solid,hides the three reels
+8010DB1C,reel_uncover,solid,hides the ? cover and shows the reel
+8010DBB0,talk_main,solid,process: message window; 20 coins; 10 stars for the exchange
+8010DF68,talk_destructor,solid,empty; registered as destructor
+8010DF70,talk_idle,solid,empty state
+8010DF78,talk_start_prompt,solid,stores the reel number; next state talk_show_prompt
+8010DFA4,talk_show_prompt,solid,messages 1B01 to 1B03 for giver; receiver and prize
+8010E1E0,talk_start_reel,solid,calls reel_start after the prompt
+8010E210,talk_wait_reel,solid,10 frames; then the done flag
+8010E258,talk_prompt_is_done,solid,flag of talk_wait_reel
+8010E264,talk_start_result,solid,next state talk_show_result
+8010E280,talk_show_result,solid,message; player boxes; exchange and reaction of the player
+8010E4C4,talk_result_is_done,solid,flag set at the end of talk_show_result
+8010E4D0,prize_transfer,solid,coins or stars fly from giver to receiver; limits 999 and 99
+8010F1DC,talk_start_welcome,solid,next state talk_show_welcome
+8010F1F8,talk_show_welcome,solid,message 1B00
+8010F420,talk_welcome_is_done,solid,flag of talk_end_welcome
+8010F42C,talk_end_welcome,solid,sets the done flag
+8010F44C,talk_show_result_message,solid,message by prize; another if the giver has too few or nothing
+8010F984,talk_pick_result_message,solid,finds the giver and compares his coins or stars with the prize

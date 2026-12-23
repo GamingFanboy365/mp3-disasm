@@ -1,0 +1,163 @@
+address,name,status,note
+801059BC,lights_init,solid,sets light 1 to white
+801059E4,camera_update,solid,eye target and up into the engine camera
+80105A64,camera_init,solid,scissor viewport and perspective; starts camera_update
+80105B44,windows_init,solid,starts the window system
+80105B60,players_by_pad_init,solid,lists the player records in order of their pad number
+80105C1C,scene_init,solid,sets up; reads the sub-scene number; calls its entry from the table
+80105D98,scene_flow_process,solid,song then wait for the fade then Start skips a scene already seen
+80105E8C,scene_end_request,solid,sets the flow state that fades out
+80105E9C,scene_exit_go,solid,after the fade saves and returns to the caller
+80105EE4,scene_exit_start,solid,fades picture and sound; then scene_exit_go
+80105F2C,scene_abort_check,solid,leaves when the debug exit flag is set
+80105F54,message_window_create,solid,one text window at the bottom
+8010603C,message_open,solid,opens the text window
+8010606C,message_close,solid,closes the text window
+80106090,message_say,solid,sets a text and waits for it
+801060E4,message_say_player,solid,same with the name of the story character inserted
+80106154,message_ask,solid,waits for the answer to a question window; no caller
+80106184,backdrop_picture_show,solid,shows the background picture
+801061A4,backdrop_picture_hide,solid,hides the background picture
+801061C4,backdrop_motion_play,solid,plays the motion of the backdrop model with sound 216h
+80106220,backdrop_motion_reverse,solid,plays the same motion backwards
+80106284,backdrop_tilt,inferred,five frame rotation of the backdrop model when Waluigi lands
+80106340,backdrop_load,solid,loads background picture 29/18 and model 1D0014h
+80106400,stamp_card_show,solid,starts the card process with the stamp number
+8010643C,stamp_card_process,solid,draws the card and its stamps with flash and sound
+80106CDC,stamp_card_done,solid,returns the flag set at the end of the card process
+80106CF0,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
+80106DC4,obj_walk_to_vec,solid,calls the version with a turn flag and passes 1
+80106DE0,obj_walk_to_vec_ex,solid,moves in n steps; the shadow stays on the ground; optional turn
+80107014,obj_walk_to,solid,takes x y z
+80107040,obj_walk_to_ex,solid,takes x y z and a turn flag
+80107070,obj_turn_over_time,solid,rotation in n steps
+80107218,obj_turn_to,solid,takes x y z angles
+80107244,model_wait_motion_end,solid,sleeps until the motion is at its end
+80107290,model_is_motion_end,solid,compares motion time with its length
+8010733C,obj_step_by_angle,solid,moves by angle and speed for n frames
+801074D8,obj_step_back_by_angle,solid,same with the signs reversed
+80107674,model_face_model,solid,turns one model towards another with atan2
+801077BC,obj_move_to_vec,inferred,straight move with shadow and optional turn; no caller
+80107A18,obj_walk_to_vec_slow_start,inferred,the step grows after the first 50 frames
+80107D80,courage_path_create,solid,key points into a spline object
+80108084,courage_path_get_position,solid,point on the spline at t
+8010892C,courage_path_delete,solid,frees the spline object
+8010895C,courage_scene_init,solid,entry of the sub-scene table; starts one process per character
+80108A94,courage_obj_idle,solid,empty step used as the resting routine
+80108A9C,courage_footstep_sound_process,solid,plays a step sound each time the walk motion starts again
+80108C34,courage_script_process,solid,object that runs the scripts of the scene
+80108CA8,courage_script_intro,solid,first message then starts the main script
+80108E28,courage_script_dispute,solid,the rival claims the stamp; a duel must decide
+8010A23C,courage_player_process,solid,loads the story character and runs its step
+8010A7D0,courage_player_hold_out_card,inferred,two motions with the card model on item_hook
+8010A8EC,courage_player_put_card_away,solid,the same motions backwards then hides the card
+8010AB34,courage_player_look_at_rival,solid,turns the player towards the rival every frame
+8010AB54,courage_player_step_up,solid,walks 15 frames forward and changes both faces
+8010ACBC,courage_player_startled,inferred,new face; effect model; jumps back 10 frames
+8010AF28,courage_player_run_off,solid,voice; waits for the rival; runs to z 1200
+8010B154,courage_rival_process,solid,loads the usual rival or Luigi
+8010B63C,courage_rival_step_up,solid,walks 15 frames forward then starts the player
+8010B72C,courage_rival_startled,inferred,new face; effect model; jumps back 10 frames
+8010B998,courage_rival_run_off,solid,voice; waits for the player; runs to z 1200
+8010BBB4,courage_rival_talk_motion,inferred,plays one motion while its line is shown
+8010BC34,courage_tumble_process,solid,loads model A0075h and runs its step
+8010BF48,courage_tumble_notice_rival,solid,hop; new face; turns; voice of the rival
+8010C15C,courage_tumble_look_at_rival,solid,turns towards the rival every frame
+8010C17C,courage_tumble_drop,solid,lowers its height each frame to the ground value
+8010C23C,courage_tumble_hop,solid,15 frame hop with a sine; then turns
+8010C3F4,courage_tumble_watch_leaving,solid,turns then keeps looking at the player
+8010C490,courage_tumble_look_at_player,solid,turns towards the player every frame
+8010C4B0,courage_star_process,solid,loads the Millennium Star model A0122h
+8010C65C,courage_star_float_process,solid,adds a sine to its height each frame
+8010C7A0,courage_star_look_at_rival,solid,turns towards the rival every frame
+8010C7C0,courage_star_turn_back,inferred,turns to a fixed angle
+8010C810,courage_tumble_turn_back,inferred,turns Tumble to a fixed angle; run in the slot of the star
+8010C870,courage_stamp_process,solid,loads the stamp object and a particle emitter
+8010C9F0,beauty_path_create,solid,key points into a spline object
+8010CCF4,beauty_path_get_position,solid,point on the spline at t
+8010D59C,beauty_path_delete,solid,frees the spline object
+8010D5CC,beauty_scene_init,solid,entry of sub-scene 0; starts one process per character
+8010D774,beauty_obj_idle,solid,empty step used as the resting routine
+8010D77C,beauty_footstep_sound_process,solid,step sounds of player; Waluigi and Daisy
+8010D97C,beauty_script_process,solid,object that runs the scripts of the scene
+8010DA00,beauty_script_award,solid,Daisy leaves; the player gets the Beauty Stamp
+8010E170,beauty_script_mischief_stolen,solid,Bowser asks for the last stamp; Waluigi has it
+8010EBE4,beauty_script_bowser_beaten,solid,Bowser fights Waluigi and faints; next stage is named
+8010F660,beauty_player_process,solid,loads the story character and runs its step
+8010FCA4,beauty_player_gesture,inferred,plays one motion; waits; stands again
+8010FD64,beauty_player_turn_to_tumble,inferred,turns to a fixed angle when Tumble has come closer
+8010FDB0,beauty_player_get_stamp,solid,holds out the card; shows the stamp card
+801103E8,beauty_player_turn_to_bowser,inferred,turns while the text says wait
+80110474,beauty_player_step_back,solid,walks backwards 60 frames while Bowser enters
+80110558,beauty_player_look_up,inferred,turns to a fixed angle after the hop of Tumble
+80110628,beauty_player_turn_to_waluigi,solid,turns then follows Waluigi with its eyes
+8011065C,beauty_player_look_at_waluigi,solid,turns towards Waluigi every frame
+8011067C,beauty_player_back_off,solid,turns and steps backwards 30 frames
+80110774,beauty_player_watch_defeat,inferred,three turns; one per call; then follows Waluigi
+80110978,beauty_player_look_at_waluigi_after,solid,same as the other look routine; used after the fight
+80110998,beauty_player_rush,solid,runs forward 15 frames at speed 20
+80110A84,beauty_player_look_around,inferred,turns between two angles; one per call
+80110CB4,beauty_daisy_process,solid,loads model 90000h and runs its step
+80110E30,beauty_daisy_leave,solid,runs off and hides
+80110F04,beauty_stamp_drift,inferred,moves the Mischief Stamp half a unit per frame; run in the slot of Daisy
+80110FE8,beauty_waluigi_appear,solid,shows Waluigi with the backdrop motion; run in the slot of Daisy
+80111064,beauty_tumble_drift,inferred,Tumble moves for 180 frames; run in the slot of Daisy
+801110B4,beauty_waluigi_process,solid,loads model 800A0h and runs its step
+80111500,beauty_waluigi_turn,solid,turns to a fixed angle
+801115D8,beauty_waluigi_leave,solid,runs off with the stamp
+80111764,beauty_tumble_process,solid,loads model A0075h and runs its step
+80111A58,beauty_tumble_come_forward,solid,walks to the middle in two parts
+80111B34,beauty_tumble_hop,solid,hop with a sine and a new face
+80111C50,beauty_tumble_turn_to_bowser,inferred,new face and a turn while the text says wait
+80111CB8,beauty_tumble_find_nothing,inferred,hop; then everyone turns
+80111DF8,beauty_tumble_turn_to_waluigi,solid,turns then follows Waluigi
+80111E2C,beauty_tumble_look_at_waluigi,solid,turns towards Waluigi every frame
+80111E4C,beauty_tumble_watch_defeat,inferred,three turns; one per call
+80111F3C,beauty_tumble_look_at_waluigi_after,solid,same look routine; used after the fight
+80111F5C,beauty_tumble_rush,solid,moves 60 frames at speed 20
+80111FA4,beauty_tumble_look_around,inferred,turns between two angles; one per call
+8011204C,beauty_tumble_search,solid,swings left and right looking for the stamp
+801122C4,beauty_star_process,solid,loads the Millennium Star model A0122h
+8011249C,beauty_star_float_process,solid,adds a sine to its height each frame
+801125C4,beauty_star_turn,solid,turns to a fixed angle
+801125F8,beauty_star_turn_to_bowser,inferred,turns while the text says wait
+80112650,beauty_star_step_back,solid,moves backwards 60 frames while Bowser enters
+8011268C,beauty_star_look_up,inferred,turns to a fixed angle after the hop of Tumble
+801126D8,beauty_star_turn_to_waluigi,solid,turns then follows Waluigi
+8011270C,beauty_star_look_at_waluigi,solid,turns towards Waluigi every frame
+8011272C,beauty_star_watch_defeat,inferred,three turns; one per call
+80112834,beauty_star_look_at_waluigi_after,solid,same look routine; used after the fight
+80112854,beauty_star_rush,solid,moves 60 frames at speed 20
+8011289C,beauty_star_look_around,inferred,turns between two angles; one per call
+80112944,beauty_star_search,solid,swings left and right looking for the stamp
+80112B88,beauty_bowser_process,solid,loads model A002Fh and runs its step
+80112DA0,beauty_bowser_enter,solid,shows Bowser; walks in; the others step back
+80112EF0,beauty_bowser_look_up,inferred,turns to a fixed angle after the hop of Tumble
+80112F7C,beauty_bowser_turn_to_waluigi,solid,turns then follows Waluigi
+80112FB0,beauty_bowser_look_at_waluigi,solid,turns towards Waluigi every frame
+80112FD0,beauty_bowser_come_forward,solid,walks 60 frames then sets its flag
+801130A4,beauty_bowser_faint,inferred,one motion then a second one held while he says he has fainted
+8011315C,beauty_bowser_attack,solid,runs at Waluigi for 30 frames
+8011322C,beauty_bowser_thrown_back,solid,slides 300 units away in 30 frames
+801134E0,beauty_koopa_a_process,solid,loads model A00EEh and runs its step
+80113668,beauty_koopa_a_run_in,solid,runs to Bowser
+801136E8,beauty_koopa_a_lift_bowser,solid,motion while Bowser rises
+80113800,beauty_koopa_a_start_carry,solid,carry motion then koopas_carry_bowser
+80113874,beauty_koopas_carry_bowser,solid,both helpers and Bowser move 10 units per frame
+80113968,beauty_koopa_b_process,solid,second helper model
+80113AA8,beauty_koopa_b_run_in,solid,runs in then is placed on the other side
+80113B3C,beauty_koopa_b_start_carry,solid,carry motion
+80113BB0,beauty_stamps_process,solid,loads both stamps and their particle emitters
+80113E68,beauty_stamp_fly_to_player,solid,Beauty Stamp flies along two splines
+80114260,beauty_cast_face_bowser,solid,turns the characters towards Bowser once
+801142C0,beauty_mischief_stamp_appear,solid,second stamp flies in along a spline
+80114474,beauty_mischief_stamp_taken,solid,it flies off; Waluigi appears at frame 25
+8011475C,beauty_mischief_stamp_glide,inferred,50 frame offset move of the stamp and its holder
+80114920,beauty_mischief_stamp_leave,solid,moves sideways 60 frames with Waluigi
+801149D0,beauty_mischief_stamp_spin_process,solid,turns the stamp and keeps its shadow below
+80114B00,beauty_fight_cloud_process,solid,loads the dust cloud 1D0030h and three effect models
+80114CD8,beauty_fight_cloud_start,solid,shows and scales the cloud with sound 220h
+80114EF8,beauty_fight_cloud_end,solid,hides the cloud; Waluigi stands
+80114FA4,beauty_fight_cloud_update,solid,starts effect models at random places in the cloud
+8011517C,beauty_waluigi_fight,solid,random fight motions until the script ends them
+8011522C,beauty_waluigi_fight_end,solid,starts bowser_thrown_back

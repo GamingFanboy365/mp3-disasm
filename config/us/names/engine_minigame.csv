@@ -1,0 +1,225 @@
+address,name,status,note
+800D6B70,item_update,solid,gravity; floor search; wall and player collision; lifetime of a carryable object
+800D6E14,item_collide,solid,calls player push then walls then floor for the item position
+800D6E74,item_slope_slide,solid,copies floor normal times the floor's slide factor to the item
+800D6F20,item_tilt_to_slope,solid,turns x and z rotation step by step toward the floor normal
+800D7084,item_apply_slide,solid,adds slope slide to the pending push when above 1
+800D710C,item_apply_friction,solid,lowers item speed by the floor's friction or the default
+800D71F0,item_update_heading,inferred,new direction from atan2 of push and current heading
+800D72B0,item_land_on_floor,solid,compares height with the found floor; clears fall speed; places shadow
+800D7388,item_shadow_update,solid,positions and scales the shadow model by height above the floor
+800D74AC,item_find_floor,solid,searches the floor list for the highest surface under the item
+800D7AA8,item_push_from_players,solid,loops over the player list and pushes the item out of their radius
+800D7C14,item_collide_walls,solid,loops over floors and calls the wall tests by shape flag
+800D7FA8,item_bounce_off_wall,solid,reflects heading around the wall normal and multiplies speed by 0.8
+800D80DC,item_update_lifetime,solid,blinks in the last 45 frames then hides model and shadow
+800D81C8,item_collect,solid,adds 1; 2; 3 or 5 to the player's mini-game coins by item type
+800D83D8,item_init,solid,allocates item data by type and loads shadow and effect models; no caller
+800D853C,item_drop,inferred,places a released item above the player and copies heading and speed
+800D861C,item_set_callback,solid,stores one of 9 callbacks used by the item functions
+800D8640,player_check_ceiling_shape,solid,records underside height of box and cylinder floors as ceiling
+800D8778,player_check_ceiling_face,solid,records height of a downward facing polygon as ceiling
+800D8818,ray_plane_intersect,solid,intersects a direction with the plane of a polygon
+800D89CC,player_find_floor,solid,highest floor surface under a point; returns -65536 when none
+800D9028,player_move_air,solid,airborne step: collisions; ceiling; landing sets the 1000 ground marker
+800D972C,player_move_ground,solid,ground step: collisions; follows the floor or starts falling
+800D9F10,floor_snap_height,solid,keeps the current height when the player's floor flag 2 is set
+800D9F3C,point_plane_side,solid,sign of the distance from a point to a polygon plane
+800DA054,sphere_project_to_plane,solid,tests distance to a polygon plane and projects the point on it
+800DA204,edge_side_3d,solid,triple product of two vertices and the normal around a point
+800DA2E0,point_in_face_3d,solid,same edge sign for all vertices of a polygon
+800DA540,point_in_face_xz,solid,2D edge test over all vertices of a triangle or quad
+800DA768,player_collide_objects,solid,collisions with pickups; carryable items and other players
+800DB628,player_limit_push,solid,replaces a push longer than the radius by a step back
+800DB704,face_test_floor,solid,callback for the polygon walker: point_in_face_xz
+800DB724,face_test_wall_base,solid,polygon callback for the main stage: sphere against wall polygon
+800DBCF4,face_test_wall,solid,same as the base version with transformed floor coordinates
+800DC354,wall_collide_rect_inside,solid,keeps a circle inside the floor's rectangle
+800DC7D8,wall_collide_circle_inside,solid,keeps a circle inside the floor's radius
+800DC8E4,wall_collide_cylinder,solid,pushes a circle out of a cylinder within its height
+800DCA34,wall_collide_box_corner,solid,distance test against the four box corners
+800DCCB0,wall_collide_box,solid,pushes a circle out of a box within its height
+800DD1F4,player_react_to_wall,solid,running or jumping into a wall gives bounce motion 30 and rumble
+800DD530,player_collide_walls,solid,loops over floors; calls the wall tests by shape flag; returns the floor id
+800DDB60,player_tilt_to_slope,solid,eases x and z rotation toward the floor normal
+800DDD70,player_save_position,solid,copies position to the previous-position global
+800DDD94,player_update,solid,installed by player_init as object update; stick; actions; movement; collision
+800DFCDC,push_add,solid,adds a normalized direction times a length to the pending push
+800DFD48,player_run_speed_cap,solid,maps stick strength to the next of three speed steps
+800DFD9C,player_enter_liquid,inferred,landing on a type 2 floor: motion 16; splash effect at the surface; speed 0
+800DFE44,player_throw_update,solid,releases the held item at motion frame 28
+800DFF3C,player_attack_check_hits,solid,hits players and items in front between motion frames 16 and 20
+800E0430,contact_set_normal,solid,stores a normalized vector in the contact normal array
+800E048C,contact_set_point,solid,stores a point in the contact point array
+800E04C8,debug_tune_params,solid,pad driven editor of camera and movement constants with debug text; no caller
+800E1160,player_load_face_model,solid,loads a character model and attaches its two face texture animations
+800E123C,player_attach_linked_model,inferred,loads a model into a slot and links it to the main model
+800E12B0,player_set_angle,solid,wraps an angle and stores the heading
+800E12E0,player_set_speed,solid,stores the forward speed field
+800E12EC,player_set_fall_speed,solid,stores the vertical speed field; 1000 means on the ground
+800E12F8,player_set_param44,inferred,stores field 44
+800E1304,floor_set_friction,solid,stores the value subtracted from player speed on this floor
+800E1310,floor_set_accel_divisor,solid,stores the divisor of stick strength for acceleration
+800E131C,floor_set_slide_factor,solid,stores the factor applied to the slope normal
+800E1328,player_set_radius,solid,stores the collision radius; default 60
+800E1334,player_set_height,solid,stores the collision height; default 150
+800E1340,player_set_punch_reach,solid,distance in front used by the punch hit test; default 20
+800E134C,player_set_param68,inferred,stores field 68; default 30
+800E1358,player_set_weapon_reach,solid,distance in front used by the weapon hit tests; default 50
+800E1364,player_set_weapon_radius,solid,hit radius used by the weapon hit tests; default 40
+800E1370,floor_set_flags,solid,ORs shape flags; with flag 2 stores a fixed height
+800E139C,floor_set_rect,solid,flag 8: height and rectangle the player stays inside
+800E13CC,floor_set_box,solid,flag 16: height; thickness and rectangle the player stays outside
+800E1404,floor_set_circle,solid,flag 32: height and radius the player stays inside
+800E1420,floor_set_cylinder,solid,flag 64: height; thickness and radius the player stays outside
+800E1440,floor_use_cached_matrix,solid,sets flag 128 read by floor_world_to_local
+800E1454,floor_use_model_matrix,solid,sets flag 256: multiply by the model's own matrix
+800E1468,floor_disable_wall_bounce,solid,sets flag 512 which makes the wall reaction test return 0
+800E147C,floor_enable_tilt,solid,sets flag 1024 which tilts characters to the slope
+800E1490,floor_set_main,solid,stores the index of the main stage floor
+800E149C,player_set_floor_flags,solid,stores the per floor flag byte of a player
+800E14B0,object_set_visible,inferred,sets or clears attribute 4 of one model of an object
+800E1510,floor_allows_wall_bounce,solid,looks a floor up by id and tests flag 512
+800E1594,object_load_effect_main,solid,loads an effect file as the object's first model
+800E1610,object_attach_animated_model,solid,loads a model with texture animation into a slot
+800E1718,object_attach_effect,solid,loads an effect file into a slot and leaves it off
+800E17D4,object_set_position,solid,stores three floats at 18
+800E17E4,object_set_rotation,solid,stores three floats at 24
+800E17F4,object_set_scale,solid,stores three floats at 30
+800E1804,outcome_clear,solid,clears the pending outcome code at mini-game setup
+800E1810,outcome_set_fallen,inferred,sets code 2; called when landing on liquid or an out-of-play floor
+800E1820,outcome_set_code_3,solid,sets code 3; no caller
+800E1830,outcome_set_code_1,solid,sets code 1; no caller
+800E1840,outcome_latch,solid,copies the pending code to the one the mini-games read
+800E1854,floor_find_index,inferred,loops over floors comparing an id; compares a pointer byte so it looks broken
+800E18D8,player_physics_defaults,solid,resets all shared movement constants
+800E19E4,player_use_face_textures,solid,flag that makes player_init load face textures
+800E19F0,shadow_set_flat,solid,flag that changes shadow load attributes and lifts shadows by 2
+800E19FC,player_sfx_play,solid,plays the character's sound from a 14 entry table; skips a repeat
+800E1A9C,player_sfx_play_step,solid,copy of player_sfx_play used for footsteps and bounces
+800E1B3C,players_stop_sfx,solid,stops the stored sound handle of every player
+800E1BA8,player_init,solid,loads model and shadow; allocates player data; sets defaults and character sounds
+800E210C,player_set_face,solid,records and applies a texture animation for one face slot
+800E21B8,player_load_face_anim,solid,loads a character specific face animation into a table
+800E2250,stick_average,solid,mean of the last 6 stick samples
+800E2308,stick_clamp,solid,limits the stick vector to length 60
+800E23E0,stick_clear_history,solid,zeroes the 6 stick samples
+800E240C,stick_detect_rotation,solid,tracks stick quadrant changes and returns the turning direction
+800E2780,floor_update_matrix,solid,builds the floor matrix and its inverse in the floor data
+800E28BC,floor_world_to_local,solid,floor matrix; inverse and transformed point
+800E2B58,vec_rotate,solid,vector times 3x3 part of a matrix
+800E2BD4,vec_transform,solid,point times matrix with translation
+800E2C68,vec_transform_y,solid,only the y result of vec_transform
+800E2CA4,player_release_item,solid,detaches the held item; clears carry flags; calls item_drop
+800E2DA4,player_grab_item,solid,attaches the item model to item_hook and sets carry flags
+800E2E98,player_clear_carry_motion,solid,removes the second motion from the model and clears flag 256
+800E2ED4,cos_between_dirs,solid,dot product of two normalized ground directions
+800E2F40,point_in_model_bounds,solid,x and z against the model's bounding box
+800E2FD8,circle_near_model_bounds,solid,bounding box test widened by a radius
+800E30B8,point_in_floor_shape,solid,point in the floor's rectangle or radius
+800E317C,player_bounce_on_head,solid,after a stomp: motion 6; new heading from the stick; upward speed
+800E341C,player_set_bump_speed,solid,speed forward or backward by contact side and bump sound
+800E34D8,players_bump_apart,solid,applies player_set_bump_speed to both players
+800E3568,player_set_callback,solid,stores one of 21 callbacks used by the player functions
+800E3584,shadow_alloc_vertices,solid,makes a vertex copy for each frame buffer
+800E3628,shadow_project_on_plane,solid,moves shadow vertices onto the plane of the floor normal
+800E3820,player_press_a,solid,jump; or overhead weapon attack when armed
+800E38A4,player_press_b,solid,punch or throw; or weapon swing when armed
+800E3928,player_jump,solid,motion 6; upward speed; jump sound
+800E39CC,player_land,solid,landing motion and sound chosen by stick
+800E3AB8,player_ground_pound,solid,Z in the air: motion 8; stops moving; drops the held item
+800E3B98,player_ground_pound_impact,solid,rebound; two effects; rumble
+800E3CA0,player_ground_pound_end,solid,second landing: motion 18 and effect
+800E3D3C,player_press_b_air,solid,jump kick or throw in the air
+800E3E24,player_kick_update,solid,hit test during the air kick
+800E3EA4,player_punch,solid,motion 5; or 20 to throw a held item
+800E3F44,player_attack_update,solid,throw release or punch hit test by action state
+800E3FD8,player_smash_check_hits,solid,motion 35 frames 30 to 50: flattens players in weapon range
+800E4248,player_swing_check_hits,solid,motion 36 frames 10 to 25: sweeping point spins players away
+800E4510,player_can_be_hit,solid,asks the target's callback
+800E454C,player_take_hit,solid,falls forward or back by side; drops item; effect; sound; rumble
+800E47D8,player_hit_ceiling,solid,limits height; squashes on the ground or reverses the jump
+800E4890,player_shadow_update,solid,positions; scales and projects the shadow
+800E4A80,motion_get_current,solid,current motion index without its top bits
+800E4A90,action_state_update,solid,maps the motion index to an action bit and stores it
+800E4BA4,effect_hide_if_finished,solid,hides one effect model when its motion has ended
+800E4C2C,effects_hide_finished,solid,runs over the object's effect models 3 to 8
+800E4C88,effect_play,solid,restarts an effect model at a position and rotation
+800E4D9C,player_apply_carry_motion,solid,plays motion 22 as second motion while carrying
+800E4E30,motion_update,solid,starts the requested motion and counts its loops
+800E5138,player_squash_update,solid,flatten and recover scale curve plus invincibility blinking
+800E561C,player_start_squash,solid,sets a flatten flag and restarts its counter
+800E5638,motion_set_request,solid,fills the motion request record
+800E5664,motion_is_current_object,solid,compares an index with the current motion of an object
+800E567C,motion_is_current,solid,compares an index with the current motion
+800E5690,motion_request,solid,starts a motion unless the current one is locked or the same
+800E5798,motion_force,solid,starts a motion without those checks
+800E5848,motion_force_carrying,inferred,forces a motion with another one as carry motion
+800E58B4,motion_copy_slot,solid,copies the motion id of one slot to another
+800E58D4,motion_set_slot_params,solid,stores flags and loop count of a slot
+800E58F8,motion_swap_slots,solid,exchanges two motion slots with their parameters
+800E5978,motion_load_model_slot,inferred,loads a file with model_load_file_default into a motion slot
+800E5A00,motion_load_slot,solid,loads a motion file into a slot with flags
+800E5A98,face_anim_find_or_load,solid,reuses a loaded face animation with the same file id
+800E5B08,motion_load_model_slot_face,inferred,motion_load_model_slot plus a character face animation
+800E5C18,motion_load_slot_face,solid,motion_load_slot plus a character face animation
+800E5D40,random_step,solid,Lehmer generator; seeds itself from rand8 and the count register when 0
+800E5E14,random_next,solid,advances the shared seed
+800E5E3C,random_range,solid,shared seed modulo n
+800E5EA0,game_init,solid,stores the game record; creates timers and gauges; clears phase counters
+800E6248,time_set_position,solid,stores x and y used for the time displays
+800E625C,time_set_priority,solid,stores the priority used for the time displays
+800E6268,time_load_digits,solid,loads digit sprite 49
+800E62A8,time_load_record_digits,solid,loads digit sprite 49 again and recolours its palette
+800E6300,time_create_current,solid,7 sprite group with the normal digits
+800E64B8,time_create_record,solid,same layout with the recoloured digits
+800E6670,time_draw,solid,frame count to minutes; seconds and hundredths
+800E6968,time_draw_new_record,solid,same digits with a pulsing scale
+800E6E4C,game_set_intro_delay,solid,stores frames to wait before the start banner
+800E6E5C,game_set_timer,solid,stores the time counter at 1E
+800E6E6C,game_set_end_delay,solid,stores frames to wait in the result phase
+800E6E7C,game_set_banner_type,solid,stores the index that picks start and finish banners
+800E6E8C,game_get_phase,solid,returns the phase byte
+800E6E9C,game_get_phase_frame,solid,frame counter of the current phase
+800E6F0C,game_set_phase,solid,stores the phase byte
+800E6F1C,game_next_phase,solid,phase plus one
+800E6F34,game_set_result_banner_frame,solid,frame of the result phase at which the banner opens
+800E6F40,game_update,solid,phases: fade in; start banner; play; finish banner; result banner and music
+800E7930,star_card_sprite_init,solid,sets up one sprite of the card
+800E7A2C,star_card_draw_stamps,inferred,places board or duel rank stamps
+800E7BCC,star_card_draw_rank_totals,inferred,lists how many of each rank were earned
+800E7E08,star_card_set_page,solid,sets the page title message (Battle Royal; Duel; Stardust; totals)
+800E7F60,star_card_main,solid,process that builds and animates the Character / Game Level / Star Rank card
+800E8EC4,star_card_create,solid,allocates the control block and starts star_card_main
+800E8F78,star_card_delete,solid,asks the process to close; waits; frees it
+800E8FE4,star_card_set_command,solid,stores the command read by star_card_main
+800E8FF8,star_card_get_command,solid,returns the command
+800E9004,star_card_wait_command,solid,sleeps until the command has the given value
+800E905C,star_card_calc_rank,solid,adds the stage ranks and returns the total rank; -1 if incomplete
+800E9170,star_card_viewer,solid,full screen viewer: turn the page; staff credits or return
+800E989C,story_goto_stage,solid,sets player records and scene history then enters board; duel or Stardust Battle
+800E9C20,gauge_init,solid,allocates gauges and creates two lamp sprites (33/24 and 33/25) per cell
+800E9E28,gauge_shutdown,solid,deletes sprites and frees memory
+800E9F40,gauge_set_position,solid,places the cells left to right or right to left
+800EA0FC,gauge_set_range,solid,stores minimum and maximum
+800EA128,gauge_set_ratio,solid,stores the fill ratio and redraws
+800EA178,gauge_set_value,solid,value to ratio by range and redraws
+800EA1E4,gauge_set_priority,solid,sets priority of both sprite rows
+800EA2A8,gauge_draw,solid,shows cells and fades the partly filled one
+800EA444,gauge_hide,solid,hides both sprite rows
+800EA518,gauge_update_all,solid,blinks full gauges
+800EA690,orb_box_reset_models,inferred,sets the 4 shared model ids to -1; the whole object is unused
+800EA6C4,orb_box_create,inferred,object with two models; glow and 20 orbs; no caller
+800EA7D0,orb_box_set_position,solid,stores three floats at 18
+800EA7E0,orb_box_set_rotation,solid,stores three floats at 24
+800EA7F0,orb_box_set_scale,solid,stores scale and derived orb distance and size
+800EA8F0,orb_box_set_floor_height,solid,stores the height used for its shadow
+800EA8FC,orb_box_set_target,solid,stores the point the orbs move to
+800EA910,orb_box_set_state,solid,stores the state read by orb_box_update_state
+800EA91C,orb_box_get_state,solid,returns the state
+800EA928,orb_box_set_visible,solid,attribute 4 of all models; resets the motion when shown
+800EAA58,orb_box_load_models,solid,loads or clones the shared models and effects
+800EAE14,orb_box_update,solid,calls the three stored callbacks
+800EAE7C,orb_box_update_orbs,solid,orbs rise with a spiral and move to the target; returns the number left
+800EB3CC,orb_box_update_state,solid,opening motion; orb spawn; flight; done
+800EB5E4,orb_box_update_shadow,solid,shadow scale by height

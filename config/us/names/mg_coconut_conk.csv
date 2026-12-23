@@ -1,0 +1,50 @@
+address,name,status,note
+801059BC,angle_add,solid,adds two angles and wraps to 0-360
+80105A3C,actor_slots_clear,solid,clears 50 records of 132 bytes
+80105B04,pad_clear,solid,zeroes held pressed and stick of one player
+80105B7C,state_set,solid,only stores the scene state byte read by scene_main
+80105B88,fall_step,solid,subtracts gravity from a speed and adds it to a height
+80105BA4,face_texture_set,solid,replaces the texture animation on the solo character model
+80105C60,floor_init,solid,collision object with a box and height 512 where the others stand
+80105D58,floor_create,solid,creates the floor object
+80105D98,background_draw,solid,model callback that emits textured rectangles
+801060C8,background_init,solid,loads sky sprite 35/13 and the scenery drawn by background_draw
+801061AC,background_create,solid,creates the background object
+801061F4,grass_init,solid,loads the foreground sprite 35/15 at the bottom of the screen
+80106294,grass_create,solid,creates the foreground sprite object
+801062D4,sea_update,solid,scrolls the texture of the sea grid
+80106394,sea_init,solid,loads sea model 35/4
+8010641C,sea_create,solid,creates the sea object
+80106468,clouds_update,solid,pulses the scale of two cloud models
+8010659C,clouds_init,solid,loads cloud model 35/5 twice
+801066A4,clouds_create,solid,creates the cloud object
+801066E4,tree_update,solid,plays the shake motion once when hit
+801067E0,tree_init,solid,loads one of three palm tree models by index
+80106924,trees_create,solid,creates six palm trees
+801069BC,coconut_step,solid,jump table: wait then shake then fall then roll and vanish
+80106D40,coconut_update,solid,object callback that wraps coconut_step
+80106D5C,coconut_init,solid,loads one of three coconut models by index
+80106E80,coconuts_create,solid,creates nine coconuts
+80106F18,solo_com_think,solid,COM level and random checks against falling coconuts
+80107674,solo_com_input,solid,wraps solo_com_think when the solo player is a COM
+80107690,solo_read_stick,solid,turns stick x beyond 30 into left or right
+801076EC,solo_roll_intro,solid,moves the barrel by the opening script speeds
+801078BC,solo_roll,solid,accelerates and brakes the barrel and bounces at 450
+80107B8C,solo_hit_check,solid,box test against falling coconuts then rumble and hit sound
+8010815C,solo_update,solid,barrel player state machine by scene state
+801089DC,solo_init,solid,character plus barrel model attached to item_hook
+80108FA0,solo_create,solid,creates the player of group 0
+801090C4,tree_player_com_think,solid,COM picks a tree near the barrel and presses jump and pound
+801095A4,tree_player_com_input,solid,wraps the COM routine
+801095C8,tree_player_pound_check,solid,ground pound shakes the nearest tree and drops a coconut
+80109940,tree_player_update,solid,update of the three players on the trees
+80109DEC,tree_player_init,solid,character loading motions and start position in random order
+8010A344,tree_players_create,solid,creates the players of group 1
+8010A4AC,camera_place,solid,fills eye target and zoom arrays for both cameras
+8010A55C,scene_exit,solid,frees textures stops sound and returns a scene
+8010A5D8,scene_wait_fade,solid,waits for the fade then sets scene_exit
+8010A610,scene_wait_end,solid,starts the fade when the end flag is set
+8010A668,scene_main,solid,jump table: start banner timer finish and winner banners
+8010AB4C,scene_start,solid,resets the scene variables and creates every object
+8010AC90,cameras_init,solid,two cameras with scissor viewport and perspective
+8010AE04,scene_setup,solid,heaps lights cameras and the first two objects

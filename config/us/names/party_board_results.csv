@@ -1,0 +1,45 @@
+address,name,status,note
+80105B68,host_star_bob_update,solid,model 59 moves up and down on a sine
+80105BD8,cannon_scene_run,solid,players enter the star cannon 19/347 one by one and are shot at the camera
+8010685C,host_face_create,solid,texture animation linked to the host model
+80106968,host_face_set,solid,shows a loaded face texture or the default for -1
+80106A38,face_texture_load,solid,loads a texture file and returns the texture id
+80106A80,cloud_ring_scroll_update,solid,scrolls texture kumo-endkumo on three cloud rings at different speeds
+80106CA8,platforms_spin_update,solid,turns the four star platforms until told to stop at the front
+80106DA4,platform_arrive_update,solid,bends the path of an arriving platform to the left with a sine
+80106F54,host_arrive_update,solid,bends the path of the arriving host to the right with a sine
+801070F8,player_flip_platform_process,solid,player runs to the place and the star platform under him flips over
+80107598,number_pulse_update,solid,scales the digits of a number with a sine
+801076A0,coin_numbers_show,solid,digits 19/453 over each player from the coin count
+80107AB4,coin_numbers_hide,solid,deletes the pulse objects and digit sprites
+80107B50,star_numbers_show,solid,digits 19/453 over each player from the star count
+80107EE8,star_numbers_hide,solid,deletes the pulse objects and digit sprites
+80107F84,bonus_star_award,solid,flagged players get one star that comes down spinning
+80108378,bonus_stars_run,solid,Mini-Game Star; Coin Star and Happening Star: messages 1402 on
+80109128,clouds_fall_process,solid,six clouds 19/457 fall past again and again until the stop flag
+80109320,clouds_all_gone,solid,true when all six clouds are marked as hidden
+8010935C,firework_set_random,solid,random start; end and flight time for one of three rockets
+801094A8,fireworks_process,solid,three rockets repeat; now and then a star burst followed by the winner picture
+80109754,results_run,solid,stars; coins; bonus stars; tie break by dice; winner: messages 1400 to 1417
+8010BA98,scene_main_process,solid,cannon scene then results then sets the end flag
+8010BAD8,scene_exit_update,solid,records the winner and goes to the result table or the unlock scene 85
+8010BBF0,scene_end_update,solid,when the end flag is set fades out and hands over to scene_exit_update
+8010BC3C,systems_init,solid,actors; player motions; motion queue; sprite sets
+8010BC70,systems_shutdown,solid,reverse of systems_init
+8010BCA4,scene_background_init,solid,camera; white light and background 0
+8010BD04,scene_background_free,solid,closes the background
+8010BD30,firework_create,solid,allocates the settings and starts firework_process
+8010BDBC,firework_set_picture,solid,sets the picture file that the burst draws
+8010BDC4,firework_set_target,solid,sets the point where the rocket bursts
+8010BDD4,firework_set_start,solid,sets the point where the rocket starts
+8010BDE4,firework_set_flight_time,solid,sets the frames from start to burst
+8010BDEC,firework_set_flags,solid,clears and sets status bits; 1 is finished and 2 is wait
+8010BE04,firework_get_flags,solid,returns the status bits
+8010BE0C,firework_set_hold_time,solid,sets how many frames the picture stands
+8010BE14,firework_process,solid,rocket with a spark trail flies up; then picture_burst_start
+8010CEF4,picture_burst_start,solid,one particle for each pixel of the picture that is not white
+8010D28C,spark_emit,solid,puts position; speed; size and colour into a free particle
+8010D36C,picture_burst_update,solid,particles spread to the picture; twinkle; then fall and shrink
+8010D87C,sparks_update,solid,moves sparks with gravity and shrinks them
+8010D9D0,spark_wheel_create,solid,allocates the settings and starts spark_wheel_process; no caller
+8010DA30,spark_wheel_process,solid,two emitters circle a centre and throw coloured sparks

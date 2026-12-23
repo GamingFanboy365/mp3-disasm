@@ -1,0 +1,126 @@
+address,name,status,note
+801059D0,scene_init,solid,objects camera scissor lights and windows
+80105C14,start_event_0,solid,event 0: main hall
+80105C38,start_event_1,solid,event 1: main hall coming from the first Sound Room door
+80105C5C,start_event_2,solid,event 2: main hall coming from the second Sound Room door
+80105C80,start_event_3,solid,event 3: main hall coming from the Data Room
+80105CA4,start_event_4,solid,event 4: Sound Room
+80105CC8,start_event_5,solid,event 5: Sound Room
+80105CEC,start_event_6,solid,event 6: Data Room
+80105D10,camera_clear,solid,default lens values and no camera process
+80105D5C,camera_set_lens,solid,stores field of view and near and far planes
+80105D74,camera_model_process,solid,copies the camera from the camera model each frame
+80105DA0,camera_model_start,solid,attaches a camera model and starts camera_model_process
+80105E40,camera_stop,solid,kills the camera process and detaches the camera model
+80105EB8,camera_process,solid,applies the stored eye target and up vectors each frame
+80105F08,camera_start,solid,takes over the present camera and starts camera_process
+80105FF8,camera_get_vectors,solid,returns the vectors from the store or from the camera model
+80106508,camera_set,solid,stores eye and target and derives the up vector
+80106998,camera_move_linear_update,solid,interpolates eye and target in a straight line
+80106BAC,camera_move_linear_start,solid,creates the linear move; nothing calls it
+80106C7C,camera_move_update,solid,interpolates the eye and keeps the distance to the target interpolated as well
+80106F88,camera_move_start,solid,creates the object with camera_move_update
+80107058,camera_move_eased_update,solid,camera_move_update with a sine as time curve
+8010737C,camera_move_eased_start,solid,creates the object with camera_move_eased_update
+8010744C,camera_turn_update,solid,interpolates the view direction with an eased angle
+80107758,camera_turn_start,solid,starts camera_turn_update the short way round
+8010778C,camera_turn_start_other_way,inferred,starts camera_turn_update with the other direction routine; nothing calls it
+801077BC,camera_turn_eased_update,inferred,camera_turn_update with another time curve
+80107AD4,camera_turn_eased_start,inferred,starts camera_turn_eased_update the short way round
+80107B08,camera_turn_eased_start_other_way,inferred,the same with the other direction routine; nothing calls it
+80107D64,direction_interpolate_other_way,inferred,like direction_interpolate with the opposite choice of side
+80107F50,minigame_records_show,solid,panel with best times and scores; values come from save_value_get
+80108A68,hall_start,solid,creates hall_process
+80108AAC,sound_room_start,solid,creates sound_room_process
+80108AF0,data_room_start,solid,creates data_room_process
+80108B34,helpers_clear,solid,clears the turning models and the voice watcher
+80108B58,hall_process,solid,opening camera by event; menu; leaving through a door
+80109504,hall_menu_run,solid,messages 4E00h to 4E04h; returns the chosen door
+801096B8,cursor_base_set,solid,stores the cursor position and applies it
+801096E4,cursor_base_update,inferred,keeps the cursor at the stored position with a 21 frame counter
+80109730,point_project,solid,lookat matrix and field of view to screen coordinates
+80109908,point_project_current,solid,point_project with the present camera
+8010998C,point_project_with_camera,solid,point_project with a given eye and target
+80109A0C,cursor_slide_between_points,solid,moves the cursor from one projected point to another; nothing calls it
+80109B7C,cursor_slide,solid,moves the cursor between two screen positions in a number of frames
+80109CB0,hall_cursor_get_position,inferred,table of screen positions; nothing calls it
+80109D04,hall_menu_select,solid,A on a door: camera move and question 4E04h for the exit
+80109EF4,hall_menu_move,solid,left and right between four places with camera turn and message
+8010A3E8,hall_cursor_place,solid,puts the cursor on the projected position of a place
+8010A498,sound_room_menu_run,solid,messages 4E05h to 4E0Bh; returns the chosen exit
+8010A66C,sound_room_process,solid,runs the menu and leaves through one of two doors
+8010A8DC,sound_room_cursor_get_position,solid,screen position by item; the speakers depend on the stereo flag
+8010A940,sound_room_menu_move,solid,left and right between speakers boxes and exits
+8010AF54,sound_room_menu_select,solid,A on an item: stereo switch voices music or exit
+8010B654,sound_room_cursor_update,solid,sets the cursor to the present item
+8010B68C,data_room_menu_move,solid,left and right between the two computers and the exit
+8010BACC,data_room_menu_select,solid,A on an item: 4E11h and 4E0Fh open the record panels
+8010BFA4,data_room_cursor_update,solid,sets the cursor to the present item
+8010C04C,data_room_menu_run,solid,messages 4E0Dh to 4E13h; returns the exit
+8010C224,data_room_process,solid,runs the menu and returns one scene level
+8010C3E4,battle_royal_records_show,solid,panel with counts per character for six maps; map six needs flag 31h
+8010D5B0,duel_records_show,solid,the same panel for the six Duel maps; the last needs flag 30h
+8010E77C,list_cursor_swing,solid,small sine movement of the list cursor
+8010E7FC,list_cursor_slide,solid,moves the list cursor to another line
+8010E8E0,voice_list_run,solid,Parrot Box: pages of character voices played with sfx_play
+8010F138,music_list_run,solid,Toad's Music Box: pages of songs played with bgm_play; some need unlock flags
+8010F94C,turning_models_clear,solid,clears two records of models that face the camera
+8010FA28,turning_models_stop,solid,deletes their two objects
+8010FA7C,turning_model_update,solid,turns a model towards the camera eye
+8010FB40,turning_model_start,solid,creates the object that turns a model
+8010FC40,debug_wait_camera_print_copy,solid,second copy of the same routine; no caller
+8010FDF4,voice_watch_clear,solid,clears the pointer to the voice watcher
+8010FE00,voice_watch_is_active,solid,true while the watcher exists
+8010FE10,voice_watch_stop,solid,stops the voice and the parrot animation
+8010FE84,voice_watch_update,solid,waits for the end of the voice and then stops the parrot animation
+8010FF0C,voice_watch_start,solid,creates the watcher for a sound handle
+80110018,has_three_minigames_of_a_type,inferred,counts found mini-games by type and returns 1 once a type has three
+80110170,slots_clear,solid,clears the sprite model and window slots
+80110440,sprite_unload,solid,sprite_delete then sprite_data_free
+8011046C,sprites_unload_all,solid,sprite_unload on all 64 slots
+80110504,sprite_enable,solid,only calls sprite_show
+80110520,sprite_disable,solid,only calls sprite_hide
+80110974,models_delete_all,solid,model_slot_delete on all slots
+801109D0,model_slot_get_motion,solid,returns the motion handle of a slot
+80110AD0,model_slot_set_scale,solid,stores and applies the scale
+80110BD4,model_slot_get_scale,solid,reads the stored scale
+80110FC8,background_sprite_create,solid,loads one picture and shows it at the screen centre
+8011102C,background_sprite_delete,solid,deletes that sprite and its data
+80111E74,debug_wait_camera_print,solid,prints a number and the camera position; no caller; other copy at 8010FC40
+80112028,cursor_set_position,solid,only calls sprite_set_position
+80112044,cursor_set_alpha,solid,only calls sprite_set_alpha
+80112060,resources_clear,solid,slots_clear and camera_clear
+80112084,hall_load,solid,loads the hall models doors and characters
+8011239C,hall_unload,solid,frees cursor camera models sprites and windows
+801123D8,sound_room_load,solid,loads the Sound Room models with the parrot and the speakers
+80112A44,sound_room_unload,solid,frees them
+80112B08,data_room_load,solid,loads the Data Room models with the computers
+80112E14,data_room_unload,solid,frees them
+80112EB8,prop_create,solid,loads a model with flags 2A9h at a position
+80112F48,prop_create_dynamic,inferred,the same with flags 6A9h
+80112FD8,motion_load,solid,only calls model_slot_load_motion
+80112FF4,prop_create_scenery,inferred,the same with flags 2002A9h
+80113088,cursor_create,solid,loads the hand cursor into sprite slot 0
+801130CC,cursor_delete,solid,deletes sprite slot 0
+80113204,pad_get_pressed,inferred,returns the button word of a controller with repeat
+80113218,model_get,solid,only calls model_slot_get
+8011323C,model_show,solid,only calls model_slot_show
+80113258,model_hide,solid,only calls model_slot_hide
+80113274,model_get_position,solid,only calls model_slot_get_position
+80113290,model_set_rotation,solid,only calls model_slot_set_rotation
+801132AC,motion_set_attr,solid,only calls model_slot_set_motion_attr
+801132C8,motion_change_attr,solid,only calls model_slot_change_motion_attr
+801132E4,motion_set_time,solid,only calls model_slot_set_motion_time
+80113300,motion_wait_end,solid,only calls model_slot_wait_motion_end
+8011331C,motion_link,solid,only calls model_slot_link_motion
+80113338,motion_shift,solid,only calls model_slot_shift_motion
+80113368,cursor_get_position,solid,only calls sprite_get_position
+80113384,cursor_show,solid,only calls sprite_enable
+801133A0,cursor_hide,solid,only calls sprite_disable
+801133BC,message_open,solid,opens a style 4 window at 160 194
+801133EC,message_close,solid,only calls window_close
+80113408,message_set,solid,only calls window_set_message
+80113424,message_show,solid,only calls window_show
+80113440,message_hide,solid,only calls window_hide
+8011345C,message_choice,solid,waits for the text and returns the answer
+80113490,message_wait,solid,only calls window_wait

@@ -1,0 +1,42 @@
+address,name,status,note
+80105CBC,dbg_camera_control,solid,pad moves the cameras; prints values; no reference found
+801062E8,state_set,solid,stores the main state byte
+80106390,character_set_motion,solid,starts a motion only when the number changes
+8010658C,split_angle,solid,angle and speed into two axis parts by quadrant
+801066F4,angle_step_toward,solid,fixed step; returns the target when near
+801067C4,fall_step,solid,subtracts gravity and returns the new height
+801067E0,sign_set_face,solid,swaps the picture of the asked character
+80106868,castle_top_draw,solid,display list callback with the castle picture
+80106B98,yard_draw,solid,display list callback with the yard picture
+80106EDC,castle_sides_draw,solid,display list callback with the two edge pictures
+801071FC,background_init,solid,loads four pictures and three callback models
+80107344,background_create,solid,one object
+80107384,water_update,solid,moves the water texture
+8010742C,water_init,solid,water model with 243_water_DEF
+801074B4,water_create,solid,one object
+80107500,character_walk_update,solid,random free door; walks there and goes in
+80108034,character_update,solid,switch on the main state
+80108C28,character_init,solid,Toad; Koopa or Boo with two motions
+801090C8,characters_create,solid,three objects
+8010916C,sign_update,solid,shows; turns and hides the question sign
+80109594,sign_init,solid,sign model with three faces
+801096FC,sign_create,solid,one object
+8010973C,door_update,solid,sound; moves up to 185 or down to 0
+80109890,door_init,solid,one of three door models
+801099EC,doors_create,solid,three objects
+80109A90,random_by_mode,solid,rand8 combined with a value in seven ways
+80109C84,com_update,solid,right door or not by random and level
+80109F0C,player_answer_update,solid,A stores the time left; stick picks a door
+8010A27C,answers_judge,solid,ranks right answers by speed
+8010A678,player_update,solid,switch on the main state; coins and result
+8010B138,player_init,solid,character; motions; stars and bubbles
+8010B5A8,players_create,solid,four players in random places
+8010B7B8,score_digit_update,solid,random digits then the real one
+8010BC08,score_digit_init,solid,digit or point sprite
+8010BD88,score_digits_create,solid,four sprites for four players
+8010BE64,result_rank,solid,compares the players and stores win or lose
+8010C1B4,cameras_init,solid,focus; angle and distance once
+8010C2DC,exit_scene,solid,frees the sign faces and returns
+8010C3E8,main_update,solid,fourteen state switch
+8010C8C0,main_init,solid,creates every object group; clears the state
+8010CA48,views_init,solid,three camera windows

@@ -1,0 +1,8 @@
+address,name,status,note
+801059D0,scene_init,solid,starts the story record process and the exit check object
+80105A98,hex_dump_draw,solid,prints 16 lines of eight bytes with offsets; nothing refers to it
+80105BB4,players_process,solid,loads slot 0 and prints two players at a time; A swaps pairs; nothing refers to it
+80105C6C,player_draw,solid,prints every field of one player record (PAD CHR STAT COIN ...)
+80106108,exit_check,solid,returns one scene level when the global exit flag 800D530C is set
+80106134,story_process,solid,prints the story record each frame; A clears its stage and score bytes and saves
+801062A0,story_draw,solid,prints INDEX CHR DIF LAST and the SC HS HL HD rows of the story record

@@ -28,7 +28,7 @@ All assets and messages are those of the USA release. Only code differs:
   |---|---|
   | A + B + Z | full debug menu (127) |
   | A | tidied debug menu (0) |
-  | Z | player record viewer (102) |
+  | Z | story record viewer (102) |
   | B | save setup (89), if the byte at `0x800CEF18` is `0x91` |
 
 - **Crash screen.** A thread started from `0x80035FAC` prints registers and

@@ -1,0 +1,39 @@
+address,name,status,note
+80105CD0,game_config_fill,solid,fills the rule record
+80105D5C,camera_init,solid,one fixed view
+80105ED4,scene_main,solid,exit check then jump table; winner at five catches
+80106334,player_init,solid,character with crayon 51/0 or 51/1
+80106A64,player_update,solid,walks draws closes a loop and gets hit
+80107D38,point_in_team_area,solid,rectangle of one page half
+80107EA4,player_com_input,solid,walks around the target by COM level
+8010880C,player_read_stick,solid,stick to angle with 30 degrees per frame
+80108B20,trail_clear,solid,clears the list head
+80108B28,trail_find_free,solid,first free record of 256
+80108B64,trail_append,solid,adds a record at the end of the list
+80108BCC,trail_remove,solid,unlinks a record
+80108C08,trail_has_neighbours,solid,counts trail points next to a point
+80108D84,canvas_fill_undo,solid,sets the filled pixels back to zero
+80108DD0,canvas_flood_fill,solid,fills from a pixel and reports what it touched
+801090E0,canvas_pixel_pointer,solid,row times width plus column
+80109114,canvas_pixel_get,solid,reads one pixel
+8010914C,canvas_dot_draw,solid,pixel in colour and eight neighbours in a lighter value
+80109370,canvas_dot_erase,solid,clears a trail point and redraws its neighbours
+801097B4,catch_puff_update,inferred,one of three models grows rises and fades
+80109A54,toad_init,solid,loads Toad 10/0 and mark sprite 51/5
+80109EB8,toad_update,solid,eleven states: appear walk caught and return
+8010AB7C,toad_burst_update,solid,five models fly apart and fade
+8010AD6C,toad_mark_rock,solid,mark turns 30 degrees to each side
+8010AEE4,toad_mark_pulse,solid,mark scale up and down by frame count
+8010AFB8,toad_mark_turn,solid,mark turns 5 degrees per frame to an angle
+8010B154,canvas_dot_is_joined,solid,pixel set or three neighbours set
+8010B24C,stamp_init,solid,loads model 51/2 high above the page
+8010B3B4,stamp_update,solid,falls on a player area with ring effect and rumble
+8010BBE4,score_init,solid,icon cross and digit sprites
+8010BD98,score_update,solid,one digit per team
+8010BE84,canvas_init,solid,page picture and the drawing picture 51/4 with its palette
+8010C2F4,buffers_free,solid,frees canvas queues and trail records
+8010C390,floor_left_init,solid,floor rectangle x -450 to -80
+8010C444,floor_right_init,solid,floor rectangle x 80 to 450
+8010C4F8,angle_wrap,solid,result in 0-360
+8010C574,direction_xz,solid,normalised flat direction of two points
+8010C628,player_scale_set,solid,same scale on body crayon and shadow

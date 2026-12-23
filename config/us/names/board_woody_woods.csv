@@ -1,0 +1,99 @@
+address,name,status,note
+801064DC,star_get_process,solid,same role as in board_chilly_waters
+80106A3C,star_get,solid,same code as in board_chilly_waters
+80107744,scene_direct_entry,solid,scene event 0: sets the board number and restarts through the launcher scene
+80107780,board_new_game,solid,same role as in board_chilly_waters
+80107828,board_setup,solid,same role as in board_chilly_waters
+80107B34,scene_start,solid,same role as in board_chilly_waters
+80107BB8,scene_return_from_minigame,solid,same instructions as in board_chilly_waters
+80107E1C,boo_model_create,solid,same instructions as in board_chilly_waters with other constants
+80107F3C,boo_models_init,solid,same instructions as in board_chilly_waters with other constants
+80108094,bank_coin_create,solid,same instructions as in board_chilly_waters with other constants
+80108200,bank_coins_init,solid,same instructions as in board_chilly_waters with other constants
+80108268,gate_create,solid,same instructions as in board_chilly_waters with other constants
+801083D4,gates_init,solid,same instructions as in board_chilly_waters with other constants
+80108490,gate_open,solid,same instructions as in board_chilly_waters with other constants
+80108558,gate_close_process,solid,same instructions as in board_chilly_waters with other constants
+80108608,gate_close_start,solid,same code as in board_chilly_waters
+80108644,map_markers_banks_add,solid,same instructions as in board_chilly_waters with other constants
+8010873C,arrow_signs_refresh,solid,turns each of the three signs by its state in the shared board data
+801087CC,arrow_sign_create,solid,sign model 19/375 at the n-th sign space
+8010886C,arrow_signs_init,solid,creates three signs then arrow_signs_refresh
+801088C8,space_102_route_leave,solid,sets the next space to chain 1 slot 21
+801088FC,space_103_junction,solid,fork at space 103: calls junction_choice with its tables
+80108934,space_116_junction,solid,fork at space 116: calls junction_choice with its tables
+801089B0,space_114_junction,solid,fork at space 114: calls junction_choice with its tables
+80108A58,space_139_junction,solid,fork at space 139: calls junction_choice with its tables
+80108AD4,space_108_junction,solid,fork at space 108: calls junction_choice with its tables
+80108B4C,space_143_junction,solid,fork at space 143: calls junction_choice with its tables
+80108C00,space_142_junction,solid,fork at space 142: calls junction_choice with its tables
+80108CA8,space_76_junction,solid,fork at space 76: calls junction_choice with its tables
+80108D00,space_2_junction,solid,fork at space 2: calls junction_choice with its tables
+80108D58,space_85_junction,solid,fork at space 85: calls junction_choice with its tables
+80108DB0,space_18_junction,solid,fork at space 18: calls junction_choice with its tables
+80108E08,space_44_junction,solid,fork at space 44: calls junction_choice with its tables
+80108E60,space_51_junction,solid,fork at space 51: calls junction_choice with its tables
+80108EB8,space_24_junction,solid,fork at space 24: calls junction_choice with its tables
+80108F10,space_39_route,solid,sets the next space to chain 13 slot 11
+80108F70,space_43_route,solid,sets the next space to chain 1 slot 25
+80108FD0,space_54_route,solid,sets the next space to chain 1 slot 25
+80109030,space_1_route,solid,sets the next space to chain 1 slot 18
+80109090,space_80_route,solid,sets the next space to chain 2 slot 7
+801090F0,space_92_route,solid,sets the next space to chain 4 slot 4
+80109150,space_15_route,solid,sets the next space to chain 4 slot 4
+801091B0,space_11_route,solid,sets the next space to chain 6 slot 2
+80109210,space_8_route,solid,sets the next space to chain 1 slot 14
+80109270,space_13_route,solid,sets the next space to chain 6 slot 2
+801092D0,space_17_route,solid,sets the next space to chain 12 slot 7
+80109330,space_78_route,solid,sets the next space to chain 2 slot 7
+80109390,space_64_route,solid,sets the next space to chain 9 slot 6
+801093F0,space_86_route,solid,sets the next space to chain 2 slot 4
+80109450,space_62_route,solid,sets the next space to chain 9 slot 6
+801094B0,space_26_route,solid,sets the next space to chain 11 slot 4
+80109510,space_56_route,solid,sets the next space to chain 1 slot 5
+80109570,space_27_route,solid,sets the next space to chain 11 slot 4
+801095D0,space_57_route,solid,sets the next space to chain 13 slot 11
+80109630,space_0_route,solid,sets the previous space to chain 1 slot 20
+80109690,gate_key_choice,solid,message choice where a COM player always takes the first row
+801098A0,gate_event,solid,Skeleton Key gate: messages 4103 to 4106; opens the gate or turns the player away
+80109CBC,bank_exit_route,solid,empty here; called at the end of bank_event
+80109CC4,star_space_exit_route,solid,empty here; called at the end of star_event
+80109CCC,boo_exit_route,solid,empty here; called at the end of boo_event
+8010A400,bank_event,solid,same role as in board_chilly_waters
+8010AF34,shop_stock_find,solid,same instructions as in board_chilly_waters with other constants
+8010AFBC,shop_stock_count,solid,same instructions as in board_chilly_waters with other constants
+8010B1FC,shop_event,solid,same role as in board_chilly_waters
+8010D88C,coin_float_process,solid,same code as in board_chilly_waters
+8010D9E0,coin_float_start,solid,same code as in board_chilly_waters
+8010DA1C,boo_event,solid,same role as in board_chilly_waters
+8010EBF0,gate_0_close_event,solid,same code as in board_chilly_waters
+8010EC0C,gate_1_close_event,solid,same code as in board_chilly_waters
+801104DC,bowser_suit_wear,solid,same instructions as in board_chilly_waters with other constants
+80112378,boo_repellent_process,solid,same instructions as in board_chilly_waters with other constants
+80112828,kard_coin_float_process,solid,same code as in board_chilly_waters
+8011297C,kard_coin_float_start,solid,same code as in board_chilly_waters
+80112B48,koopa_kard_use,solid,same instructions as in board_chilly_waters with other constants
+80112F04,item_target_choice,solid,same instructions as in board_chilly_waters with other constants
+8011621C,curse_icon_delete,solid,same instructions as in board_chilly_waters with other constants
+801162F8,curse_icon_update,solid,same instructions as in board_chilly_waters with other constants
+801164A4,curse_icon_create,solid,same instructions as in board_chilly_waters with other constants
+80116640,curse_icons_init,solid,same instructions as in board_chilly_waters with other constants
+80116740,slow_curse_end_event,solid,same instructions as in board_chilly_waters with other constants
+8011694C,slow_curse_dice,solid,same instructions as in board_chilly_waters with other constants
+80116AFC,poison_mushroom_use,solid,same instructions as in board_chilly_waters with other constants
+80117074,reverse_curse_end_event,solid,same instructions as in board_chilly_waters with other constants
+80117244,reverse_curse_dice,solid,same instructions as in board_chilly_waters with other constants
+8011737C,reverse_mushroom_use,solid,same instructions as in board_chilly_waters with other constants
+80117EA8,action_time_banner_process,solid,ACTION TIME sprite 19/247 flips in then fades
+80118240,action_time_banner_start,solid,starts action_time_banner_process
+8011826C,leaves_shake_update,inferred,moves two foliage models to random offsets round their spaces
+801183D4,good_tree_event,solid,message 0900: Plus Coin Fruit or Forward Fruit falls and is caught
+801191B8,bad_tree_event,solid,message 0905: Minus Coin Fruit or Reverse Fruit falls and is caught
+80119FCC,arrow_signs_reverse,solid,Monty Mole pops up beside a sign and flips one or all: message 0B05
+8011A4E0,mole_sign_event,solid,camera moves to a sign; arrow_signs_reverse; camera returns
+8011A5DC,mole_event,solid,Monty Mole asks 5 coins to reverse all signs: messages 0B00 to 0B04
+8011A858,happening_event,solid,jump table by space: tree events or one of two signs
+8011A91C,signs_reverse_each_turn,inferred,bound to event slot -2; from turn 2 on all signs are reversed
+8011AA64,com_poison_target,solid,same role as in board_chilly_waters
+8011AB34,com_reverse_target,solid,same role as in board_chilly_waters
+8011AD48,com_choose_item,solid,same instructions as in board_chilly_waters with other constants

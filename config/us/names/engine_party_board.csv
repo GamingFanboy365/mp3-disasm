@@ -1,0 +1,667 @@
+address,name,status,note
+800D6B70,arrow_create,solid,allocates entry and arrow actor from type table
+800D6C3C,arrow_delete,solid,frees arrow actor and entry
+800D6C6C,arrows_alloc,solid,allocates and clears the arrow set
+800D6CA0,arrows_delete,solid,frees every arrow; its process and the set
+800D6D2C,arrows_add,solid,grows the pointer list by one; bit 0 makes it the selection
+800D6E00,arrows_remove,solid,rebuilds the pointer list without one entry
+800D6EC8,arrows_get,solid,returns entry by index
+800D6EE0,arrows_select_process,solid,message queue moves selection; selected arrow pulses
+800D7250,arrows_send,solid,osSendMesg to the arrow set queue
+800D7280,arrows_input_process,solid,stick angle against arrow direction; A confirms
+800D742C,arrows_start,solid,creates the selection and input processes
+800D7518,arrows_wait_choice,solid,waits for the process and returns the selected index
+800D7568,arrow_place,solid,puts arrow at a distance from the player towards a space
+800D75E8,arrows_create_for_spaces,solid,one arrow per entry of a space list ending in -1
+800D76A0,arrows_create_default,solid,arrows_create_for_spaces with type 0
+800D76D0,map_markers_init,solid,stores map picture id and clears 32 marker slots
+800D771C,map_marker_add,solid,adds marker with position pointer and offset
+800D7770,map_marker_remove,solid,marks slot unused
+800D7790,map_marker_add_at,solid,adds marker with copied position
+800D77F0,map_markers_stop_pulse,solid,kills the pulse process of each marker
+800D786C,map_marker_pulse_process,solid,sine on sprite alpha and scale
+800D79D0,map_marker_pulse_start,solid,creates the pulse process for a sprite
+800D7A3C,map_pointer_place,solid,stretches and turns a line from the portrait to the player
+800D7B6C,map_pointers_create,solid,four two-sprite groups from files 19/462 and 19/461
+800D7D00,map_pointers_delete,solid,frees the four groups
+800D7D50,map_pointers_process,solid,flashes the pointer of the highlighted player
+800D7F5C,map_view_process,solid,shows the whole board map; markers and player pointers
+800D86F0,map_view_open,solid,runs map_view_process as a child and waits
+800D8790,vec_yaw,solid,atan2df of x and z as 0-360 degrees
+800D88E8,vec_normalize_safe,solid,sets z to 1 for a zero vector then normalizes
+800D8958,vec_rotate_x,solid,rotates y and z by an angle
+800D89F4,vec_rotate_y,solid,rotates x and z by an angle
+800D8A90,vec_rotate_z,solid,rotates x and y by an angle
+800D8B2C,vec_rotate_axis,solid,rotation about any axis
+800D8DAC,vec_angle_between,solid,acosdf of dot over lengths
+800D8E30,motion_refs_clear,solid,zeroes the 128 motion reference counts
+800D8E60,motion_ref_add,solid,raises the count of a motion
+800D8E88,motion_load,solid,loads motion file and raises its count
+800D8ED4,motion_release,solid,lowers the count and frees the motion at zero
+800D8F30,motion_share,solid,raises the count of a motion already in use
+800D8F80,actors_init,solid,clears the actor list and motion counts
+800D8FC4,actors_delete_all,solid,deletes actors until the list is empty
+800D9004,actor_alloc,solid,allocates; links and sets default position and scale
+800D90C8,actor_create,solid,creates actor from the type table and a motion list
+800D912C,actor_create_from_files,solid,model file; shadow file; scales and motion list
+800D93C0,actor_model_update,solid,object callback: gravity; position; scale; hides off screen
+800D95C4,actor_set_shadow_range,inferred,stores the height at which shadows vanish
+800D95D0,actor_shadow_update,solid,shadow object callback; shrinks with height
+800D9714,actor_free_dynamic,solid,model_free_dynamic on body and shadow
+800D975C,actor_clone,solid,model_clone of body and shadow; shares motions
+800D9A40,actor_set_visible_flag,solid,sets flag 8
+800D9A50,actor_models_show,solid,clears the hidden bit of both models
+800D9AA4,actor_show,solid,shows models and sets flag 8
+800D9AD0,actor_models_hide,solid,sets the hidden bit of both models
+800D9B24,actor_hide,solid,hides models and clears flag 8
+800D9B54,actor_delete,solid,unlinks; frees models; motions and objects
+800D9CB0,actor_exists,solid,searches the actor list
+800D9CE8,actor_set_motion,solid,switches to a motion slot at once
+800D9D84,actor_shift_motion,solid,model_shift_motion to a motion slot
+800D9E0C,actor_motion_ended,solid,compares motion time with its length
+800D9E80,actor_motion_at_start,solid,motion time is zero
+800D9ED0,actor_turn_update,solid,object callback turning the facing vector
+800D9F5C,actor_turn_towards,solid,creates object that turns the actor over n frames
+800DA09C,player_load_motion,solid,replaces the motion in a slot of a player actor
+800DA190,com_eval_table,solid,walks 12 byte conditions then picks by character chance
+800DA748,set_event_hook,inferred,stores the function called by the main process
+800DA754,call_event_hook,inferred,calls the stored function
+800DA790,debug_print_shadowed,solid,dbg_font_print twice with one pixel offset
+800DA810,button_sequence_process,solid,waits for a list of button words in order
+800DA8BC,button_sequence_start,solid,creates the process for a button list
+800DA91C,button_sequence_stop,solid,kills it
+800DA938,button_sequence_done,solid,index is -1
+800DA950,debug_print_counts,solid,prints KMS and KMC values
+800DAA40,dice_sound_start,solid,starts the spinning loop sound 0x100
+800DAAAC,dice_block_update,solid,object callback: appear; spin and hit states
+800DAF1C,dice_number_update,solid,number sprite bounce with tens and units
+800DB318,dice_number_update_single,solid,one digit version
+800DB56C,dice_results_clear,solid,clears results and forced values
+800DB5DC,dice_init,solid,resets the five dice records
+800DB6A8,dice_number_create,solid,sprite group from file 19/525
+800DB884,dice_number_show,solid,places the rolled number over the player
+800DBC2C,dice_roll,solid,picks forced or random value by dice type
+800DBE6C,dice_number_stop,solid,deletes only the animation object
+800DBEC0,dice_number_delete,solid,frees number sprites and object
+800DBFBC,dice_number_count_down,solid,lowers the shown number by one
+800DC024,dice_block_hide,solid,sets the hidden bit of the block model
+800DC06C,dice_block_suspend,solid,disables showing and hides
+800DC08C,dice_block_show,solid,clears the hidden bit
+800DC0E0,dice_block_resume,solid,enables showing and shows
+800DC104,dice_set_next_type,solid,value used by the next dice_block_create
+800DC128,dice_block_create,solid,builds block by dice type with number textures
+800DC718,dice_block_create_custom,solid,block from a given model and textures
+800DC9F8,hidden_block_create,solid,custom block from file 19/507 for hidden block events
+800DCA64,dice_block_delete,solid,frees model; textures and object
+800DCB8C,dice_shutdown,solid,deletes all blocks and numbers
+800DCBCC,dice_block_hit,solid,ends the spin; rolls and plays the hit sound
+800DCCE0,dice_set_simultaneous,inferred,mode 1 with block height 250; four blocks may roll together
+800DCD00,dice_block_exists,solid,model id is not -1
+800DCD2C,dice_set_result,solid,writes the current value
+800DCD64,dice_force_result,solid,value taken instead of a random one
+800DCD9C,dice_get_result,solid,reads the current value
+800DCDD4,dice_roll_process,solid,player roll; double and triple coin bonus; sums the dice
+800DD6C4,dice_roll_start,solid,creates dice_roll_process
+800DD724,hidden_star_process,solid,star rises; flies to the player; star count plus one
+800DDBC8,hidden_star_give,solid,runs hidden_star_process and waits
+800DDC3C,hidden_star_block_process,solid,block jump then star
+800DDDD4,hidden_star_block_start,solid,creates hidden_star_block_process
+800DDE3C,hidden_item_block_process,solid,block jump then item icon and item slot
+800DE414,hidden_item_block_start,solid,creates hidden_item_block_process with an item
+800DE48C,hidden_coin_pop_process,solid,one spinning coin over the block
+800DE5B0,hidden_coin_pop,solid,creates hidden_coin_pop_process
+800DE5EC,hidden_coin_block_process,solid,twenty jumps for one coin each
+800DE7E4,hidden_coin_block_start,solid,creates hidden_coin_block_process
+800DE84C,hidden_block_flag_get,solid,returns the hand-shake flag
+800DE858,hidden_block_flag_set,solid,sets it
+800DE868,hidden_block_flag_clear,solid,clears it
+800DE874,dice_sound_pause,solid,stops the loop and marks it paused
+800DE8D8,dice_sound_resume,solid,restarts it when the block still spins
+800DE97C,dice_set_mode,inferred,stores the mode byte tested by all dice code
+800DE988,dice_set_slot,solid,selects which of three results is current
+800DE9AC,dice_set_count,solid,number of dice per turn
+800DE9B8,dice_number_set_position,solid,places one or two digit number
+800DEAA0,dice_block_follow_player,solid,copies player position to the block
+800DEB2C,dice_get_type,solid,returns the type byte
+800DEB50,bgm_unduck_process,solid,raises volume 0x60 to 0x7F
+800DEBF0,bgm_duck_process,solid,lowers volume 0x7F to 0x60
+800DEC90,bgm_duck,solid,creates bgm_duck_process
+800DECBC,bgm_unduck,solid,creates bgm_unduck_process
+800DECF0,roulette_tick,solid,sound 0x104 at most every 4 frames
+800DED3C,roulette_update,solid,object callback: open; spin; stop; chosen mini-game
+800DF7F4,minigame_history_clear,solid,clears six lists of recent mini-games
+800DF854,roulette_init,solid,sets window and sprite ids to -1
+800DF8B4,roulette_delete,solid,frees windows; frame and cursor
+800DF9EC,roulette_frame_create,solid,sprite 19/278
+800DFAD4,roulette_cursor_create,solid,sprite 19/528
+800DFBA8,roulette_create,solid,picks mini-games not in the recent list; one window each
+800E00EC,roulette_open,solid,state 0
+800E00FC,shuffle_numbers,solid,random order of 0 to n
+800E01DC,panels_resolve_green,solid,chooses blue or red for green panels
+800E0534,roulette_turn_end_process,solid,four panels gather; green panels; mini-game roulette
+800E0A14,roulette_turn_end_start,solid,creates it
+800E0A64,roulette_battle_process,inferred,roulette for all four with type 2
+800E0C3C,roulette_battle_start,inferred,creates it
+800E0C94,roulette_item_process,inferred,roulette of type 1 for the current player only
+800E0F84,roulette_item_start,inferred,creates it
+800E0FE0,roulette_duel_process,solid,type 3 with two players
+800E11C0,roulette_duel_start,solid,creates it with two player numbers
+800E1230,panels_green_process,solid,only the green panel step
+800E13F0,panels_green_start,solid,creates it; no caller found
+800E1450,coin_change_update,solid,object callback of the plus or minus number
+800E17B0,coin_change_init,solid,clears four slots
+800E1828,coin_change_delete,solid,frees one slot
+800E18FC,coin_change_shutdown,solid,frees all four
+800E1934,coin_change_create,solid,sign and up to three digits
+800E1F28,coin_change_show_hud,solid,number at the player's panel
+800E1F48,coin_change_show_player,solid,number over the player
+800E1F70,button_hint_window_open,solid,centred one line help window
+800E2074,button_hint_window_close,solid,deletes it
+800E20A4,button_hint_update,solid,hides the line while D_800D6A90 is set
+800E210C,button_hint_create,solid,help line by message number and height
+800E21F4,button_hint_delete,solid,frees window and object
+800E2260,player_name_to_text,solid,converts the full-width character name for a text window
+800E22B4,warp_clear,solid,clears the two swap players
+800E22CC,values_differ,solid,returns a != b as 16 bit
+800E22DC,warp_set_players,solid,stores two players; current one first
+800E2354,warp_set_target,solid,swap current player with another
+800E2390,warp_process,solid,two players spin; vanish and trade places
+800E2904,warp_run,solid,creates warp_process and waits
+800E2954,warp_get_player,solid,first swap player
+800E2960,set_board_hook,solid,table of functions filled in by the board
+800E2974,message_target_has_no_items,solid,shows text 3A00 with the character name
+800E29E8,item_use_mushroom,solid,entry 0 of table 80101084; two dice; clears curse and reversal
+800E2B24,item_use_skeleton_key,solid,entry 1; calls a hook only
+800E2B4C,item_use_poison_mushroom,solid,entry 2 of table 80101084
+800E2BCC,item_use_reverse_mushroom,solid,entry 3
+800E2C4C,item_use_cellular_shopper,solid,entry 4; hook only
+800E2C74,item_use_bowser_phone,solid,entry 7; hook only
+800E2C9C,item_use_lucky_lamp,solid,entry 9; hook only
+800E2CC4,item_use_plunder_chest,solid,entry 6; hook only
+800E2CEC,item_use_dueling_glove,solid,entry 8; starts duel_event
+800E2E28,item_use_warp_block,solid,entry 5; texts 3A11 to 3A13
+800E2F38,item_use_golden_mushroom,solid,entry 10; three dice
+800E3074,item_use_boo_bell,solid,entry 11 whose description is 3E0D
+800E3158,item_use_boo_repellant,solid,entry 12; nothing happened
+800E31E4,item_use_bowser_suit,solid,entry 13; sets player +1B
+800E3284,item_use_magic_lamp,solid,entry 14; texts 3A19 to 3A1B
+800E3394,item_use_koopa_kard,solid,entry 15; nothing happened
+800E3420,item_use_barter_box,solid,entry 16; hook only
+800E3448,item_use_lucky_charm,solid,entry 17; hook only
+800E3470,item_use_wacky_watch,solid,entry 18; hook only
+800E3498,bowser_phone_return_hook,inferred,first of two hooks of resume value 14
+800E34BC,bowser_phone_return_hook2,inferred,second one
+800E34E0,item_menu_hints_create,solid,five help lines
+800E3584,item_menu_hints_delete,solid,frees them
+800E35F8,item_menu_pulse_process,solid,scales the selected item icon
+800E3734,item_menu_restore,solid,shows cursor and pulse again
+800E378C,item_menu_process,solid,item cursor; use; help; map and exit
+800E3F54,item_menu_open,solid,runs item_menu_process and waits
+800E400C,item_menu_empty_process,inferred,same panel without cursor for a player with no items
+800E4160,item_menu_empty_open,inferred,runs it and waits
+800E41FC,item_help_process,solid,pages through 20 item descriptions
+800E44E4,item_help_open,solid,runs it and waits
+800E455C,bowser_suit_take_coins,solid,takes up to 20 coins from players on the same space
+800E48F4,bowser_suit_end,solid,clears the suit flag through a board hook
+800E4954,magic_lamp_arrival_hook,solid,run on return with value 11
+800E4978,item_find,solid,slot of an item or -1
+800E49DC,item_find_free_slot,solid,item_find for -1
+800E4A08,items_compact,solid,moves items down into empty slots
+800E4A6C,item_slot_clear,solid,selected slot -1
+800E4A7C,item_slot_get,solid,selected slot
+800E4A88,item_slot_set,solid,sets it
+800E4B60,turn_banner_init,solid,clears ids and flags
+800E4BA0,turn_banner_shutdown,solid,frees sprites and objects
+800E4C68,last_turns_update,solid,callback of the turns left picture
+800E4DC0,player_start_update,solid,callback of the player start picture
+800E5100,roulette_title_update,solid,title slides in and letters fade in
+800E53A4,last_turns_create,solid,turns left picture files 19/478-480
+800E5604,player_start_create,solid,start picture by character
+800E57C8,player_start_is_shown,solid,flag 4 set until player_start_delete
+800E57D8,player_start_delete,solid,frees it
+800E5840,roulette_title_create,solid,title panel by roulette type then the roulette
+800E5B80,roulette_title_is_busy,solid,flags 4 and 8 both cleared by roulette_title_delete
+800E5B90,roulette_title_delete,solid,frees it
+800E5BE4,turn_start_process,solid,last turns picture then player start picture
+800E5CE0,turn_start_run,solid,creates it
+800E5D40,host_view_apply,solid,camera 1 setup for the host model
+800E5DA8,host_view_process,solid,applies it each frame
+800E5DD4,host_window_create,solid,character model beside a message window
+800E60D8,host_window_delete,solid,frees it
+800E6120,host_window_set_height,solid,moves model view and window
+800E61C0,suit_update,solid,copies the player position to the Bowser suit actor
+800E6264,suit_create,solid,actor 0x23 with the player's head swapped in
+800E639C,suit_delete,solid,frees it
+800E63F0,suit_init,solid,clears the pointers
+800E6404,suit_shutdown,solid,calls suit_delete
+800E6420,suit_set_motion,solid,actor_set_motion on it
+800E644C,suit_shift_motion,solid,actor_shift_motion on it
+800E648C,guest_update_space,solid,moves the actor of player 4 and looks up its chain and next index
+800E6500,guest_set_space,solid,space number used by guest_update_space
+800E650C,suit_hide,solid,
+800E6538,suit_show,solid,
+800E6564,suit_load_motion,solid,motion file by table for a slot
+800E6630,bg_init,solid,reads the background archive header
+800E66D4,bg_reset,solid,clears the info pointer
+800E66E0,bg_shutdown,solid,frees archive table
+800E6720,bg_load,solid,loads background n: info; tiles and threads
+800E69BC,bg_open,solid,bg_load with view process
+800E69D8,bg_close,solid,frees background and threads
+800E6A40,bg_set_offset,inferred,stores two offsets used by the view
+800E6A54,bg_edge_x,inferred,centre x less half a screen at the current zoom
+800E6A8C,bg_edge_y,inferred,same for y
+800E6AC4,bg_clamp_position,solid,keeps a position inside the picture; returns edges hit
+800E6C4C,bg_set_visible,inferred,bit 0 of the background flags
+800E6C80,bg_tile_read_thread,solid,reads tiles from ROM by message
+800E6CF8,bg_tile_decode_lz,solid,LZ with 32 bit flag words
+800E6DEC,bg_tile_decode_thread,solid,HVQS or LZ tiles by message
+800E6EC8,bg_threads_start,solid,queues and the two tile threads
+800E6FBC,bg_priority_high,inferred,thread priority value 3
+800E6FCC,bg_priority_low,inferred,thread priority value 1
+800E6FDC,bg_priority_apply,solid,osSetThreadPri with the stored value
+800E7018,bg_free_read_buffers,solid,drains the finished tile queue
+800E7068,bg_threads_stop,solid,sends stop to both threads and waits
+800E7130,bg_tiles_alloc,solid,36 tile slots of 0x1800 bytes
+800E71A8,bg_tiles_expire,solid,releases slots not used in the last frame
+800E71EC,bg_tiles_free,solid,frees the slots
+800E7254,bg_start,solid,tiles and threads; flag 4
+800E728C,bg_stop,solid,reverse of bg_start
+800E72C4,bg_disable,solid,clears flag 4
+800E72DC,bg_get_model_scale,solid,scale from the background info
+800E7300,bg_tile_entry_index,solid,file entry from tile x and y
+800E7330,bg_entry_size,solid,difference of two table offsets
+800E7358,bg_entry_rom,solid,ROM address of an entry
+800E7384,bg_tile_request,solid,finds or queues the tile
+800E7514,bg_tiles_update,solid,requests the 6 by 6 visible tiles
+800E76EC,bg_tile_draw,solid,two texture rectangles of 64x32 and 64x16
+800E86CC,bg_draw,solid,graphics callback for the picture
+800E8DC8,view_get_zoom,solid,returns D_80101250
+800E8DD4,view_set_zoom,solid,sets it
+800E8DE0,view_zoom_ease_process,solid,moves a quarter of the distance each frame
+800E8EDC,view_zoom_ease,solid,creates it
+800E8F54,view_zoom_linear_process,solid,five equal steps
+800E9044,view_zoom_linear,solid,creates it
+800E90BC,view_init,solid,camera from background info and the view process
+800E92D4,view_kill_processes,solid,
+800E9328,view_shutdown,solid,calls view_kill_processes
+800E9344,view_set_clip,inferred,near and far values read by the view process
+800E9358,view_process,solid,scrolls towards the target; sets camera and picture offset
+800E9730,view_set_smoothing,solid,divisor of the distance per frame
+800E973C,view_get_smoothing,solid,
+800E9748,view_look_at,solid,target from a world position; clamped
+800E982C,view_set_position,solid,target from picture coordinates; clamped
+800E989C,view_get_target,solid,target in picture coordinates
+800E98E8,view_get_position,solid,current position from the viewport
+800E9940,world_to_screen,solid,projection plus scroll offset
+800E9A54,bg_set_brightness,solid,primitive colour of the tiles
+800E9A94,bg_set_mirrored,solid,flag 0x10; tiles drawn at 320 - x
+800E9AC8,view_set_max_speed,solid,-1 for no limit
+800E9AD4,view_get_max_speed,solid,
+800E9AE0,view_is_moving,solid,flag 2
+800E9AF0,view_jump_to,solid,restarts tiles and moves without smoothing
+800E9BB0,bg_init_boards,solid,bg_init with the fixed archive address
+800E9BD0,bg_load_process,solid,bg_load on view 1 then ends itself
+800E9C28,view_set_target_pixels,solid,picture coordinates to target; not clamped
+800E9C94,floating_sprites_process,solid,moves and draws up to 64 sprites in world space
+800E9EF4,floating_sprites_init,solid,clears the 64 slots
+800E9F24,floating_sprite_create,solid,file id and position
+800EA0B8,floating_sprite_clone,solid,shares the sprite data of another
+800EA200,floating_sprite_delete,solid,
+800EA284,floating_sprites_delete_all,solid,
+800EA2BC,floating_sprite_set_parallax,solid,divisor of the scroll added to the position
+800EA2D0,floating_sprite_set_alpha,solid,
+800EA2E4,floating_sprite_set_color,solid,
+800EA320,floating_sprite_set_velocity,solid,
+800EA348,floating_sprites_show,solid,
+800EA358,floating_sprites_hide,solid,
+800EA364,bg_set_effect,inferred,0 reloads the picture; 1 turns its tiles grey
+800EA4CC,idle_process,solid,only sleeps
+800EA4F0,space_textures_load,solid,one of two lists of 16 files
+800EA5A4,space_textures_free,solid,
+800EA60C,space_textures_init,solid,loads the first list
+800EA660,space_arrow_angle_add,solid,up to 8 angles used when drawing space type 13
+800EA694,space_textures_shutdown,solid,
+800EA6B0,space_textures_switch,solid,frees and loads the other list
+800EA6F4,spaces_draw,solid,graphics callback; spaces grouped by type
+800EAE00,offset_to_pointer,solid,base plus 16 bit offset at an index
+800EAE10,spaces_load,solid,spaces and chains from a board layout file
+800EB09C,spaces_free,solid,
+800EB160,space_get,solid,space record by number; 36 bytes each
+800EB184,chain_get_space,solid,space number at a chain position
+800EB1B0,chain_length,solid,
+800EB1CC,chain_find_space,solid,position of a space in a chain or -1
+800EB24C,space_find_chain,solid,chain and position of a space
+800EB310,space_find_other_chain,solid,same but skips a given chain
+800EB3C0,players_place_at_start,solid,puts all four on the first space of type 0
+800EB4F0,chain_random_space,solid,random space of the wanted types
+800EB5DC,spaces_random_space,solid,random over the board; two exclusion lists
+800EB7F0,space_set_type,solid,
+800EB820,chain_replace_space_type,solid,
+800EB8BC,space_pulse_process,solid,space grows and shrinks back
+800EB97C,space_pulse,solid,creates it
+800EB9C0,space_set_event,solid,event list of a space or of a special entry
+800EBA60,spaces_set_events,solid,installs a table of event lists
+800EBAC8,space_run_events,solid,runs entries matching the trigger as call or process
+800EBCB0,space_event_set_result,solid,value collected by space_run_events
+800EBCBC,space_set_current,solid,
+800EBCC8,space_get_current,solid,
+800EBCD4,spaces_random_blue,inferred,spaces_random_space with type mask 2
+800EBCFC,spaces_set_exclusions_early,inferred,list only honoured in some turns
+800EBD54,spaces_set_exclusions,solid,list always honoured
+800EBDAC,spaces_build_draw_lists,solid,space numbers grouped by type
+800EBEAC,spaces_draw_list_get,solid,
+800EBEC8,spaces_show,solid,enables drawing
+800EBED8,spaces_hide,solid,disables drawing
+800EBEF0,message_wait,inferred,current player or everyone advances the text
+800EBF48,message_wait_keep,inferred,same; returns while the text pauses
+800EBF98,message_wait_default,solid,everyone for player 4 or the everyone flag; else the current player
+800EBFE8,message_window_create,solid,size; portrait and height
+800EC134,message2_open,solid,second message window
+800EC1E8,message2_open_args,solid,with five inserted strings
+800EC39C,message2_wait_keep,solid,
+800EC3C0,message2_wait,solid,
+800EC3E4,message2_close,solid,
+800EC414,message_show_plain,solid,opens; waits and closes; no portrait
+800EC4E4,message_show_at,solid,portrait; message and height
+800EC590,message_show,solid,message_show_at with default height
+800EC5B4,message_show_everyone,inferred,flag lets every player advance the text
+800EC5EC,message_show_everyone_at,inferred,same with height
+800EC628,message_open,solid,opens without waiting
+800EC6A8,message_animate_open,solid,
+800EC6C8,message_animate_close,solid,
+800EC6EC,message_delete,solid,
+800EC70C,message_open_args_at,solid,five inserted strings then waits
+800EC8EC,message_open_args,solid,default height
+800EC92C,message_open_args_everyone,inferred,
+800EC980,message_open_args_everyone_at,inferred,
+800EC9DC,message_continue,solid,resumes a paused text and waits
+800ECA38,message_continue_everyone,inferred,
+800ECAB4,message_init,solid,clears both settings
+800ECAD0,space_get_position,solid,ignores the player argument
+800ECB14,player_place_on_space,solid,
+800ECB58,vec_direction,solid,unit vector from one point to another
+800ECB90,player_face_position,solid,
+800ECBD0,actor_face_space,solid,
+800ECC0C,vec_set_forward,solid,0 0 1
+800ECC28,player_face_front,solid,
+800ECC54,actor_face_camera,solid,
+800ECD00,players_swap_spaces,solid,all position fields and flag 1
+800ECDD4,player_set_panel_color,solid,blue; red or green by space type
+800ECE4C,players_count_stars,solid,
+800ECE9C,random_percent,solid,true with the given chance
+800ECEE4,turns_left,solid,total minus current plus one
+800ECF18,stick_beyond,solid,stick length at least the given value
+800ECF9C,message_speed_apply,inferred,COM text delay from the option table
+800ECFC8,vec_turn_process,solid,
+800ED128,vec_turn_start,solid,turns a vector over n frames
+800ED1E4,vec_turn_start_spin,solid,same with two extra turns
+800ED20C,player_turn_to_space,solid,
+800ED290,vec_move_process,solid,
+800ED35C,vec_move_start,solid,moves a point over n frames
+800ED410,player_move_to_next_space,solid,moves and waits
+800ED518,vec_move_speed_process,solid,stops at the goal
+800ED5E0,vec_move_speed_start,solid,fixed distance per frame
+800ED694,vec_move_past_process,solid,last step may pass the goal
+800ED75C,vec_move_past_start,solid,
+800ED810,player_move_to_next_space_speed,solid,
+800ED91C,player_set_space,solid,current; next and previous fields
+800ED998,player_set_next_space,solid,
+800ED9F8,player_set_previous_space,solid,
+800EDA58,star_mark_used,inferred,sets the flag of the current star space and flag 14; queues scene event 4 that shows the new star
+800EDAF0,actor_bob_process,solid,height follows a sine
+800EDB98,actor_bob_start,solid,
+800EDC20,com_text_delay_set,solid,
+800EDC40,com_text_delay_get,solid,
+800EDC4C,com_text_delay_set_now,solid,
+800EDC58,player_wait_text,solid,one player advances; COM automatically
+800EDC74,player_wait_text_keep,solid,returns while the text pauses
+800EDC90,player_wait_text_mode,solid,builds inputs for four pads
+800EDF90,two_players_wait_text,solid,window with player a or player b answering
+800EDFAC,two_players_wait_text_keep,inferred,variant that leaves the window open
+800EDFC8,two_players_wait_text_mode,solid,last argument chooses to stay open; loop shared by the two wrappers
+800EE2A4,everyone_wait_text,inferred,
+800EE2C0,everyone_wait_text_keep,inferred,
+800EE2DC,everyone_wait_text_mode,inferred,
+800EE614,window_wait_any_pad,solid,all four pads may answer; no COM input
+800EE688,actor_jump,solid,sets upward speed and gravity
+800EE694,actor_is_jumping,solid,gravity is not zero
+800EE6C0,actor_wait_landing,solid,waits while gravity is set
+800EE700,motion_queue_init,solid,clears 16 slots
+800EE740,motion_queue_shutdown,solid,deletes the objects
+800EE7AC,motion_queue_update,solid,callback; starts the queued motion when one ends
+800EE884,actor_queue_motion,solid,takes a free slot and creates the object
+800EE94C,actor_blend_motion,solid,actor_shift_motion over 10 frames
+800EE97C,actor_wait_motion,solid,waits for actor_motion_ended
+800EE9C0,player_get_rank,solid,number of players with a higher score
+800EEA58,player_get_final_rank,solid,adds the three bonus stars when game flag 15 is set
+800EECB0,player_get_score,solid,stars times 1000 plus coins
+800EECF0,player_get_final_score,solid,with bonus stars
+800EEE84,wait_any_button,solid,A or B of a human; one second when all are COM
+800EEF80,random_int,solid,two random bytes scaled to a limit
+800EF0D8,random_player_by_rank,inferred,weighted by a table over the ranking
+800EF208,pause_number_create,solid,two digit sprites from file 19/138
+800EF3BC,pause_turns_create,solid,current and total turns picture
+800EF67C,pause_turns_delete,solid,frees the turns picture
+800EF698,pause_turns_screen,solid,A goes to the options; Start leaves
+800EF768,host_window_slide,solid,14 steps to a height with a hop
+800EF844,window_set_text,solid,message with no delay
+800EF898,window_set_hint,inferred,one of two short texts
+800EF8F4,pause_hint_create,solid,small window below the options
+800EFA34,pause_help_process,solid,text for the selected item
+800EFD8C,pause_help_start,solid,creates pause_help_process
+800EFE0C,pause_help_stop,solid,kills it
+800EFE58,window_create_centered,solid,window sized to its message
+800EFEF4,pause_save_blocked,inferred,any open window state or practice flag
+800EFFE8,pause_option_icon_update,solid,reloads the icon of one setting
+800F01D0,pause_options_screen,solid,eight icons in two rows; changes settings
+800F0ABC,pause_quit_confirm_screen,solid,yes or no choice; result stored as the leave flag
+800F0BF8,pad_has_human,solid,any of four players without the COM flag on this pad
+800F0C64,player_assign_pad,solid,swaps pads with the holder; pad 4 means COM
+800F0D14,pause_next_free_pad,solid,next connected pad no human uses; else 4
+800F0E28,pause_cursor_set_visible,solid,flag read by the pulse process
+800F0E34,pause_cursor_set_position,solid,cursor sprite and two arrows at 50 px each side
+800F0EF0,pause_cursor_process,solid,sine pulse of the two arrows
+800F102C,pause_players_screen,solid,character; controller and COM setup
+800F1C94,pause_run_screen,solid,1 turns; 2 players; 4 options; 9 quit
+800F1D34,pause_process,solid,dark backdrop and screen loop
+800F1EC8,pause_open,solid,stops rumble; lowers music; may leave the board
+800F2130,player_get_current,solid,returns the current player number
+800F213C,player_get,solid,record by number; -1 for the current one
+800F217C,player_is_current,solid,compares with the current number
+800F2198,player_is_com,solid,flag bit 0
+800F21C0,player_add_coins,solid,clamps to 0-999 and keeps the maximum
+800F2230,player_has_coins,solid,coins at least the amount
+800F2260,player_set_motion_speed,solid,through the actor
+800F22C0,player_wait_motion,solid,waits for the end of the motion
+800F2304,player_set_motion,solid,also on the Bowser suit
+800F2388,player_shift_motion,solid,also on the Bowser suit
+800F244C,player_set_com_level,solid,through a table
+800F248C,player_scale_process,solid,keeps the scale at 1 unless flag 4
+800F24FC,player_create_actor,solid,by character; motions and model kind
+800F25D8,player_create,solid,default motion list
+800F2624,player_create_no_motions,solid,no motion list
+800F2690,player_delete_actor,solid,deletes actor and scale process
+800F26E8,players_init_motions,solid,motion file ids for all characters
+800F27D0,wipe_set_open,solid,scissor 16 to 304
+800F2834,wipe_set_closed,solid,scissor of zero width
+800F288C,wipe_close_process,solid,narrows the scissor
+800F292C,wipe_close,solid,starts the process
+800F2958,wipe_open_process,solid,widens the scissor
+800F29EC,wipe_open,solid,starts the process
+800F2A20,sprite_sets_init,solid,clears the list
+800F2A34,sprite_sets_delete_all,solid,walks the list
+800F2A74,sprite_set_alloc,solid,record with n data ids and m sprites
+800F2C48,sprite_set_create,solid,sprite group plus data ids; positions and scales
+800F2CA4,sprite_set_delete,solid,frees group and data
+800F2D8C,sprite_set_set_position,solid,base position
+800F2DDC,sprite_set_set_scale,solid,scale of all sprites
+800F2E30,hud_panel_update,solid,coin and star digits; rank
+800F3370,hud_panels_hide,solid,hidden attribute on all sprites
+800F3400,hud_process,solid,visibility and movement of the four panels
+800F39C0,hud_panel_create_face,solid,character picture
+800F3A80,hud_panel_create_icons,solid,coin and star
+800F3BD0,hud_panel_create_digits,solid,number sprites
+800F3D70,hud_panel_create_base,solid,coloured backing
+800F3E34,hud_panel_create_rank,solid,place sprite
+800F3F0C,hud_panel_create_com_label,solid,hidden for humans
+800F3FF4,hud_panel_create_items,solid,three item icons
+800F4190,hud_load_sprites,solid,shared sprite data
+800F4348,hud_free_sprites,solid,frees them
+800F43FC,hud_panel_create,solid,calls the seven part builders
+800F453C,hud_create,solid,four panels and hud_process
+800F462C,hud_panel_delete,solid,group; item data and coin object
+800F4730,hud_delete,solid,all panels; process and VS picture
+800F4798,hud_panel_set_color,solid,RGB table of three bytes
+800F482C,hud_panel_get_color,solid,field +4 of the panel
+800F4850,hud_panel_set_mode,inferred,byte +1 of the panel record
+800F4874,hud_panel_set_position,solid,current and target position
+800F4924,hud_panel_place_in_layout,solid,layout number times four plus player
+800F4960,hud_panel_place_at_slot,inferred,position entry by slot number only
+800F4994,hud_move_to_layout,solid,layout table; groups panels by colour in layout 2 and eases there
+800F5278,hud_is_moving,solid,any step counter not at -2
+800F52C4,minigame_type_from_colors,solid,0 four player; 1 one against three; 2 pairs; -1 when a panel has no side
+800F53B4,versus_sprite_create,solid,file 19/277 in the middle at scale 0
+800F54FC,versus_sprite_create_at,solid,same at given x and y
+800F5644,versus_sprite_delete,solid,group and data
+800F56A8,hud_panel_pulse_update,solid,sine scale of the panel sprites
+800F5828,hud_panel_pulse_start,solid,creates the object
+800F591C,hud_panel_pulse_stop,solid,back to scale 1
+800F59B4,coin_count_update,solid,callback; one coin at a time with sound 0x106 or 0x109
+800F5BF4,player_count_coins,solid,object that adds coins gradually; third argument is sound
+800F5D44,player_count_coins_sound,solid,player_count_coins with sound
+800F5D60,player_is_counting_coins,solid,the object exists
+800F5D78,hud_is_visible,solid,bit 0 of the panel flags clear
+800F5D8C,hud_hide,solid,sets bit 0 on four panels
+800F5DD8,hud_show,solid,clears it
+800F5E24,hud_set_second_duel_player,solid,only the second of the pair
+800F5E30,hud_create_in_place,solid,panels at layout position with saved colours
+800F5EF0,hud_delete_pair,solid,only the two chosen panels
+800F5F4C,hud_set_pair,solid,stores the two duel players
+800F5F60,hud_pair_show_first,inferred,layout 22 moves only the first
+800F5F7C,hud_pair_show_second,inferred,layout 23 moves only the second
+800F5F98,hud_panel_load_item_icons,solid,loads each slot picture; dim unless current player
+800F63F0,hud_panel_refresh_items,solid,hud_panel_create_items; -1 for the current player
+800F641C,hud_panel_reload_item_icons,solid,frees the three pictures and loads again
+800F64E4,hud_panel_set_item_view,solid,1 hides coins and stars and shows large items; 0 back
+800F66DC,hud_set_item_view,solid,for all four panels
+800F6724,hud_panel_is_item_view,solid,first byte of the record
+800F6748,sprite_get_position,solid,reads x and y of a sprite in a group
+800F6780,hud_item_icon_move,solid,adds an offset to the position
+800F6848,hud_item_icon_get_position,solid,slot plus 2 is the sprite number
+800F688C,hud_item_icon_set_position,solid,
+800F68E0,hud_item_icon_set_alpha,solid,
+800F6928,hud_item_icon_set_rotation,solid,
+800F696C,hud_item_icon_set_scale,solid,
+800F69B0,hud_item_icon_set_priority,solid,
+800F69F8,hud_item_icon_set_attr,solid,
+800F6A40,hud_item_icon_clear_attr,solid,
+800F6A88,sprite_group_set_link_mode,inferred,value 2 while children use offsets; 0 for screen positions
+800F6AD0,hud_panel_set_scale,solid,all sprites of the panel; x and y
+800F6BC4,hud_panel_flip_out,solid,width shrinks with a cosine; -1 for all
+800F6E4C,hud_item_icon_rest_position,solid,layout corner plus 18 pixels per slot
+800F6ECC,hud_panel_flip_in,solid,width grows back
+800F70F8,hud_item_icons_enable,solid,flag that lets hud_process show the small item icons
+800F7108,hud_item_icons_disable,solid,clears it before roulettes and at turn end
+800F7114,hud_set_duel_players,inferred,two numbers used by layout 27
+800F7130,item_shop_bob_update,inferred,sine height of the two actors
+800F71A8,item_glow_spin_update,inferred,rotates the burst model by 20 degrees
+800F7240,item_quiz_wait_choice,inferred,pads masked to the current player; COM input
+800F74E4,item_roll_three_toad,solid,three draws from table 80101A20; no item twice in a row
+800F7578,item_roll_rare,solid,table 80101A40; Wacky Watch only once per game
+800F7610,item_roll_three_baby_bowser,solid,three draws from table 80101A50
+800F76A4,item_receive_sequence,solid,item icon grows; flies to the panel and fills a slot
+800F7CF0,item_space_refuse_toad,solid,only text 3C08
+800F7D10,item_space_give_three_toad,solid,text 3C09 all the items you can carry
+800F7D4C,item_space_give_keys_toad,solid,text 3C0B
+800F7D98,item_space_give_rare,solid,text 3C0C
+800F7DD4,item_space_give_two_toad,solid,text 3C12
+800F7E1C,item_space_give_mushrooms,solid,text 3C13
+800F7E64,item_space_give_one_baby_bowser,solid,text 3C1C
+800F7EAC,item_space_give_two_baby_bowser,solid,text 3C1E
+800F7EF4,item_space_give_three_baby_bowser,solid,text 3C1F
+800F7F30,item_space_give_keys_baby_bowser,solid,text 3C20
+800F7F7C,item_space_give_warp_blocks,solid,text 3C21
+800F7FC8,item_space_refuse_baby_bowser,solid,text 3C1B only
+800F7FE8,item_space_event,solid,host arrives; question; result by answer and random number
+800F85C0,item_space_event_toad,solid,flag 1 selects speaker 3 and the item texts of Toad
+800F85E4,item_space_event_baby_bowser,solid,flag 0 selects speaker 5
+800F8610,scene_queue_push,solid,five entries; -2 is the board scene; -1 the previous one
+800F86B4,board_game_start,solid,resets the game and queues opening and board scenes
+800F8774,scene_queue_next,solid,pops an entry and starts it; else the board
+800F884C,board_clear_resume,inferred,clears 800CD2A2
+800F8858,scene_queue_is_running,inferred,returns 800D4190+6
+800F8864,board_leave_to_event,inferred,queues the board with event 3 and returns
+800F88D0,dice_poison_restore,inferred,sets game flag 16 when flag 23 was kept
+800F88FC,board_get_resume_point,solid,800D123C+4; the switch value of turn_process
+800F8908,player_taunt_process,solid,L button of a waiting human plays the voice sound
+800F89D0,board_init,solid,background; spaces; actors; players; HUD and dice
+800F8C74,board_shutdown,solid,frees all of them
+800F8D48,board_set_happening_process,solid,started by turn_process on a type 4 space
+800F8D54,board_set_shutdown_hook,solid,called first at the end of board_shutdown
+800F8D60,board_set_shutdown_hook2,solid,called second
+800F8D6C,board_set_event_result,inferred,stores 800CC0B8
+800F8D78,board_get_event_result,inferred,returns 800CC0B8
+800F8D84,board_reset_game,solid,clears players; flags and history
+800F915C,board_camera_set_mode,solid,1 player; 2 point; 3 view; 4 pointer
+800F9168,board_camera_get_mode,solid,returns it
+800F9174,board_camera_set_point,solid,copy for mode 2
+800F9198,board_camera_set_target,solid,pointer for mode 4
+800F91A4,board_camera_process,solid,follows the target of the mode
+800F92A0,turn_advance,solid,next player; after the fourth the turn counter
+800F933C,turn_is_five_left,solid,last player at total minus five turns
+800F93A4,board_leave_process,solid,fades out; frees the board and queues the next scene
+800F95FC,space_play_step_sound,inferred,0x101 for normal types; 0x123 for player 4 on type 14
+800F965C,space_play_land_sound,solid,sound by space type
+800F96E0,player_arrange_on_space,solid,offsets by the number of players there
+800F9A68,player_must_jump_over,inferred,players on this or the next space inside the walking angle
+800F9C68,board_bgm_restart_process,solid,waits 30 frames; stops the second player and exits
+800F9CA0,duel_host_bob_update,solid,sine height of the host and its cloud
+800F9D1C,duel_choose_opponent_com,solid,best rank among the allowed players with coins
+800F9F84,duel_choose_stake_com,solid,percentage of the coins from the level difference
+800FA104,duel_wait_opponent_choice,solid,choice masked to the current player
+800FA388,duel_host_leave,solid,both actors rise and are deleted
+800FA448,duel_result_event,solid,texts 4005 and 4006; moves the coins
+800FA640,duel_host_place,solid,host actors at a player; lowered at once or per frame
+800FA818,players_on_same_space,solid,bit mask; only in the last five turns
+800FA95C,duel_simulate_com,solid,random winner by COM level behind a fade
+800FAB98,duel_event,solid,opponent and stake; then the mini-game roulette
+800FB578,game_phase_get,solid,0 to 3 from a table by game length and turn
+800FB624,battle_event,solid,text 1300; coin stake wheel and collection
+800FC3D0,battle_result_event,solid,text 1305; pays each player
+800FC4E0,game_guy_result_event,solid,stake times multiplier after resume point 19
+800FC594,hidden_blocks_place,solid,three blue spaces for star; coins and item
+800FC7C8,turn_hints_create,solid,button pictures for dice; items and map
+800FC8A4,turn_hints_delete,solid,frees the four pictures
+800FC938,resume_point_set_warp,solid,value 10 goes straight to the dice; called by the Warp Block
+800FC968,resume_point_set_duel,solid,value 12 shows the duel result
+800FC998,board_leave_to_game_guy,solid,value 13 pays the Game Guy winnings; called for the Lucky Charm
+800FC9E0,board_leave_by_magic_lamp,solid,value 11 and scene 82; called by the lamp code of the boards
+800FCA14,resume_point_set_lucky_lamp,solid,value 15; called at the end of the lamp scene
+800FCA4C,resume_point_set_bowser_phone,solid,value 14 runs two hooks on return
+800FCA7C,turn_process,solid,whole turn of a player; dice; walking and landing; resume switch
+800FF0F8,map_view_only_process,solid,opens the scrolling map and returns to the scene before
+800FF158,board_input_process,solid,Start opens pause; R and Z the map; B the items
+800FF41C,board_start,solid,mode 0 play; 1 map view; 2 still picture
+800FF75C,board_leave_and_resume,inferred,leave flag 0x40 with fade type
+800FF788,board_set_entry_fade,solid,used once by board_start then cleared
+800FF794,board_leave_to_scene,solid,scene; event; fade type; music fade
+800FF7C4,board_leave_to_scene_keep_music,solid,last argument 0
+800FF7F0,board_leave_request,solid,ends the wait in board_leave_process
+800FF800,board_leave_finish,inferred,flag 0x10 only returns
+800FF834,board_get_leave_flags,solid,80105664
+800FF840,camera_snap_to,solid,jumps to a point or the current player with no smoothing
+800FF900,player_rumble_preset,solid,six strength patterns
+800FFA0C,player_rumble_loop_process,solid,repeats a preset at an interval
+800FFA4C,player_rumble_loop_start,solid,record of player; preset and interval
+800FFAEC,player_rumble_loop_stop,solid,
+800FFB30,map_arrows_update,solid,four arrows slide toward or away from the edges
+800FFD0C,map_arrows_create,solid,file 19/468; one rotation per side
+800FFE90,map_arrows_delete,solid,
+800FFEC4,map_arrows_set_visible,solid,bit mask of the four sides
+800FFF44,map_tokens_create,solid,small character models replace the player actors
+80100130,map_tokens_delete,solid,restores the player actors
+8010020C,map_tokens_begin,solid,wrapper used by map_scroll_process
+80100228,map_tokens_end,solid,also shows the HUD
+8010024C,map_scroll_process,solid,d-pad moves the view; restores camera after
+80100630,camera_follow_player_process,solid,looks at the current player each frame
+8010067C,map_scroll_open,solid,zooms to 1 and runs map_scroll_process

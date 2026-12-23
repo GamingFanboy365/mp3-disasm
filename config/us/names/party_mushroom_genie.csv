@@ -1,0 +1,21 @@
+address,name,status,note
+80105A20,moves_clear,solid,clears the list of 32 move objects; no caller found
+80105A50,moves_finish,solid,deletes the move objects whose flag 4 is set; no caller found
+80105B14,move_line_update,solid,moves a player or actor by a fixed step until the count ends
+80105CA8,move_line_start,solid,starts move_line_update with a step from start to target; no caller found
+80105E2C,move_curve_update,solid,straight step plus a sine arc on each axis
+80106634,move_curve_start,solid,starts move_curve_update with an arc size for each axis
+801067EC,turn_update,solid,turns a player or actor by a fixed angle until the count ends
+801069B8,turn_start,solid,starts turn_update over the shorter side
+80106BB0,tunnel_scroll_update,solid,scrolls the textures bg_in and bg_out of the tunnel model
+80106D3C,genie_carry_update,solid,genie bobs; the player follows position and direction by flags
+80106E74,genie_appear_run,solid,genie comes from the lamp: messages 3A17 and 3A18; both fly off
+8010771C,genie_flight_run,solid,genie carries the player through tunnel 19/502 on a spiral
+80107D98,scene_main_process,solid,genie_appear_run then genie_flight_run then the end flag
+80107DD8,scene_exit_update,solid,after the fade frees all systems and returns to the previous scene
+80107E1C,scene_end_update,solid,hands over to scene_exit_update when the end flag is set
+80107E40,systems_init,solid,actors and player motions
+80107E64,scene_free,solid,frees the white sprite; the player actors and all actors
+80107EA0,cameras_update_process,solid,builds two cameras from stored settings every frame
+80107F54,cameras_init,solid,two cameras with start settings and cameras_update_process
+801080C4,scene_camera_free,solid,empty here; called at the scene exit

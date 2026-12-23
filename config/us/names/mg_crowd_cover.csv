@@ -1,0 +1,16 @@
+address,name,status,note
+801060C4,stage_create,solid,creates the stage object and picks the crowd kind for this round
+80106144,stage_init,solid,drawing board; answer panel; face and mark sprites
+80106580,scene_update,solid,jump table: banners; timer; first answer; right or wrong; exit
+80106CB8,players_create,solid,
+80106D4C,player_init,solid,loads the character with its answer sign and marks
+80107554,player_update,solid,Z; B and A give answers 1 to 3; result motions
+80107C5C,com_answer,solid,counts down a random delay then returns the chosen button
+80107E0C,crowd_create,solid,
+80107E40,crowd_init,solid,thirty walking figures at shuffled places with shadows
+80108238,crowd_update,solid,jump table for each figure: wait; walk; and one way to leave per crowd kind
+801090CC,object_get_position,solid,matrix of a named model object turned into a world position
+8010980C,spr3d_build_list,solid,builds the drawing list of one billboard from its sprite data
+8010ACBC,spr3d_set_image,solid,swaps the sprite data and resets colour and frame
+8010BD74,spr3d_draw_one,solid,render modes; matrices and list of one record
+80105B58,camera_init,solid,same code as mg_tidal_toss 80105B04 with other constants

@@ -1,0 +1,38 @@
+address,name,status,note
+80105CB8,player_turn_toward,solid,adds 10 degrees until the target angle
+80105D14,dbg_camera_control,solid,pad moves the cameras; prints values; no reference found
+801062EC,message_process,solid,shows the question text until the state changes
+80106408,message_create,solid,window system and its process
+8010644C,message_destroy,solid,closes the windows and kills the process
+801064A0,stage_lights_update,inferred,shows model 67/3 only in state 3
+80106500,stage_init,solid,backdrop sprite and curtain models
+801066C4,player_set_face,solid,swaps the face texture animation
+801067A8,bubble_toggle,inferred,scales the thought bubble between flat and full
+80106988,player_set_motion,solid,blend by motion; particle for motion 4
+80106AB4,player_result_update,solid,win or lose motion with its face
+80106B78,com_random_stick,solid,random left or right every 16 frames
+80106C18,com_update,solid,remembers the shown performer by level odds
+80107560,player_react_single_miss,inferred,motion 7 for all when one player erred
+80107680,player_update,solid,turns a dial of four pictures; locks the answer
+80107D20,player_init,solid,character; faces; thought bubble and picture ring
+801084A0,players_create,solid,four players in random places
+80108670,performer_update,solid,size and visibility by state
+801089FC,performer_init,solid,Koopa Goomba and Boo with motions
+80108E64,performers_create,solid,six objects
+80108EF8,toad_update,solid,keeps the shadow under Toad
+80108F28,toad_init,solid,Toad model hidden at stage left
+801090FC,toad_create,solid,one object
+80109138,spotlight_update,solid,stands on the asked place in state 5
+801092F0,spotlight_init,solid,light cone model
+801093C4,spotlight_create,solid,one object
+80109400,performers_turn,solid,motion change after 25 and 50 frames
+8010954C,performers_walk,solid,moves the shown performers in steps with stops
+8010982C,players_count_out,solid,counts players that are out; lists the others
+80109920,question_select,solid,random place asked; performer kept as the answer
+80109AD0,round_update,solid,seven state switch of a round
+8010A734,cameras_init,solid,focus; distance and angle values
+8010A7FC,exit_update,solid,waits for the fade; frees face data
+8010A8E8,exit_wait,solid,waits for the exit request then fades
+8010A948,main_update,solid,eight state switch from banner to exit
+8010AD68,main_init,solid,creates every object group
+8010AF78,scene_init,solid,the real start code; the entry only calls it

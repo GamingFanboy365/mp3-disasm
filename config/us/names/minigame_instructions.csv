@@ -1,0 +1,81 @@
+address,name,status,note
+80105D9C,main_update,solid,eleven step state machine: camera moves; countdown to start; fade to the mini-game
+801061EC,goto_minigame,solid,pushes the mini-game scene and sets the results scene by mini-game type
+80106310,quit_check,inferred,on the quit flag fades out and returns one scene level
+80106388,background_create,solid,sprite chosen by mini-game type at 160;120
+801063F4,shutdown_windows,solid,banner and window shutdown before leaving
+80106418,camera_move,solid,sine eased move of eye and target; true when done
+8010674C,camera_update,solid,cam_set_lookat from the current eye and target
+801067CC,camera_set_start,solid,copies the start eye and target
+80106850,camera_calc_pitch,solid,atan2 of eye to target; used to tilt board and stars
+80106898,items_choose,solid,item mini-games only: weighted random choice of 5 items stored for the game
+80106EB4,teams_shuffle,solid,random slot order inside teams and COM last; writes player team numbers
+80107308,choose_variant,solid,random variant of the mini-game and the matching picture file
+80107470,board_main,solid,process: loads board; screen and frame models and the picture
+80107938,board_wait_stars,solid,starts the screen when the stars have been laid out
+801079CC,board_start_flash,inferred,shows the effect model 6 and goes on
+80107A24,board_raise_screen,solid,turns and scales screen and frame over the effect length
+80107BE4,board_start_pulse,solid,installs board_pulse_screen
+80107BF8,board_pulse_screen,solid,scale pulse of the nodes gamen and frame then fixed 1.3
+80107E18,board_idle,solid,empty state
+80107E20,board_motion_finished,solid,motion time of the board model against its length
+80107E98,board_open,solid,starts the board motion from frame 0
+80107EE0,board_destructor,solid,frees the three picture files
+80107F18,board_start_close,inferred,plays the effect backwards and removes the stars; nothing refers to it by call
+80107F98,board_lower_screen,solid,reverse of board_raise_screen
+801080A8,board_is_closed,solid,motion time of the board equals 0
+801080FC,board_close,solid,plays the board motion backwards
+8010815C,board_set_open,solid,no intro: puts board; screen and frame straight in the final pose
+80108350,tumble_main,solid,process of the blue dice character (10/117); 4-player and similar games
+8010872C,tumble_place,solid,start position below the screen and first motion
+80108808,tumble_wait,solid,100 frame delay then sound and window permission
+80108870,tumble_rise,solid,sine rise then landing motion
+80108954,tumble_talk,solid,after the motion starts the talk loop and opens the window
+80108A10,tumble_idle,solid,empty state
+80108AF0,board_load_picture,solid,decodes the HVQ picture and builds textures and display list for node gamen
+801094B0,toad_main,solid,process of Toad (10/0); item mini-games
+801097DC,toad_place,solid,start position below the screen
+8010986C,toad_wait,solid,100 frame delay then sound
+801098D8,toad_rise,solid,sine rise
+801099C0,toad_talk,solid,motion change and window opening
+80109A84,toad_idle,solid,empty state
+80109A90,goomba_main,solid,process of the Goomba (10/165); battle mini-games get a hand item
+80109E94,goomba_place,solid,start position
+80109F50,goomba_wait,solid,110 frame delay then sound
+8010A000,goomba_rise,solid,sine rise
+8010A0E8,goomba_talk,solid,motion change and window opening
+8010A1BC,goomba_idle,solid,empty state
+8010A1D0,stars_main,solid,process: star models with player faces or items placed on the board
+8010A750,stars_follow_board,solid,reads node positions of the board motion for each star
+8010AC04,stars_wait_flip,solid,waits for the request flag
+8010AC30,stars_start_flip,solid,starts the flash models at the stars
+8010AD78,stars_flip,solid,turns the stars by the camera pitch and then sets the done flag
+8010B038,stars_idle,solid,empty state
+8010B040,stars_choose_models,solid,star colour per slot by mini-game type and COM flag
+8010B0FC,stars_request_flip,solid,sets the request flag
+8010B10C,stars_get_request,solid,returns the request flag
+8010B118,stars_flip_done,solid,returns the done flag
+8010B124,stars_start_flip_back,solid,flash models backwards
+8010B2A4,stars_flip_back,solid,reverse turn; hides flashes; closes the board
+8010B628,stars_set_flipped,solid,no intro: final pose at once
+8010B990,window_main,solid,process: title; battle pot; explanation window and its button icons
+8010BE28,window_wait,solid,waits until the host has appeared
+8010BE70,window_idle,solid,empty state
+8010BE78,window_drop_title,solid,title slides in from the top
+8010C124,window_update_pages,solid,C button page changes through the text pages; R starts practice
+8010C55C,window_check_practice_cancel,solid,R during practice messages returns to the pages
+8010C5C4,window_practice_messages,inferred,three timed messages by game type then start
+8010C848,window_open,solid,sound and opening animation
+8010C8B4,window_destructor,solid,banner_close_all
+8010C8D0,window_allow_open,solid,sets the flag window_wait reads
+8010C8E0,pad_pressed_any,solid,pressed buttons of the human players taking part
+8010CA74,start_check,solid,start button; or a frame count when only COM players take part
+8010CBB8,window_set_page_icon,solid,changes the page icon sprite
+8010CC14,window_set_names,solid,character names as insert text and pad mask of the window
+8010CDE4,title_create,solid,mini-game name (message 47xx) in banner letters
+8010CED0,title_set_position,solid,moves the title lettering
+8010CF14,practice_label_create,solid,lettering PRACTICE
+8010CF98,practice_label_show,solid,puts the label at 216;90
+8010CFF4,practice_label_hide,solid,puts the label outside the screen
+8010D044,window_leave_practice,solid,hides the label; restores icons and first page; clears the practice flag
+8010D1D4,window_enter_practice,solid,shows the label; practice message; sets the practice flag

@@ -1,0 +1,57 @@
+address,name,status,note
+80105B64,scene_direct_entry,solid,same role as in duel_gate_guy
+80105BA0,scene_new_game,solid,same role as in duel_gate_guy
+80106250,attack_camera_on,solid,same code as in duel_gate_guy
+8010B538,bowser_fire_on,solid,same code as in duel_gate_guy
+8010B54C,bowser_fire_off,solid,same code as in duel_gate_guy
+8010DA04,scene_objects_init,solid,same role as in duel_gate_guy
+8010DB10,scene_return,solid,same code as in duel_gate_guy
+8010DCB8,windup_host_create,solid,same role as in duel_gate_guy
+8010DDFC,blue_machine_shake_process,solid,same code as in duel_gate_guy
+8010DF78,blue_machine_shake_start,solid,same code as in duel_gate_guy
+8010E018,blue_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E1C4,blue_machine_eject_process,solid,same code as in duel_gate_guy
+8010E2DC,blue_machine_eject_start,solid,same code as in duel_gate_guy
+8010E308,blue_machine_reset,solid,same code as in duel_gate_guy
+8010E408,red_machine_shake_process,solid,same code as in duel_gate_guy
+8010E584,red_machine_shake_start,solid,same code as in duel_gate_guy
+8010E624,red_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E7D0,red_machine_eject_process,solid,same code as in duel_gate_guy
+8010E8E8,red_machine_eject_start,solid,same code as in duel_gate_guy
+8010E914,red_machine_reset,solid,same code as in duel_gate_guy
+8010E964,shutdown_hook,solid,empty; registered with board_set_shutdown_hook
+8010E96C,belt_create,solid,belt model 19/337 or 19/338 by the turn number; deletes the old one
+8010EA00,belt_scroll_update,solid,moves the belt texture; direction by the turn number
+8010EAFC,belt_init,solid,belt model and its scrolling object
+8010EB58,com_front_chance,inferred,same role as in duel_gate_guy
+80111DCC,windup_host_event,solid,same role as in duel_gate_guy
+8011259C,happening_return_to_start,solid,same role as in duel_gate_guy
+80113C7C,com_route_40,inferred,COM table condition at space 40
+80114428,com_route_31,inferred,COM table condition at space 31
+80114BD4,space_40_choose_route,solid,direction arrows; COM table
+80114D24,space_31_choose_route,solid,direction arrows; COM table
+80114E74,space_17_route,solid,next space is chain 0 step 3
+80114E98,space_27_route,solid,next space is chain 3 step 3
+80114EBC,space_21_enter_belt,solid,next space on the belt; remembers side 0 for the player
+80114F10,space_3_enter_belt,solid,next space on the belt; remembers side 1 for the player
+80114F68,space_39_belt_carry,solid,end of the belt by the turn number; clears the walking motion
+80114FD8,space_4_go_back,solid,returns to the remembered side in reverse; message 2200
+8011505C,space_18_route,solid,next space is 40 in reverse
+80115098,space_28_route,solid,next space is 31 in reverse
+801150D4,space_23_route,solid,sets the previous space by the walking direction
+80115120,space_26_route,solid,sets the previous space to 11
+8011514C,space_1_route,solid,previous space is 31 after a step in reverse
+80115198,space_2_route,solid,sets the previous space by the walking direction
+801151E4,space_13_route,solid,sets the previous space by the walking direction
+80115230,space_16_route,solid,sets the previous space to 10
+8011525C,space_19_route,solid,previous space is 40 after a step in reverse
+801152A8,space_20_route,solid,sets the previous space by the walking direction
+801152F4,space_5_route,solid,previous space from the remembered side in reverse
+80115370,return_get_previous_space,inferred,same code as in duel_gate_guy
+80115378,players_meet_check,inferred,compares the next space with the space of the opponent
+801153E8,space_0_set_side,solid,remembers side 1 for the current player
+8011541C,space_9_set_side,solid,remembers side 0 for the current player
+8011544C,turn_begin_event,solid,table entry -2; new belt model for the new turn
+80115468,space_8_route,solid,previous space by the belt direction; Piranha Plant case is random
+80115550,opponent_to_windup_host,solid,teleports the other player to space 38 for the bonus mini-game
+8011566C,windup_host_leave_event,solid,empty here; second event of space 38

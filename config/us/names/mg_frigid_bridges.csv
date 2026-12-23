@@ -1,0 +1,53 @@
+address,name,status,note
+80105F00,main_init,solid,clears the winner and state then sets the update
+80105F34,main_update,solid,switch on phase; picks the winner; fade and return
+801061C4,stage_init,solid,four island and sea models with the sea texture
+801062F8,sea_update,solid,blends the sea texture by time
+8010641C,player1_init,solid,player_init with index 0
+80106438,player2_init,solid,player_init with index 1
+80106454,player3_init,solid,player_init with index 2
+80106470,player4_init,solid,player_init with index 3
+8010648C,player_init,solid,character model; motions; shadow and start place
+801068F4,player_update,solid,stick movement; carries and places a block
+80107164,player_fall_update,solid,falls into the sea; voice; rumble; splash
+8010733C,player_freeze_update,solid,blinks between the character and an ice lump
+80107510,player_float_update,solid,ice lump bobs on a sine
+801075A4,player_carried_update,solid,empty callback set while Lakitu carries the player
+801075AC,winner_turn_update,solid,turns to the camera then changes motion
+8010775C,loser_update,solid,shrinks the held block and changes motion
+80107870,com_paths_init,solid,mirrors the way point tables for four corners
+801079CC,com_update,solid,stick values toward the next way point
+80108050,com_choose_route,solid,random route by level
+801082D0,player_take_block,solid,attaches a block to item_hook
+801084E0,player_throw_block,solid,object for the thrown block
+80108648,player_end_carry,inferred,puts back the motion used without a block
+80108720,bridges_init,solid,loads ice blocks; bridge parts and their places
+80108B08,bridge_part_fall_update,solid,falls after a delay with one splash
+80108BEC,bridge_fall_wait,solid,waits until all twelve parts are gone
+80108C60,thrown_block_update,solid,falls; splash; the bridge part rises
+80108EBC,block_shrink_update,solid,sinks and shrinks; no reference found
+80108FBC,blocks_refill_update,solid,new block when one was taken
+80109154,block_grow_update,solid,vertical scale from 0 to 1
+801091F8,intro_update,solid,fade in; bridge fall; camera flight
+80109390,result_update,solid,winner walks to a point; camera moves; motions
+80109988,player_probe_floor,solid,nine floor tests around the player
+80109D6C,point_in_polygon,solid,same side test over all edges
+80109F84,player_push_inside,solid,moves away from sides without floor
+8010A0F4,player_is_near_block,solid,distance under 80
+8010A1A4,lakitu_create,solid,Lakitu object at a random side
+8010A360,lakitu_update,solid,lifts the frozen player and drops him at the bridge
+8010ADC0,is_nobody_falling,inferred,no player has state 2
+8010AE0C,intro_camera_start,solid,first point of each camera path
+8010AE98,intro_camera_update,solid,moves four cameras along their paths
+8010B164,cheep_chomps_create,solid,one per player beside the bridge
+8010B3EC,cheep_chomp_update,solid,jumps over the bridge in an arc then turns
+8010B7CC,player_hit_cheep_chomp,solid,circle push of 110 and rumble
+8010B8CC,player_set_return_point,solid,from the floor flags where the player fell
+8010BB18,find_nearest_path_edge,solid,closest way point and its better neighbour
+8010BDF0,exit_scene,solid,calls scene_return
+8010BE0C,player_camera_create,solid,object that ties a camera to a player
+8010BE88,player_camera_update,solid,copies the player position to the focus
+8010BEE8,effects_init,solid,pool of twelve splash models
+8010BFD0,effect_spawn,solid,takes a free splash model
+8010C178,effect_update,solid,hides the model after its frames
+8010C1D8,cameras_update,solid,eye from focus distance and angles of four cameras

@@ -1,0 +1,122 @@
+address,name,status,note
+80105C90,scene_flow_process,solid,song then wait for the fade then Start skips a scene already seen
+80105DA8,scene_abort_check,solid,fades out and leaves when the debug exit flag is set
+80105E58,backdrop_motion_play,solid,plays the motion of the backdrop model; no caller
+80105EAC,backdrop_motion_reverse,solid,plays the same motion backwards; no caller
+80105F40,backdrop_load,solid,loads background picture 29/18 and model 1D0014h
+80106000,backdrop_hide,solid,hides the backdrop model and picture
+80106034,backdrop_show,solid,shows the backdrop model and picture
+80106068,camera_update,solid,eye target and up into the engine camera
+801060E8,scene_end_request,solid,sets the flow state that fades out
+801060F8,stamp_card_show,solid,starts the card process with the stamp number
+80106134,stamp_card_process,solid,card with stamps; all seven flash together at the end
+80106B20,stamp_card_done,solid,returns the flag set at the end of the card process
+80106B3C,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
+80106C10,message_window_create,solid,one text window at the bottom
+80106C78,message_open,solid,opens the text window
+80106CA8,message_close,solid,closes the text window
+80106CCC,message_say,solid,sets a text and waits for it
+80106D20,message_set,solid,sets a text without waiting
+80106D4C,message_wait,solid,waits until the window has finished
+80106D88,player_is_character,solid,compares with the story character
+80106DA0,obj_walk_to_vec,solid,calls the version with a turn flag and passes 1
+80106DBC,obj_walk_to_vec_ex,solid,moves in n steps; the shadow stays on the ground; optional turn
+80106FF0,obj_fly_to_vec,solid,calls the version with a turn flag and passes 1
+8010700C,obj_fly_to_vec_ex,solid,moves in n steps; the shadow keeps the height of the model
+80107220,obj_walk_to,solid,takes x y z
+8010724C,obj_walk_to_ex,solid,takes x y z and a turn flag
+8010727C,obj_fly_to,solid,takes x y z
+801072A8,obj_fly_to_ex,solid,takes x y z and a turn flag
+801072D8,obj_turn_over_time,solid,rotation in n steps
+80107480,obj_turn_to,solid,takes x y z angles
+801074AC,model_wait_motion_end,solid,sleeps until the motion is at its end
+801074F8,model_is_motion_end,solid,compares motion time with its length
+801075B0,path_create,solid,key points into a spline object
+801078B4,path_get_position,solid,point on the spline at t
+8010815C,path_delete,solid,frees the spline object
+8010818C,mischief_scene_init,solid,entry of sub-scene 0; starts one process per character
+80108280,mischief_obj_idle,solid,empty step used as the resting routine
+80108288,mischief_player_process,solid,loads the story character and runs its step
+801086F4,mischief_player_get_stamp,solid,last stamp; full card; the star challenges the player
+801093B0,mischief_player_gesture,inferred,plays one motion; waits; stands again
+80109474,mischief_player_turn_to_tumble,inferred,turns to a fixed angle; no caller here
+801094A8,mischief_player_turn_aside,inferred,turns to a second fixed angle; no caller
+801094DC,mischief_tumble_process,solid,loads model A0075h and runs its step
+80109840,mischief_tumble_award_speech,solid,asks for the card and sends the stamp
+80109AE0,mischief_tumble_leave,solid,turns; moves off and hides
+80109B5C,mischief_tumble_hop,solid,12 frame hop with a sine and a new face
+80109CCC,mischief_tumble_hop_other_face,solid,same hop that ends with another face
+80109E3C,mischief_tumble_hop_later,solid,waits 5 frames then starts the hop
+80109E68,mischief_tumble_turn_front,solid,turns to angle 0
+80109EA4,mischief_waluigi_process,solid,loads model 800A0h and runs its step
+8010A064,mischief_waluigi_leave,solid,speaks and runs off
+8010A1C4,mischief_star_process,solid,loads the Millennium Star model A0122h at double size
+8010A3D0,mischief_star_leave,solid,turns; moves off and hides
+8010A44C,mischief_star_turn,solid,turns to a fixed angle
+8010A480,mischief_star_float_process,solid,adds a sine to its height each frame
+8010A5AC,mischief_stamp_process,solid,loads the stamp object and a particle emitter
+8010A76C,mischief_stamp_fly_to_player,solid,two spline flights with a particle trail
+8010AA88,mischief_model_face_model,solid,turns one model towards another with atan2
+8010ABD0,mischief_loop_sound_start,solid,starts a repeating sound of the player or Waluigi
+8010AC84,mischief_loop_sound_stop,solid,stops the slot
+8010ACF4,mischief_loop_sound_process,solid,plays the sound again when the motion restarts
+8010AE20,ending_path_create,solid,key points into a spline object
+8010B124,ending_path_get_position,solid,point on the spline at t
+8010B9CC,ending_path_delete,solid,frees the spline object
+8010B9FC,ending_scene_init,solid,entry of sub-scene 1; starts one process per character
+8010BAF0,ending_obj_idle,solid,empty step used as the resting routine
+8010BAF8,ending_player_process,solid,loads the story character and runs its step
+8010BF44,ending_player_step_forward,solid,walks 50 units towards the camera
+8010C080,ending_player_turn_round,solid,turns to angle 180
+8010C0BC,ending_tumble_process,solid,loads Tumble with an opening body and lid and the true star
+8010C554,ending_tumble_turn,solid,turns to angle 230; no caller
+8010C590,ending_tumble_glow,inferred,lands; the light model behind it grows
+8010C7F8,ending_tumble_fly_off,inferred,tilts and rises to the right; no caller
+8010C8D0,ending_false_star_process,solid,loads the Millennium Star model A0122h at double size
+8010CAF0,ending_false_star_vanish,solid,spins and shrinks in 20 frames then hides
+8010CD40,ending_false_star_float_process,solid,adds a sine to its height until it vanishes
+8010CE90,ending_true_star_float_process,solid,adds a sine to the height of the true star
+8010CFE0,ending_model_face_model,solid,turns one model towards another with atan2
+8010D128,ending_script_process,solid,object that runs the script of the scene
+8010D1A0,ending_script,solid,false star admits it; the true star appears; farewell
+8010E5C4,ending_true_star_move_to,solid,moves the true star in n steps with optional turn
+8010E7C0,ending_true_star_fly_to,solid,the same with a sine added to height and scale
+8010EA34,ending_true_star_move_to_glowing,inferred,move with the emission variable reset
+8010EC38,ending_sunburst_create,solid,quarter picture 1D0028h drawn four times with mirroring
+8010EDA0,ending_sunburst_delete,solid,hides and frees the four tiles
+8010EE3C,ending_pictures_load,solid,eight full pictures 1D0015h to 1D001Ch; hidden
+8010EF00,ending_picture_show,solid,shows picture n
+8010EF28,ending_picture_hide,solid,hides picture n
+8010EF50,ending_picture_set_alpha,solid,sets the alpha of picture n
+8010EF80,ending_pictures_delete_all,solid,frees all eight; no caller
+8010F010,ending_pictures_delete_first,solid,frees the first seven
+8010F0A0,ending_picture_delete_last,solid,frees the eighth
+8010F0E0,ending_player_hide,solid,hides model and shadow
+8010F12C,ending_player_show,solid,shows model and shadow
+8010F178,ending_tumble_delete,solid,hides Tumble and deletes its models
+8010F1F4,debug_camera_edit,solid,pad moves eye and target; prints POSX to INTERZ; no caller
+8010F588,ending_true_star_rise,solid,flies far up in front of picture 1
+8010F660,ending_true_star_shine,solid,star with particles in front of picture 0
+8010F910,ending_world_restored,solid,cross fades the toy castle into the real castle then sparkles
+8010FC98,ending_script_superstar,solid,the player walks out; the star congratulates; fireworks
+80110270,ending_superstar_text_create,solid,name picture of the character and picture 1D001Eh
+80110394,ending_emitter_create,solid,object and particle model with default values
+80110460,ending_emitter_set_position,solid,stores x y z
+80110494,ending_emitter_set_time,inferred,stores the countdown that stops the emission
+801104D4,ending_emitter_set_range,solid,stores the width of the random offset
+80110500,ending_emitter_finish,solid,stops the emission; the process ends when no particle is left
+80110528,ending_emitter_process,solid,starts particles; ends when all are gone
+80110724,ending_emitter_add_particle,solid,starts the first free particle
+80110888,ending_emitter_set_particle,solid,stores size lifetime and rise per particle
+801108FC,ending_emitter_model_create,solid,loads the model and clears its particles
+801109EC,ending_emitter_update,solid,moves and ages each particle
+80110B4C,ending_emitter_model_load,solid,loads a model and makes its vertices writable
+80110BB4,ending_tumble_spin_hop,solid,12 frame hop while turning
+80110D5C,ending_tumble_look_up,solid,waits 30 frames then tilts
+80110DB0,ending_firework_start,solid,stores position and delay; starts the process
+80110E3C,ending_firework_process,solid,rocket model then a burst; again and again
+80111430,ending_firework_burst,solid,sends particles in all directions
+80111740,ending_firework_update,solid,moves; slows and ages the particles
+801118F8,ending_loop_sound_start,solid,starts a repeating sound of the player
+8011196C,ending_loop_sound_stop,solid,stops the slot
+801119C0,ending_loop_sound_process,solid,plays the sound again when the motion restarts

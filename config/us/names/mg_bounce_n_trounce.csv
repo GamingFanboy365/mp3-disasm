@@ -1,0 +1,38 @@
+address,name,status,note
+80105C84,main_init,solid,sets the counters then installs main_update
+80105CBC,main_update,solid,switch on the game phase; starts intro and ending objects
+80105E4C,stage_init,solid,spawns the 9 blocks and 7 decorations
+80106268,block_drop_update,solid,every 60 frames picks a random remaining block to drop
+80106434,ground_height,solid,highest block under the player or -100000
+80106764,block_shake,solid,alternates height for 40 frames then falls
+80106854,block_fall,solid,accelerates down and hides at -1500
+801068F4,decor_pulse,solid,scale follows a sine of the object's angle
+801069F0,player_init,solid,loads character models and motions; sets player_update
+80106F78,player_update,solid,reads block or COM input and calls the movement code
+801070CC,player_update_scripted,solid,movement fed from a table the intro writes
+80107114,player_move,solid,stick to angle; jump; sounds; ground checks
+80107EDC,player_fall,inferred,movement without input for states 2 and 3
+80108350,player_clear_charge,inferred,zeroes two power fields and hides a model
+80108398,player_knock_back,solid,pushes the second player away by the first one's power
+80108454,player_start_jump,solid,stores jump speed; clears jump timer; saves start height
+8010846C,player_sync_motion,solid,copies one motion time to both player models
+801085EC,player_collide_players,solid,pairwise distance test with push apart and contact bits
+80108940,player_clear_contacts,solid,clears the four contact words of every player
+80108994,player_assign_spots,inferred,sorts distances to four spots and gives each landed player a free one
+80108C18,player_walk_start,solid,state 4; starts a motion; 8 frame wait
+80108CA8,player_walk_wait,solid,counts down then installs player_walk_to_spot
+80108D28,player_walk_to_spot,solid,moves up to 50 units per frame to the assigned spot
+80108EFC,player_hit_effect_show,inferred,places a one-shot model 200 above the player facing the camera
+80108F98,player_land_effect_show,inferred,places a one-shot model at the player's feet
+80109018,com_update,solid,outputs stick and buttons for a COM player
+80109478,com_choose_action,solid,random action from a table by COM level
+80109804,com_route_by_middle,inferred,goes to the block in between when the target is two blocks away
+80109A00,com_nearest_pad,solid,index of the closest block still in place
+80109AF0,intro_update,solid,seven step opening with fade and scripted jump
+80109F68,ending_update,solid,seven step ending; finds the remaining player
+8010A664,camera_zoom_update,solid,camera distance follows the highest player
+8010A740,particle_update,solid,model callback; moves particles and stops them on blocks
+8010A8F0,particle_spawn_update,solid,emits a particle from the player at intervals
+8010AAE0,distance_xz,solid,square root of two squared differences
+8010AB1C,block_index_at,solid,x and z to index in the 3 by 3 block grid
+8010AB90,scene_exit,solid,only calls scene_return(1)

@@ -1,0 +1,18 @@
+address,name,status,note
+8010600C,views_update_call,solid,only calls views_update; no reference found
+80106028,main_init,solid,orders the players and clears the scene values
+801061FC,main_update,solid,follows the phase; winner model; exit
+80106A9C,ground_init,solid,textured floor quad with a collision box
+80106C44,coin_collect,solid,adds a coin; sound; hides the coin
+80106CDC,coin_init,solid,coin effect with its collect callback
+80106E84,invisible_box_init,inferred,collision box without a model
+80106F58,sprite_effect_load,solid,animated sprite file as an effect
+80106FDC,tower_init,solid,tower pieces; clouds and sprites for four views
+80107734,tower_update,solid,redraws the views; lowers a model for the winner
+80107858,views_update,solid,split screen borders; winner view grows; sprites
+80108880,player_create,solid,character; motions and place for one view
+80108CCC,player1_init,solid,player_create for view 0
+80108D3C,player2_init,solid,player_create for view 1
+80108DAC,player3_init,solid,player_create for view 2
+80108E1C,player4_init,solid,player_create for view 3
+80108E8C,player_update,solid,climbing; jumps; hits; blocks and COM input

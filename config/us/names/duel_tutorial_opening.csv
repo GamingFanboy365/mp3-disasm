@@ -1,0 +1,11 @@
+address,name,status,note
+80105E38,burst_particles_update,solid,same code as in party_tutorial_opening
+80106224,lift_bob_update,solid,star and the two players move up and down on a sine
+801062E0,lift_ride_process,solid,two players stand on the star platform 19/511; it lands and they vanish in light
+80106808,star_sway_update,solid,angle of the Millennium Star moves on a sine
+8010686C,stamina_heart_demo_process,solid,heart star 20/10 loses its quarters one by one then fades out
+80106BF0,board_arrival_run,solid,host explains the goal; turn order and partners: messages from 2500 on
+80108854,systems_init,solid,actors; player motions; sprite sets
+80108880,systems_shutdown,solid,deletes players; actors; sprite sets and the main process
+801088C4,scene_background_init,solid,camera; light and background 30
+80108908,scene_background_free,solid,same code as in party_tutorial_opening

@@ -1,0 +1,13 @@
+address,name,status,note
+80105D08,scene_work_init,solid,clears the globals and builds the two player records from the player table
+80106004,scene_update,solid,jump table on the scene state; banners; music; result and exit
+8010683C,scenery_init,solid,loads the 17 sprites and the models: light beam; piranha plant; leaves and log
+80106F1C,scenery_update,solid,moves the split screen border; scrolls and animates the scenery and plants
+801087BC,background_draw,solid,builds the texture rectangles of the scrolling layers for both halves
+8010ADB0,split_view_draw,inferred,model callback that draws the sky layers and trees for each camera
+8010CEA8,player_1_init,solid,calls player_init with 0
+8010CEE0,player_2_init,solid,calls player_init with 1
+8010CF18,player_init,solid,loads the character models and motions for one side
+8010D46C,player_1_update,solid,calls player_update with 0
+8010D48C,player_2_update,solid,calls player_update with 1
+8010D4AC,player_update,solid,swinging; timing of the jump; vine positions; COM and result for one side

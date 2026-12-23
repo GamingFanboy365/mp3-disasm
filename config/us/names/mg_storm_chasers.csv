@@ -1,0 +1,65 @@
+address,name,status,note
+80106218,background_init,solid,loads the full-screen arena picture 80/0 as a sprite and registers its object
+801063B0,fence_draw,solid,display list that draws the 320 wide front fence strip 80/1
+80106624,fence_update,inferred,empty update of the object that owns fence_draw
+8010662C,fence_init,solid,loads image 80/1 and registers fence_draw as a model callback
+801066F4,smoke_start,solid,puts the smoke of this player at the pot and plays an effect
+80106794,smoke_update,solid,fades the smoke puff out while it grows
+801068C8,smoke_init,solid,loads the smoke model 80/13 for one player
+801069EC,smokes_create,solid,one smoke object for each of the four players
+80106A48,cloud_wander,solid,random heading and speed; turns back when 400 from the centre
+80106F98,cloud_leave,solid,rises to 1000 and is hidden while its shadow shrinks
+801070A8,cloud_update,solid,per scene state; also pans the two looping rain sounds by position
+8010746C,cloud_init,solid,loads the cloud model 80/6 and its shadow
+801075C4,cloud_create,solid,
+801075F8,rain_update,solid,scrolls the rain texture and follows the cloud; fades at the end
+801077A0,rain_init,solid,loads rain model 80/7 with texture 247_ame
+801078A0,rain_create,solid,
+801078E0,mole_run,solid,waits then appears at a random place and plays its pop-up sequence
+80107EA4,mole_update,solid,runs mole_run during play and hides the models afterwards
+80107F70,mole_init,solid,loads Monty Mole; hole and dirt models 80/8 80/10 80/12
+8010834C,moles_create,solid,creates two moles
+801083A8,plant_throw_start,solid,stores the start position and an upward speed of 14
+80108478,plant_throw_move,solid,gravity arc from the player to the fixed display spot
+801085E4,plant_grow_start,solid,starts the growing motion and sound; skipped for rank 3
+801086C4,plant_dance_start,inferred,switches to the looping second motion
+80108738,plant_grow_wait,solid,stops the growth at a time set by the collected water
+8010891C,plant_update,solid,state switch of the piranha plant; also tests distance to the cloud
+80108C64,plant_init,solid,loads piranha plant model 80/2 with two motions
+80108F88,plants_create,solid,one plant for each player
+80108FF8,player_take_plant,solid,attaches the plant model to item_hook of the player
+801090A4,plant_attach_to_player,solid,attaches to item_hook from the plant side
+80109170,com_control,solid,writes the COM stick: stay inside the arena and head for the cloud
+8010A070,player_check_moles,solid,hit test against raised moles; rumble and hit motion
+8010A260,player_walk_home,solid,after play steers to the own spot while avoiding other players
+8010AC7C,player_drop_plant,solid,detaches the plant and starts the smoke
+8010AD68,player_turn_to_front,solid,turns the facing angle by a fixed step per player
+8010AE4C,player_result_motion,solid,winner motion with voice or loser motion
+8010AF20,player_update,solid,switch on the scene state then standard character update
+8010B1B0,player_init,solid,loads the character with shadow and motions
+8010B738,players_create,solid,
+8010B838,flow_idle,solid,empty last step of the scene flow
+8010B87C,flow_result_music,solid,plays bgm 0x65 when somebody won otherwise 0x6C
+8010B944,flow_wait_before_music,inferred,short countdown before flow_result_music
+8010B980,flow_wait_plants_grown,solid,waits until every plant reports state 2
+8010BA00,rank_players,solid,sorts the players by collected water
+8010BD04,judge,solid,sets the results; nobody wins when all scores are equal to zero
+8010BDF4,flow_wait_plants_placed,solid,waits for the thrown plants then calls judge
+8010BE8C,flow_wait_players_home,solid,waits until all players stand on their spots
+8010BF3C,flow_finish,solid,FINISH banner and music fade
+8010BF84,flow_timer_run,solid,counts down and updates the timer banner
+8010C014,flow_timer_start,solid,creates the 30 second timer banner
+8010C060,flow_wait_start_banner,solid,starts the music and waits for the START banner
+8010C0E0,flow_start,solid,creates the START banner
+8010C120,camera_init,solid,sets centre; zoom and angles once
+8010C31C,scene_update,solid,advances the state; ambience sound; fade out in state 8
+8010C3A8,players_clear,solid,marks the four player records unused
+8010C3EC,plants_clear,solid,marks the plant records unused
+8010C428,cloud_clear,solid,
+8010C438,rain_clear,solid,
+8010C448,smokes_clear,solid,
+8010C484,moles_clear,solid,
+8010C4C0,work_clear,solid,calls all the clear functions and resets the state
+8010C520,objects_create,solid,creates every object of the scene
+8010C57C,scene_start,solid,creates objects; fades in and starts the flow object
+8010C780,scene_init,solid,heap; objects; lights; camera and pause setup

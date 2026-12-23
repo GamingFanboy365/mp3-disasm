@@ -1,0 +1,13 @@
+address,name,status,note
+80105E20,burst_particles_update,solid,same code as in party_board_opening
+80106070,lift_skip_end,solid,after the fade frees everything of the star ride and ends the skip object
+801061C4,lift_skip_update,solid,START of a human player fades to white and ends the ride
+80106294,lift_bob_update,solid,star and the two players move up and down on a sine
+80106350,board_logo_show,solid,logo and name sprite of the duel map pop in; stay and are deleted
+801066B8,lift_ride_process,solid,two players stand on the star platform 19/511; it lands and they vanish in light
+80106CB4,star_sway_update,solid,angle of the Millennium Star moves on a sine
+80106D18,board_arrival_run,solid,players appear in light; the star decides the turn order; first partners
+801090F8,systems_init,solid,actors and player motions
+8010911C,systems_shutdown,solid,deletes players and actors and the main process
+80109158,scene_background_init,solid,same instructions as in party_board_opening with other constants
+801091DC,scene_background_free,solid,same code as in party_board_opening

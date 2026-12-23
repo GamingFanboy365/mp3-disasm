@@ -1,0 +1,24 @@
+address,name,status,note
+80105AE0,burst_particles_create,solid,particle model with 30 units speed data; all particles idle
+80105C60,burst_particle_emit,solid,starts one idle particle at a position in a random direction
+80105DC4,burst_particles_update,solid,spins outward and fades each particle by a sine
+80105F8C,players_swap,solid,swaps two 56 byte player records through the heap
+80106014,players_sort_by_dice,solid,bubble sort of the players by the byte at 1D
+801060A8,lift_skip_end,solid,after the fade frees everything of the star ride and ends the skip object
+801061FC,lift_skip_update,solid,START of a human player fades to white and ends the ride
+801062CC,lift_bob_update,solid,star and the four players move up and down on a sine
+80106388,board_logo_show,solid,logo and name sprite of the board pop in; stay and are deleted
+801066F0,lift_ride_process,solid,four players stand on the star platform 19/510; it lands and they vanish in light
+80106CFC,turn_order_decide,solid,all four hit a dice block together; players_sort_by_dice; creates the HUD
+801071F4,host_star_bob_update,solid,host star moves up and down on a sine
+8010727C,path_create,solid,path from points ended by 9999 with a table of normalised lengths; bit 0 closes it
+80107580,path_get_position,solid,position on the path for 0 to 1 through a spline
+80107E28,path_delete,solid,frees the table and the path
+80107E58,board_arrival_run,solid,players appear in light; host star explains; turn order; 10 coins each
+80108B3C,scene_main_process,solid,lift_ride_process then board_arrival_run then sets the end flag
+80108BB0,scene_exit_update,solid,after the fade frees all systems and returns to the previous scene
+80108C0C,scene_end_update,solid,when the end flag is set fades out and hands over to scene_exit_update
+80108C58,systems_init,solid,actors; player motions; motion queue; sprite sets
+80108C8C,systems_shutdown,solid,reverse of systems_init
+80108CC0,scene_background_init,solid,camera and the background picture for this board
+80108D44,scene_background_free,solid,closes the background

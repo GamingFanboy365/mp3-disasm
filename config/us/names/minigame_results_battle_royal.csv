@@ -1,0 +1,58 @@
+address,name,status,note
+80105C08,create_main,solid,process: starts the panel object processes; turns the rows on and sets the ready flag
+80105CE8,results_update,solid,19-step state machine: rolling coins; adds; new ranking; fade and scene_return
+80106A80,row_roll_random,solid,random rank; face; stars and coins on the panels of one row
+80106C80,row_show_values,solid,rank; face; stars and coins of one row from the table
+80106D50,row_set_rank,solid,rank panel of one row
+80106D88,row_roll_coins,solid,coin digits of one row in the rolling mode
+80106DB8,row_set_coins,solid,coin digits of one row
+80106DE8,cameras_init,solid,same view and perspective for four cameras
+80106F40,quit_check,inferred,on the quit flag fades out and returns
+80106FC8,background_load,solid,background by board type
+80107024,background_callback_create,solid,model callback on camera 1
+8010705C,background_darken_draw,solid,display list: transparent black rectangle over the screen
+80107188,title_create,solid,two sprites 24/9 and 24/10 at the top
+80107234,ranking_build,solid,table of players sorted by stars and coins with ranks and face type
+80107650,row_put_back,solid,models of a row on camera 1 (behind the dark layer)
+80107800,row_put_front,solid,models of a row on camera 2
+801079B0,flip_sound_start,solid,looped panel sound; other sound in fast mode
+80107A58,flip_sound_stop,solid,stops the loop after 20 frames and plays the end sound
+80107B40,coin_icons_main,solid,process: four coin icon panels (24/1)
+80107CEC,coin_icons_update,solid,empty
+80107CF4,coin_icons_destructor,solid,empty
+80107D00,faces_main,solid,process: eight face panels (24/4) with texture animation 24/8
+801080C4,faces_init_state,solid,clears the panel table
+80108150,faces_set_all,solid,first values of the four rows
+801081CC,faces_update,solid,calls faces_flip
+801081E8,faces_destructor,solid,empty
+801081F0,faces_set,solid,value without a flip
+80108250,faces_start_flip,solid,next value; false while one is still waiting
+80108330,faces_flip,solid,turns the old panel away and the new one in; swaps the two models
+80108700,digits_main,solid,process: 40 digit panels (24/0) for stars and coins
+80108BBC,digits_update,solid,empty
+80108BC4,digits_set_all,solid,first values of the four rows
+80108C60,digits_flip,solid,turns the digit panels and swaps the model pairs
+8010913C,digits_destructor,solid,empty
+80109144,digits_init_state,solid,clears the table; model numbers from the slot list
+801092E0,stars_start_flip,solid,two digits; leading blank
+80109498,stars_start_flip_dash,inferred,same with another blank picture; no caller
+80109650,stars_stop,solid,clears the flip flags of the star digits; no caller
+801096E0,stars_restart,inferred,sets the flip flags of the star digits; no caller
+80109744,stars_set,solid,two digits without a flip
+80109878,coins_start_flip,solid,three digits
+80109A90,coins_start_roll,solid,three digits with the rolling flag
+80109CB0,coins_stop,solid,clears the flip flags of the coin digits; no caller
+80109D44,coins_restart,inferred,sets the flip flags of the coin digits; no caller
+80109DAC,coins_set,solid,three digits without a flip
+80109F30,model_set_texture_animation,solid,starts or stops the texture animation of a model
+8010A000,ranks_main,solid,process: eight rank panels (24/3) with texture animation 24/7
+8010A334,ranks_update,solid,calls ranks_flip
+8010A350,ranks_destructor,solid,empty
+8010A358,ranks_init_state,solid,clears the panel table
+8010A3E4,ranks_set_all,solid,first values of the four rows
+8010A454,ranks_set,solid,value without a flip
+8010A4A0,ranks_flip,solid,turns the old panel away and the new one in
+8010A864,ranks_start_flip,solid,next value; false while one is still waiting
+8010A930,star_icons_main,solid,process: four star icon panels (24/2)
+8010AADC,star_icons_update,solid,empty
+8010AAE4,star_icons_destructor,solid,empty

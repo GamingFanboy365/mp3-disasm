@@ -1,0 +1,8 @@
+address,name,status,note
+801059D0,scene_init,solid,sets up one camera and starts the logo process and its watcher objects
+80105AAC,first_boot_start,solid,scene event: clears the replay flag then scene_init
+80105ACC,replay_start,solid,scene event: sets the replay flag that lets Start skip
+80105AF0,wait_finish,solid,fades out when the logos are done or a skip was requested
+80105BA4,goto_title,solid,after the fade requests scene 122 (title)
+80105C14,check_skip,solid,sets the skip flag when Start is pressed on controller 1
+80105C80,logos_process,solid,shows sprites 17/0 17/1 and 17/2 in turn with fades then sets the done flag

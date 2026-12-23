@@ -1,0 +1,64 @@
+address,name,status,note
+80105B7C,player_sfx_play,solid,stops the last sound of the player slot and starts another
+80105C04,player_voice_play,solid,same with sfx_play_player_voice
+80105C8C,rand_mod,solid,random number modulo the argument
+80105CE0,motion_set,solid,sets one of 10 motions of a character
+80105D4C,motion_shift,solid,blends to one of 10 motions of a character
+80105DC8,turn_to_front,solid,turns an angle by 7 degrees a frame until it is near 0
+80105E9C,world_to_screen,solid,projects a point with the camera matrix into screen coordinates
+80106150,pool_init,solid,loads pool model 36/0
+801061A0,pool_create,solid,creates the pool object
+801061DC,water_update,solid,bobs and scrolls the water surface
+80106350,water_init,solid,loads water model 36/1
+801063E4,water_create,solid,creates the water object
+80106420,bubbles_update,solid,delays then hides three bubble models
+801065C4,bubbles_init,solid,loads model 36/14 three times with texture 36/15
+80106754,bubbles_create,solid,creates the bubble object
+80106790,swim_voice_tick,solid,plays a sound every ten steps while moving
+80106808,dive_splash_place,solid,puts splash model 36/6 above the swimmer
+801069BC,swim_motion_update,solid,picks swim float dive or rise motion from stick and dive state
+80106BC8,swimmer_end_update,solid,caught or safe motions once the game is over
+80106EB0,rings_update,solid,fades and scales two ripple rings of model 36/7
+801072C4,wake_update,solid,places four wake models behind the hands and plays the stroke sound
+8010755C,bubbles_spawn,solid,random positions around the swimmer for the three bubbles
+80107674,swim_blocked_x,solid,stops the swimmer at the side walls
+80107710,swim_blocked_z,solid,stops the swimmer at the near and far walls
+801077AC,com_angle_to_stick,solid,converts the heading to stick values by quadrant
+801079FC,swim_move,solid,stick to movement heading and motion
+80107C10,com_choose_direction,solid,compares angles and distances of the three spotlights and the walls
+8010846C,swimmer_com_update,solid,COM state machine for swim and dive
+8010881C,swimmer_player_update,solid,A to dive then forced rise after 90 frames
+80108AD8,swimmer_init,solid,loads character wakes splash and rings
+80109088,swimmer_create,solid,creates the player of group 0
+80109194,spotlight_stick_to_dir,solid,stick to direction bits with limits of the lit area
+8010932C,spotlight_com_wander,solid,random aim for a random number of frames
+80109468,spotlight_com_chase,solid,steers on both axes to the swimmer position
+80109558,spotlight_com_chase_axis,solid,steers only on the axis with the larger distance
+80109690,spotlight_com_input,solid,chooses between chase and wander by level and lights on target
+801098A8,spotlight_hit_check,solid,distance to the swimmer sets one bit for each light; all three win
+80109A94,spotlight_update,solid,moves the light by direction and runs the hit check
+80109C1C,spotlight_init,solid,start position by random order
+80109E08,spotlights_create,solid,creates three spotlights
+80109F60,operator_update,solid,jump table by scene state: stand behind the lamp then walk off
+8010A328,operator_init,solid,loads the character behind a lamp
+8010A670,operators_create,solid,creates the three characters
+8010A7AC,lamp_update,solid,turns lamp and operator toward the light position
+8010AAB8,lamp_init,solid,loads lamp models 36/2 and 36/3 with player coloured textures
+8010ADF8,lamps_create,solid,creates three lamps
+8010AE9C,capture_update,solid,cage or ladder comes down on the swimmer at the end
+8010B828,capture_init,solid,loads model 10/137 ladder 36/5 and cage 36/4
+8010BA30,capture_create,solid,creates the ending object
+8010BA6C,lightmap_draw,solid,callback that draws the software image as texture strips
+8010BD10,lightmap_clear,solid,fills the current buffer with the dark level
+8010BD5C,lightmap_fade_in,solid,lowers the darkness by 8 a frame and reports the end
+8010BDE0,lightmap_add_light,solid,blends one coloured spot into the image
+8010BFD0,lightmap_draw_mask,solid,copies the 32x32 spot mask at a position
+8010C094,lightmap_update,solid,cycles three buffers and draws the three lights
+8010C25C,lightmap_init,solid,allocates three images and the light colours
+8010C444,lightmap_create,solid,creates the light map object
+8010C484,camera_place,solid,fills eye target and zoom arrays
+8010C52C,scene_exit,solid,returns one scene
+8010C5E0,scene_main,solid,jump table: start banner timer finish and winner
+8010C900,scene_start,solid,resets variables and creates every object
+8010CA08,cameras_init,solid,one camera with scissor viewport and perspective
+8010CB78,scene_setup,solid,heaps lights cameras and first objects

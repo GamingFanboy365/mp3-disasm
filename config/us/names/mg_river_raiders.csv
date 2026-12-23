@@ -1,0 +1,41 @@
+address,name,status,note
+80105A3C,actor_slots_clear,solid,clears 100 records of 132 bytes
+80105B7C,state_set,solid,only stores the scene state byte
+80105B88,fall_step,solid,subtracts gravity from a speed and adds it to a height
+80105BA4,counter_digit_update,solid,shows the tens and units of the coin count of one side
+80105D1C,counter_part_init,solid,loads icon cross or digit sprite of the coin counter
+80105EAC,counters_create,solid,four sprite objects for each of the two sides
+80105FA0,river_part_update,solid,scrolls one river section and wraps it behind the last
+801060BC,river_part_init,solid,loads one of three river models
+801061A0,river_parts_create,solid,creates three river sections
+80106244,water_update,solid,scrolls the water grid texture
+80106300,water_init,solid,loads translucent water model 42/4
+801063FC,water_create,solid,creates the water object
+80106448,rope_update,solid,stretches a rope from the solo boat to a player using motion frame tables
+801069A4,rope_init,solid,loads rope model 42/0
+80106A54,ropes_create,solid,creates three ropes
+80106AF8,solo_com_think,solid,COM level and random checks then picks the nearest item
+8010716C,solo_com_input,solid,wraps solo_com_think
+80107188,solo_read_stick,solid,blinks after a hit and turns stick x beyond 30 into a direction
+801072FC,solo_move,solid,speed and tilt of the solo boat with engine sound pitch
+80107B14,solo_update,solid,jump table by scene state
+80108188,solo_init,solid,loads character boat splash models and a sprite marker
+80108574,solo_create,solid,creates the player of group 0
+80108678,swimmer_find_contacts,solid,marks lane limits and neighbours that touch
+80108ACC,swimmers_push_apart,solid,passes speed between touching players
+80108F40,swimmer_com_think,solid,COM level and random checks then steers to an item in range
+801093F0,swimmer_com_input,solid,wraps swimmer_com_think
+8010940C,swimmer_read_stick,solid,blinks after a hit and turns stick x into a direction
+8010957C,swimmer_move,solid,speed tilt and pull back to the own lane
+80109C08,swimmer_update,solid,states by scene state with win and lose endings
+8010A6A8,swimmer_init,solid,character on a shell in one of three random lanes
+8010ABA0,swimmers_create,solid,creates the players of group 1
+8010ACD8,item_step,solid,moves an item down the river and tests it against each player
+8010BE88,items_update,solid,first item starts coins bags and driftwood on frame counts
+8010C494,item_init,solid,coin effect or coin bag 42/5 or driftwood 42/6 by type
+8010C890,items_create,solid,creates 20 coins 4 bags and 6 obstacles
+8010C980,camera_place,solid,fills eye target and zoom arrays
+8010CA20,scene_exit,solid,blacks the screen stops sound and returns a scene
+8010CADC,scene_main,solid,jump table: start banner timer finish and winner
+8010CF00,scene_start,solid,resets variables and creates every object
+8010D268,scene_setup,solid,heaps lights cameras and first objects

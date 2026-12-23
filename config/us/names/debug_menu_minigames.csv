@@ -1,0 +1,17 @@
+address,name,status,note
+80105F74,camera_setup,solid,calls cam_setup and stores its zoom rotation and centre arguments
+8010600C,input_update,solid,turns buttons and stick of four pads into menu key bits with auto-repeat; L+R returns
+801067B4,menu_init,solid,resets player records and finds the page and row of the last scene
+80106A54,list_update,solid,draws ten labels and PAGE:n/8; handles cursor; A or Start launches
+80106D94,option_update,solid,draws * OPTION * and edits GROUP DIFFICULTY COIN PAD of each player and the map number
+801078CC,launch_label_animate,solid,moves the chosen label to the centre and trails two sprites
+80107D94,launch_init,solid,only installs launch_update
+80107DA4,launch_update,solid,shows the characters and lets players join; then writes records and pushes the scene
+80108718,sound_play,solid,plays an entry of a sound and volume table
+80108764,cursor_move_row,solid,steps the row in a direction and skips blank records
+801087E0,cursor_move_page,solid,steps the page and skips empty ones; remembers the row of each page
+80108910,text_print_shadow,solid,prints the string at x+1 y+1 in one colour then at x y in another
+80108990,preset_teams,solid,copies four bytes of the record's mode table into the players' group fields
+80108A04,apply_player_options,solid,copies the edited settings into the four player records
+80108A6C,shuffle_groups,solid,random permutation of the group byte among the four option records
+80108B38,shuffle_pads,solid,random permutation of 0 to 3 into the PAD byte of the four option records

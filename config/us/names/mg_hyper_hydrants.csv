@@ -1,0 +1,32 @@
+address,name,status,note
+80105CB4,game_config_fill,solid,fills the rule record: time limits and phase numbers
+80105D44,cameras_place,solid,calls camera_place for both halves
+80105D68,camera_place_adjustable,solid,same view but the height changes by 2 per call; no caller found
+80105EB0,camera_place,solid,eye left or right by camera index
+80105FC8,cameras_init,solid,two halves of 160 pixels
+801060F8,scene_main,solid,exit check then jump table by engine phase
+80106238,player_init,solid,pumper or nozzle holder by group with models 47/4-7
+80106A50,player_update,solid,jump table by engine phase
+80107238,pumper_control,solid,A and B presses pump; COM presses at the ends of the motion by level
+801078B8,water_init,solid,loads mesh 47/11 and attaches the drop callback
+80107A90,water_update,solid,aims by nozzle and for COM at the nearest fire
+801083A8,water_drops_spawn,solid,random speed inside a cone for n free drops
+80108788,water_drops_update,solid,moves drops and tests them against five fires
+80108F34,big_fire_init,solid,loads flame 10/138 above the floor
+801091B0,big_fire_update,solid,falls with sound and rumble then hops
+80109484,big_fire_hop,solid,sine hops until 1080 degrees
+80109588,fire_init,solid,loads flame 47/2 with one of three sizes
+801099A0,fire_update,solid,chooses by engine phase
+80109B30,fire_scatter,solid,hops from the big fire to its start place
+80109E44,fire_advance,solid,grows moves forward and comes back after a while
+8010A2D4,fire_respawn,solid,next size from a table at the big fire
+8010A458,fire_shrink,solid,smaller by water; at zero the score goes up
+8010A68C,hose_init,inferred,five spheres 47/8 in a line between nozzle and pump
+8010AB34,hose_update,inferred,places the five spheres on a curve
+8010AE08,overlay_init,solid,sprites 47/9 47/0 and the dark mask 47/1
+8010B2FC,dark_mask_update,solid,radius grows by 3 up to 240
+8010B38C,dark_mask_draw,solid,writes mask pixels by distance from the big fire
+8010B658,score_init,solid,icons and digit sprites
+8010B8B0,score_update,solid,tens and units of both sides
+8010BC80,sfx_play_side,solid,plays a sound panned left or right
+8010BD14,direction_between,solid,normalised difference of two points; no caller found

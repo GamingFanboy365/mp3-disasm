@@ -1,0 +1,42 @@
+address,name,status,note
+80105A28,lights_init,solid,
+80105A78,camera_init,solid,
+80105BD8,message_window_init,solid,one window created closed
+80105CD0,objects_create,solid,spotlight opening; player data; seven objects and scene update
+80105E10,player_info_init,solid,pad; character; COM level and coins stake of the first player
+80105F70,result_init,solid,random stop place out of 21; COM choice; win flag; spin speed for the place
+80106428,sprites_init,solid,background 99/0; lights; odds table; six faces; coin display
+801068E8,game_guy_init,solid,model 10/99 with three motions
+801069DC,table_init,solid,roulette 99/13 with six coloured sectors
+80106B74,player_chip_init,solid,face model by character
+80106C58,shell_init,solid,shell 99/11 and its trail 99/12 on the wheel rim
+80106DD8,table_lights_init,solid,model 99/20 with motion
+80106EA4,scene_update,solid,jump table with 13 steps
+801070C4,opening_update,solid,runs the spotlight opening
+80107104,rules_message_process,solid,messages 2d00 to 2d03 with a question for the rules
+8010726C,message_wait,solid,player presses A; COM sends its keys
+801073AC,choose_update,solid,stick or COM moves the choice; ten second timer; A confirms
+80107A00,choice_message_process,solid,message 2d04 with the name of the choice
+80107AA8,start_banner_update,solid,
+80107B20,spin_update,solid,Game Guy throws the shell; speed up; hold and slow down; win or lose sounds
+80108414,finish_banner_update,solid,
+80108480,result_banner_update,solid,winner banner and bgm 73 or lose text and bgm 71
+801085A4,hud_update,solid,blinking lights and three digit coin number
+801088B0,scene_end,solid,stores coins and the factor of the bet; fades out
+80108998,scene_exit_wait,solid,
+80108A14,sprite_slot_load,solid,file to sprite with attribute
+80108A6C,sprite_slot_set,solid,priority; place; size and scale
+80108A9C,sprite_slot_show,solid,applies the values; show or hide
+80108B44,choice_ask,solid,two entry question; COM answers by its keys
+80108D20,spotlight_init,solid,three lights with random start in a 320 by 240 mask
+80108FEC,spotlight_restart,inferred,clears the mask; not called
+80109078,spotlight_update,solid,lights wander; meet in the middle and grow
+80109B60,line_wipe_update,inferred,mask lines from top and bottom; not called
+80109D14,spotlight_hide,solid,hides both mask sprites and restores their data
+80109D98,mask_sprite_create,solid,
+80109E6C,mask_init,solid,sprites 99/10 with two buffers of 9600 hex bytes
+80109FD0,mask_clear,solid,
+8010A060,mask_erase_circle,solid,writes zero inside a radius
+8010A1BC,mask_draw_circle,solid,calls the next one with a default value
+8010A1FC,mask_draw_circle_value,solid,sets four bit pixels inside a radius
+8010A3F4,mask_draw_line,solid,steps along the longer axis with thickness

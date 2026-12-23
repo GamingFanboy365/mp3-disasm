@@ -1,0 +1,95 @@
+address,name,status,note
+8010610C,angle_from_xy,solid,atan2 wrapped to 0 to 360
+80106184,sky_update,solid,keeps the sky sprite in place
+801061DC,sky_init,solid,night sky sprite
+801062AC,sky_create,solid,one object
+801062E0,background_draw,solid,display list with the two halves of the ice picture
+80106760,background_init,solid,loads the two pictures; callback model
+801067FC,background_create,solid,one object
+8010683C,summit_init,solid,hill model for the second camera
+801068B0,summit_create,solid,one object
+801068EC,horizon_init,inferred,looped model on the first camera
+80106968,horizon_create,inferred,one object
+8010699C,shooting_star_update,solid,random wait; place; flight
+80106D58,shooting_star_init,solid,star model and its two frame texture
+80107000,shooting_stars_create,solid,three objects
+8010705C,snow_puff_spawn,solid,takes a free puff with size and fade speed
+801070F4,snow_puff_update,solid,fades and grows
+80107230,snow_puff_init,solid,loads the hidden puff model
+80107330,snow_puffs_create,solid,sixteen objects
+8010738C,snow_burst_spawn,solid,takes a free burst with size and fade speed
+8010742C,snow_burst_update,solid,plays the motion; fades and grows
+801075E0,snow_burst_init,solid,puff model with chunks
+80107700,snow_bursts_create,solid,eight objects
+8010775C,snowfall_update,solid,sixteen flakes at random places in a circle
+80107860,snowfall_init,solid,flake picture with size and falling speed
+801078D4,snowfall_create,solid,one object
+80107908,polar_between_flat,solid,distance and angle of two points on the ground
+80107944,polar_between,solid,same in three dimensions; no reference found
+80107988,angle_turn_direction,solid,1; 0 or minus 1 toward a target angle
+80107A18,player_turn_toward,solid,turns by a step to the stick angle
+80107B58,player_set_speed,solid,stick length to speed; slower with a big ball
+80107CA4,player_set_motion,solid,starts a motion at once
+80107D30,player_shift_motion,solid,blends to a motion
+80107DD4,com_reset_timer,solid,random frames by level
+80107F80,com_random_delay,solid,same ranges as a return value
+8010811C,com_update,solid,chooses targets; writes stick and A
+8010A0B0,player_walk_update,solid,walk or push motion and speed from the stick
+8010A384,player_stand_update,solid,blends to standing; turns with a small stick value
+8010A71C,player_gather_snow,solid,ten B presses give a new ball
+8010A940,player_throw_ball,solid,ball goes to the front and loses its owner
+8010AA78,player_control,solid,A throws; B gathers; stick moves
+8010AC94,player_knocked_move,solid,backward step with a falling height
+8010AE74,player_knocked_update,solid,motions of being hit and of falling
+8010B01C,player_finish_update,solid,stops; drops the ball
+8010B158,player_result_update,solid,win or lose motion
+8010B250,player_update,solid,switch on the game state
+8010B34C,player_init,solid,character; motions; shadow and place
+8010B8E4,players_create,solid,four objects
+8010B994,snowball_take_free,solid,first free of sixteen; stores the player
+8010B9E4,snowball_update,solid,show; burst and hide by state
+8010BC7C,snowball_init,solid,ball model with shadow
+8010BE8C,snowballs_create,solid,sixteen objects
+8010BEE8,gather_puff_update,solid,shown while a player forms a ball
+8010C000,gather_puff_init,solid,snow dust model
+8010C10C,gather_puffs_create,solid,four objects
+8010C170,push_trail_init,solid,snow trail model
+8010C288,push_trails_create,solid,four objects
+8010C36C,find_winner,solid,index of the only player left or minus 1
+8010C3E4,winner_award,solid,ten coins; win banner and music
+8010C46C,result_banner_update,solid,win or draw after a delay
+8010C4F4,result_wait_settled,solid,waits until nobody is falling or moving
+8010C600,finish_banner_show,solid,banner 14; music fades
+8010C648,check_remaining,solid,1 for one player left; minus 1 for none
+8010C6A8,timer_update,solid,sixty second countdown; early end
+8010C7A4,timer_start,solid,1801 frames and the counter sprites
+8010C7F0,start_banner_wait,solid,then starts the music
+8010C850,start_banner_show,solid,banner 3
+8010C890,cameras_init,solid,focus; angle and distance once
+8010CA98,player_find_contacts,solid,marks pairs that overlap
+8010CC00,player_check_edge,solid,outside radius 690 starts the fall with a voice
+8010CD58,player_resolve_contacts,solid,pushes marked pairs apart
+8010D108,player_fall_move,solid,falls off the hill until 2000 below
+8010D304,player_apply_position,solid,copies the work position to the models
+8010D55C,player_fall_hit_players,inferred,a falling player knocks others he touches
+8010D86C,players_physics_update,solid,contacts; edge; falling and positions
+8010DB10,snowball_check_edge,solid,outside radius 690 starts its fall
+8010DD00,snowball_push_update,solid,grows with the player's speed; rolls
+8010DFD0,snowball_roll_update,solid,thrown ball; speed by size; sound
+8010E2F4,snowball_fall_update,solid,falls until 1200 below then is free again
+8010E52C,snowball_hit_players,solid,knocks players; sound and rumble
+8010E824,snowball_hit_snowballs,solid,bursts both balls
+8010EA68,snowballs_physics_update,solid,push; roll; edge; hits and fall
+8010EBC0,push_trails_update,solid,trail and rolling sound per player
+8010EEEC,main_update,solid,physics by game state; fade at the end
+8010EFA0,players_clear,solid,writes minus 1 to four entries
+8010EFE4,shooting_stars_clear,solid,three entries
+8010F020,snow_puffs_clear,solid,sixteen entries
+8010F05C,snowballs_clear,solid,sixteen entries
+8010F090,snow_bursts_clear,solid,eight entries
+8010F0CC,gather_puffs_clear,solid,four entries
+8010F100,push_trails_clear,solid,four entries
+8010F134,state_clear,solid,zeroes the state and calls all clears
+8010F1B8,objects_create,solid,calls every create function
+8010F234,main_init,solid,objects; fade in; camera and banner tasks
+8010F42C,scene_init,solid,the real start code; the entry only calls it

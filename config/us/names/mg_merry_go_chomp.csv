@@ -1,0 +1,34 @@
+address,name,status,note
+80105E0C,step_toward,solid,vector with a length limit and its angle
+80106054,stage_front_draw,solid,display list callback with the second picture
+80106384,background_init,solid,stage sprite and callback model
+801064A0,background_create,solid,one object
+801064E8,cage_init,solid,cage; its door and the ladder model
+8010662C,cage_create,solid,one object
+80106668,carousel_update,solid,turning speed; goes down or up by state
+80106920,carousel_init,solid,drum and three fence models
+80106AB8,carousel_create,solid,one object
+80106B9C,player_shift_motion,solid,blend by motion; particles for motion 9
+80106CC4,com_choose_section,solid,stick toward a section by random and angle
+80107664,player_jump_on_start,solid,fifteen frame velocity to the chosen section
+801077D0,player_move,solid,adds velocity; sets the angle
+80107980,find_player_at_chomp,solid,section of every player; returns the one in front
+80107E34,player_climb_out_update,solid,runs to the ladder; climbs; jumps to the platform
+801084C8,players_separate,solid,keeps distance from the drum and each other
+80108A88,player_update,solid,switch on the round state
+801090B0,player_init,solid,character; motions and place
+80109420,players_create,solid,four players in random order
+80109604,coins_store,solid,writes the points as coins
+80109670,chain_update,solid,four links follow the chomp
+80109A04,chomp_update,solid,waits; looks; charges the player and returns
+8010A9D0,chomp_init,solid,Chain Chomp with motions and chain links
+8010ADE8,chomp_create,solid,one object
+8010AE2C,hit_star_init,solid,hidden star model
+8010AECC,hit_star_create,solid,one object
+8010AF08,round_update,solid,choice time; spin up; spin down; stop
+8010BAB8,cameras_init,solid,focus; angle and distance once
+8010BC30,main_update,solid,banner; rounds; result; exit
+8010BDE8,main_init,solid,creates every object group; clears the state
+8010C030,scene_init,solid,the real start code; the entry only calls it
+80105F40,turn_toward,solid,same code as mg_hide_and_sneak 8010661C with other constants
+80106AF4,runner_voice_tick,solid,same code as mg_crazy_cogs 80107D58 with other constants

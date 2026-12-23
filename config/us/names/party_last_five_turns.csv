@@ -1,0 +1,19 @@
+address,name,status,note
+80105A68,text_window_create,solid,window sized for the measured message
+80105AAC,window_wait_and_mark,solid,waits on the window text with byte 20 of the window set
+80105B04,text_window_open,solid,measures a message with up to five inserts; opens a window and waits
+80105C9C,text_window_close,solid,closes and deletes the window
+80105CD4,last_turns_logo_pulse_update,solid,number pulses by a sine; both sprites fade after 21 frames
+80105DEC,last_turns_logo_show,solid,sprites LAST TURNS 19/478 and the number 5 from 19/479
+80105F9C,hud_panel_enter_process,solid,a panel slides in from the left on a sine
+801060A4,hud_panel_enter_start,solid,starts hud_panel_enter_process for a rank row
+80106100,baby_bowser_event,solid,messages 430A to 4312: standings; then one player loses 10 coins
+801066E0,host_star_bob_update,solid,host star moves up and down on a sine
+80106768,toad_event,solid,messages 4300 to 4309: standings; the predicted winner gets 10 coins
+80107178,scene_main_process,solid,players by rank; one time in three baby_bowser_event otherwise toad_event
+801072B0,scene_exit_update,solid,after the fade frees all systems and returns to the previous scene
+801072FC,scene_end_update,solid,white fade out when the end flag is set
+80107358,systems_init,solid,actors; player motions; motion queue; sprite sets
+80107384,systems_shutdown,solid,reverse of systems_init
+801073B0,scene_background_init,solid,camera and the background picture for this board
+80107450,scene_background_free,solid,closes the background

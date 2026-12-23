@@ -1,0 +1,5 @@
+address,name,status,note
+801059D0,game_start,solid,scene event 0: engine start then this scene again with event 1
+80105A44,scene_run_next,solid,scene event 1: scene_queue_next opens the board or a queued scene
+80105A6C,game_quit_process,solid,goes back one scene and stops
+80105A98,game_quit,solid,scene event 2: resets sound and starts game_quit_process

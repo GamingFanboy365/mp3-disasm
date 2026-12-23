@@ -1,0 +1,187 @@
+address,name,status,note
+801059BC,lights_init,solid,sets light 1 to white
+801059E4,camera_update,solid,eye target and up into the engine camera
+80105A64,camera_init,solid,scissor viewport and perspective; starts camera_update
+80105B44,windows_init,solid,starts the window system
+80105B60,players_by_pad_init,solid,lists the player records in order of their pad number
+80105C1C,scene_init,solid,sets up; reads the sub-scene number; calls its entry from the table
+80105DB4,scene_flow_process,solid,song then wait for the fade then Start skips a scene already seen
+80105EA4,scene_end_request,solid,sets the flow state that fades out
+80105EB4,scene_retry_request,solid,sets the flow state that returns to the lost stage
+80105EC4,scene_exit_go,solid,after the fade returns to the caller or to the stage
+80105F4C,scene_exit_start,solid,fades picture and sound; then scene_exit_go
+80105F94,scene_abort_check,solid,leaves when the debug exit flag is set
+80105FBC,message_window_create,solid,one text window at the bottom
+801060A4,message_open,solid,opens the text window
+801060D4,message_close,solid,closes the text window
+801060F8,message_say,solid,sets a text and waits for it
+8010614C,message_say_player,solid,same with the name of the story character inserted
+801061BC,message_ask,solid,waits for the answer to a question window
+801061EC,backdrop_picture_show,solid,shows the background picture
+8010620C,backdrop_picture_hide,solid,hides the background picture
+8010622C,backdrop_motion_play,solid,plays the motion of the backdrop model with sound 216h
+80106290,backdrop_motion_reverse,solid,plays the same motion backwards; no caller
+801062F4,backdrop_tilt,inferred,five frame rotation of the backdrop model
+801063B0,backdrop_load,solid,loads background picture 29/18 and model 1D0014h
+80106470,stamp_card_show,solid,starts the card process with the stamp number
+801064AC,stamp_card_process,solid,draws the card and its stamps with flash and sound
+80106D44,stamp_card_done,solid,returns the flag set at the end of the card process
+80106D58,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
+80106E2C,obj_walk_to_vec,solid,calls the version with a turn flag and passes 1
+80106E48,obj_walk_to_vec_ex,solid,moves in n steps; the shadow stays on the ground; optional turn
+8010707C,obj_walk_to,solid,takes x y z
+801070A8,obj_walk_to_ex,solid,takes x y z and a turn flag
+801070D8,obj_turn_over_time,solid,rotation in n steps
+80107280,obj_turn_to,solid,takes x y z angles
+801072AC,model_wait_motion_end,solid,sleeps until the motion is at its end
+801072F8,model_is_motion_end,solid,compares motion time with its length
+801073A4,obj_step_by_angle,solid,moves by angle and speed for n frames
+80107540,obj_step_back_by_angle,solid,same with the signs reversed
+801076DC,model_face_model,solid,turns one model towards another with atan2
+80107824,obj_walk_to_vec_slow_start,inferred,the step grows after the first 50 frames
+80107B90,path_create,solid,key points into a spline object
+80107E94,path_get_position,solid,point on the spline at t
+8010873C,path_delete,solid,frees the spline object
+8010876C,wit_scene_init,solid,entry of the sub-scene table; starts one process per character
+8010889C,wit_obj_idle,solid,empty step used as the resting routine
+801088A4,wit_footstep_sound_process,solid,plays a step sound each time the walk motion starts again
+80108A3C,wit_script_process,solid,object that runs the scripts of the scene
+80108AB0,wit_script_intro,solid,first message then starts the main script
+80108C40,wit_script_dispute,solid,the rival claims the stamp; a duel must decide
+80109D04,wit_player_process,solid,loads the story character and runs its step
+8010A298,wit_player_hold_out_card,inferred,two motions with the card model on item_hook
+8010A3B4,wit_player_put_card_away,solid,the same motions backwards then hides the card
+8010A5FC,wit_player_look_at_rival,solid,turns the player towards the rival every frame
+8010A61C,wit_player_step_up,solid,walks 15 frames forward and changes both faces
+8010A784,wit_player_startled,inferred,new face; effect model; jumps back 10 frames
+8010A9F0,wit_player_run_off,solid,voice; waits for the rival; runs to z 1200
+8010AC1C,wit_rival_process,solid,loads the usual rival or Luigi
+8010B110,wit_rival_step_up,solid,walks 15 frames forward then starts the player
+8010B200,wit_rival_startled,inferred,new face; effect model; jumps back 10 frames
+8010B46C,wit_rival_run_off,solid,voice; waits for the player; runs to z 1200
+8010B688,wit_rival_nod,inferred,motion 5 once then standing; waits
+8010B738,wit_rival_talk_motion,inferred,plays one motion while its line is shown
+8010B7B8,wit_tumble_process,solid,loads model A0075h and runs its step
+8010BACC,wit_tumble_notice_rival,solid,hop; new face; turns; voice of the rival
+8010BCE4,wit_tumble_look_at_rival,solid,turns towards the rival every frame
+8010BD04,wit_tumble_drop,solid,lowers its height each frame to the ground value
+8010BDC4,wit_tumble_hop,solid,15 frame hop with a sine; then turns
+8010BF7C,wit_tumble_watch_leaving,solid,turns then keeps looking at the player
+8010C018,wit_tumble_look_at_player,solid,turns towards the player every frame
+8010C038,wit_star_process,solid,loads the Millennium Star model A0122h
+8010C1E4,wit_star_float_process,solid,adds a sine to its height each frame
+8010C328,wit_star_look_at_rival,solid,turns towards the rival every frame
+8010C348,wit_star_turn_back,inferred,turns to a fixed angle
+8010C398,wit_stamp_process,solid,loads the stamp object and a particle emitter
+8010C510,kindness_path_create,solid,key points into a spline object
+8010C814,kindness_path_get_position,solid,point on the spline at t
+8010D0BC,kindness_path_delete,solid,frees the spline object
+8010D0EC,kindness_scene_init,solid,entry of the sub-scene table; starts one process per character
+8010D21C,kindness_obj_idle,solid,empty step used as the resting routine
+8010D224,kindness_footstep_sound_process,solid,plays a step sound each time the walk motion starts again
+8010D3BC,kindness_script_process,solid,object that runs the scripts of the scene
+8010D430,kindness_script_intro,solid,first message then starts the main script
+8010D5C0,kindness_script_dispute,solid,the rival claims the stamp; a duel must decide
+8010E9E0,kindness_player_process,solid,loads the story character and runs its step
+8010EF74,kindness_player_hold_out_card,inferred,two motions with the card model on item_hook
+8010F090,kindness_player_put_card_away,solid,the same motions backwards then hides the card
+8010F2D8,kindness_player_look_at_rival,solid,turns the player towards the rival every frame
+8010F2F8,kindness_player_step_up,solid,walks 15 frames forward and changes both faces
+8010F460,kindness_player_startled,inferred,new face; effect model; jumps back 10 frames
+8010F6CC,kindness_player_run_off,solid,voice; waits for the rival; runs to z 1200
+8010F8F8,kindness_rival_process,solid,loads the usual rival or Luigi
+8010FDEC,kindness_rival_step_up,solid,walks 15 frames forward then starts the player
+8010FEDC,kindness_rival_startled,inferred,new face; effect model; jumps back 10 frames
+80110148,kindness_rival_run_off,solid,voice; waits for the player; runs to z 1200
+80110364,kindness_rival_talk_motion,inferred,plays one motion while its line is shown
+801103E4,kindness_tumble_process,solid,loads model A0075h and runs its step
+801106F8,kindness_tumble_notice_rival,solid,hop; new face; turns; voice of the rival
+80110910,kindness_tumble_look_at_rival,solid,turns towards the rival every frame
+80110930,kindness_tumble_drop,solid,lowers its height each frame to the ground value
+801109F0,kindness_tumble_hop,solid,15 frame hop with a sine; then turns
+80110BA8,kindness_tumble_watch_leaving,solid,turns then keeps looking at the player
+80110C44,kindness_tumble_look_at_player,solid,turns towards the player every frame
+80110C64,kindness_star_process,solid,loads the Millennium Star model A0122h
+80110E10,kindness_star_float_process,solid,adds a sine to its height each frame
+80110F54,kindness_star_look_at_rival,solid,turns towards the rival every frame
+80110F74,kindness_star_turn_back,inferred,turns to a fixed angle
+80110FC4,kindness_tumble_turn_back,inferred,turns Tumble to a fixed angle; run in the slot of the star
+80111024,kindness_stamp_process,solid,loads the stamp object and a particle emitter
+801111A0,strength_path_create,solid,key points into a spline object
+801114A4,strength_path_get_position,solid,point on the spline at t
+80111D4C,strength_path_delete,solid,frees the spline object
+80111D7C,strength_scene_init,solid,entry of the sub-scene table; starts one process per character
+80111EAC,strength_obj_idle,solid,empty step used as the resting routine
+80111EB4,strength_footstep_sound_process,solid,plays a step sound each time the walk motion starts again
+8011204C,strength_script_process,solid,object that runs the scripts of the scene
+801120C0,strength_script_intro,solid,first message then starts the main script
+80112250,strength_script_dispute,solid,the rival claims the stamp; a duel must decide
+80113670,strength_player_process,solid,loads the story character and runs its step
+80113C04,strength_player_hold_out_card,inferred,two motions with the card model on item_hook
+80113D20,strength_player_put_card_away,solid,the same motions backwards then hides the card
+80113F68,strength_player_look_at_rival,solid,turns the player towards the rival every frame
+80113F88,strength_player_step_up,solid,walks 15 frames forward and changes both faces
+801140F0,strength_player_startled,inferred,new face; effect model; jumps back 10 frames
+8011435C,strength_player_run_off,solid,voice; waits for the rival; runs to z 1200
+80114588,strength_rival_process,solid,loads the usual rival or Luigi
+80114AA4,strength_rival_step_up,solid,walks 15 frames forward then starts the player
+80114B94,strength_rival_startled,inferred,new face; effect model; jumps back 10 frames
+80114E00,strength_rival_run_off,solid,voice; waits for the player; runs to z 1200
+8011501C,strength_rival_talk_motion,inferred,plays one motion while its line is shown
+8011509C,strength_tumble_process,solid,loads model A0075h and runs its step
+801153B0,strength_tumble_notice_rival,solid,hop; new face; turns; voice of the rival
+801155C8,strength_tumble_look_at_rival,solid,turns towards the rival every frame
+801155E8,strength_tumble_drop,solid,lowers its height each frame to the ground value
+801156A8,strength_tumble_hop,solid,15 frame hop with a sine; then turns
+80115860,strength_tumble_watch_leaving,solid,turns then keeps looking at the player
+801158FC,strength_tumble_look_at_player,solid,turns towards the player every frame
+8011591C,strength_star_process,solid,loads the Millennium Star model A0122h
+80115AC8,strength_star_float_process,solid,adds a sine to its height each frame
+80115C0C,strength_star_look_at_rival,solid,turns towards the rival every frame
+80115C2C,strength_star_turn_back,inferred,turns to a fixed angle
+80115C7C,strength_tumble_turn_back,inferred,turns Tumble to a fixed angle; run in the slot of the star
+80115CDC,strength_stamp_process,solid,loads the stamp object and a particle emitter
+80115E60,love_path_create,solid,key points into a spline object
+80116164,love_path_get_position,solid,point on the spline at t
+80116A0C,love_path_delete,solid,frees the spline object
+80116A3C,love_scene_init,solid,entry of the sub-scene table; starts one process per character
+80116B6C,love_obj_idle,solid,empty step used as the resting routine
+80116B74,love_footstep_sound_process,solid,plays a step sound each time the walk motion starts again
+80116D0C,love_script_process,solid,object that runs the scripts of the scene
+80116D80,love_script_intro,solid,first message then starts the main script
+80116F0C,love_script_dispute,solid,the rival claims the stamp; a duel must decide
+8011831C,love_player_process,solid,loads the story character and runs its step
+801188B0,love_player_hold_out_card,inferred,two motions with the card model on item_hook
+801189CC,love_player_put_card_away,solid,the same motions backwards then hides the card
+80118C14,love_player_look_at_rival,solid,turns the player towards the rival every frame
+80118C34,love_player_step_up,solid,walks 15 frames forward and changes both faces
+80118D9C,love_player_startled,inferred,new face; effect model; jumps back 10 frames
+80119008,love_player_run_off,solid,voice; waits for the rival; runs to z 1200
+80119234,love_rival_process,solid,loads the usual rival or Luigi
+80119728,love_rival_step_up,solid,walks 15 frames forward then starts the player
+80119818,love_rival_startled,inferred,new face; effect model; jumps back 10 frames
+80119A84,love_rival_run_off,solid,voice; waits for the player; runs to z 1200
+80119CA0,love_rival_talk_motion,inferred,plays one motion while its line is shown
+80119D20,love_tumble_process,solid,loads model A0075h and runs its step
+8011A034,love_tumble_notice_rival,solid,hop; new face; turns; voice of the rival
+8011A24C,love_tumble_look_at_rival,solid,turns towards the rival every frame
+8011A26C,love_tumble_drop,solid,lowers its height each frame to the ground value
+8011A32C,love_tumble_hop,solid,15 frame hop with a sine; then turns
+8011A4E4,love_tumble_watch_leaving,solid,turns then keeps looking at the player
+8011A580,love_tumble_look_at_player,solid,turns towards the player every frame
+8011A5A0,love_star_process,solid,loads the Millennium Star model A0122h
+8011A74C,love_star_float_process,solid,adds a sine to its height each frame
+8011A890,love_star_look_at_rival,solid,turns towards the rival every frame
+8011A8B0,love_star_turn_back,inferred,turns to a fixed angle
+8011A900,love_tumble_turn_back,inferred,turns Tumble to a fixed angle; run in the slot of the star
+8011A960,love_stamp_process,solid,loads the stamp object and a particle emitter
+8011AAE0,retry_scene_init,solid,entry of sub-scene 0; Tumble; star and script
+8011AB7C,retry_obj_idle,solid,empty step used as the resting routine
+8011AB84,retry_script_process,solid,object that runs the scripts of the scene
+8011AC10,retry_script_ask,solid,asks whether to try again; branches on the answer
+8011AD8C,retry_script_yes,solid,Tumble and the star rise together; back to the stage
+8011B080,retry_script_no,solid,farewell message; ends the scene
+8011B198,retry_tumble_process,solid,loads model A0075h and runs its step
+8011B464,retry_tumble_bob,solid,moves up and down until the script lets it stop
+8011B64C,retry_star_process,solid,loads the Millennium Star model A0122h
+8011B820,retry_star_float,solid,height from a sine of a running angle

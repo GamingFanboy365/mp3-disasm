@@ -1,0 +1,23 @@
+address,name,status,note
+80105E60,spiny_release,solid,marks the next rolling hazard active and plays a sound
+80105EA4,spinies_vanish,solid,hides every active hazard and shows a burst model
+80105FAC,bump_effect_update,solid,three timed bump effects from the collision table
+80106198,main_update,solid,switch on phase; releases hazards at 300 frames; counts survivors
+80106554,rink_init,solid,loads the rink model and sets main_update
+80106710,player_init,solid,creates a player with motions and callbacks
+80106A60,player_hit,solid,player callback; marks out; knocked away with rumble
+80106C54,player_knocked_out_update,solid,flies outward until 2000 units away
+80106E20,player_post_update,solid,restores the pad values replaced by the COM and checks falls
+80106FC0,com_update,solid,replaces the pad values by steering away from the nearest hazard
+80107590,player1_init,solid,player_init with index 0
+80107604,player2_init,solid,player_init with index 1
+80107678,player3_init,solid,player_init with index 2
+801076EC,player4_init,solid,player_init with index 3
+80107760,spiny_init,solid,loads the hazard models; random direction
+8010796C,spiny_update,solid,moves by angle and speed; bounces; rolls the model
+80107DEC,shadow_update,solid,scales and places the shadow model by height above ground
+80107F24,ground_flat,solid,returns a fixed ground height and an up normal
+80107F58,spiny_collide_spinies,solid,distance test against the other hazards
+80108134,spiny_collide_rink,solid,tests against the rink mesh
+8010826C,spiny_bounce_wall,solid,reflects the direction on the wall normal
+80108384,spiny_bounce_spiny,solid,reflects the direction with a random offset; records the bump

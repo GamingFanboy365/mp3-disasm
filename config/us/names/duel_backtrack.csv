@@ -1,0 +1,38 @@
+address,name,status,note
+80105B64,scene_direct_entry,solid,same role as in duel_gate_guy
+80105BA0,scene_new_game,solid,same role as in duel_gate_guy
+80106248,attack_camera_on,solid,same code as in duel_gate_guy
+8010B530,bowser_fire_on,solid,same code as in duel_gate_guy
+8010B544,bowser_fire_off,solid,same code as in duel_gate_guy
+8010D9FC,scene_objects_init,solid,same role as in duel_gate_guy
+8010DA8C,scene_start,solid,same role as in duel_gate_guy
+8010DB08,scene_return,solid,same code as in duel_gate_guy
+8010DCB0,windup_host_create,solid,same role as in duel_gate_guy
+8010DDF4,blue_machine_shake_process,solid,same code as in duel_gate_guy
+8010DF70,blue_machine_shake_start,solid,same code as in duel_gate_guy
+8010E010,blue_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E1BC,blue_machine_eject_process,solid,same code as in duel_gate_guy
+8010E2D4,blue_machine_eject_start,solid,same code as in duel_gate_guy
+8010E300,blue_machine_reset,solid,same code as in duel_gate_guy
+8010E400,red_machine_shake_process,solid,same code as in duel_gate_guy
+8010E57C,red_machine_shake_start,solid,same code as in duel_gate_guy
+8010E61C,red_machine_shake_stop,solid,same code as in duel_gate_guy
+8010E7C8,red_machine_eject_process,solid,same code as in duel_gate_guy
+8010E8E0,red_machine_eject_start,solid,same code as in duel_gate_guy
+8010E90C,red_machine_reset,solid,same code as in duel_gate_guy
+8010E95C,backtrack_arrow_create,solid,arrow model 19/339 with 19/340 at one of five spaces
+8010EAD0,backtrack_arrows_init,solid,creates five arrows and sets their side
+8010EBAC,backtrack_arrows_flip,solid,plays the turning motion forwards or backwards with sound 1ED
+8010ED04,com_front_chance,inferred,same role as in duel_gate_guy
+80111FC4,windup_host_event,solid,same role as in duel_gate_guy
+80112794,happening_return_to_start,solid,same role as in duel_gate_guy
+80113E74,space_20_route,solid,next space 19 when walking up
+80113F14,space_19_route,solid,next space 20 when walking down
+80113FB4,space_18_route,solid,previous space 20 when not in reverse
+80113FF0,space_1_route,solid,previous space 19 when in reverse
+8011402C,return_get_previous_space,inferred,same code as in duel_gate_guy
+80114034,players_meet_check,inferred,compares the next space with the space of the opponent
+801140A0,player_set_walk_direction,solid,swaps next and previous space; reverse bit from the board flag
+80114174,backtrack_event,solid,happening spaces: arrows flip; both players and partners turn round
+80114324,opponent_to_windup_host,solid,teleports the other player to space 23 for the bonus mini-game
+80114474,windup_host_leave_event,solid,empty here; second event of space 23

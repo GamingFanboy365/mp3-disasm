@@ -2012,21 +2012,21 @@ segments:
       - [0x4F6E60, data, minigame_results_duel/minigame_results_duel]
       - [0x4F6E90, rodata, minigame_results_duel/minigame_results_duel]
       - {type: bss, vram: 0x80108E00, name: minigame_results_duel/minigame_results_duel}
-  - name: minigame_results_item
+  - name: minigame_results_battle
     type: code
     start: 0x4F6F20
     vram: 0x80105870
     bss_size: 0x570
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_minigame_results_item
+    symbol_name_format: $VRAM_minigame_results_battle
     subsegments:
-      - [0x4F6F20, asm, minigame_results_item/80105870]
-      - [0x4F8120, asm, minigame_results_item/80106A70]
-      - [0x4F9290, asm, minigame_results_item/80107BE0]
-      - [0x4F9E50, data, minigame_results_item/minigame_results_item]
-      - [0x4F9E70, rodata, minigame_results_item/minigame_results_item]
-      - {type: bss, vram: 0x80108900, name: minigame_results_item/minigame_results_item}
+      - [0x4F6F20, asm, minigame_results_battle/80105870]
+      - [0x4F8120, asm, minigame_results_battle/80106A70]
+      - [0x4F9290, asm, minigame_results_battle/80107BE0]
+      - [0x4F9E50, data, minigame_results_battle/minigame_results_battle]
+      - [0x4F9E70, rodata, minigame_results_battle/minigame_results_battle]
+      - {type: bss, vram: 0x80108900, name: minigame_results_battle/minigame_results_battle}
   - name: story_dispatcher
     type: code
     start: 0x4F9FB0

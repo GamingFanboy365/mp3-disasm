@@ -1,0 +1,112 @@
+address,name,status,note
+8010606C,free_play_main,solid,process of the free play room: shelf; exit; doors of the battle and Game Guy rooms; messages 57xx
+80107298,announce_unlocks,solid,tells about newly unlocked ??? games (570D-5711); flags 42-44 remember it
+80107610,floating_model_bob,inferred,sine up and down movement of one scenery model
+801076B0,shelf_setup,solid,marks unlocked games on the shelf model by texture coordinates; keeps door matrices
+80107D0C,records_show,solid,ten time and score records in windows with a flashing line
+80108824,toad_talk,solid,how many games are open; then play (5713) or records (5712)
+80108C88,shelf_return,solid,back from a mini-game: opens the shelf at the last type
+80108CF4,shelf_type_message,solid,none / some / all games of this type are available (5714-5728)
+80108DDC,shelf_choose_type,solid,cursor over the seven game types
+801090C4,shelf_choose_game,solid,cursor over the games of one type with picture; name and start
+80109C10,box_highlight,solid,puts the game box model in front of the shelf facing the camera
+80109DBC,box_fly_to_camera,solid,chosen box flies to the camera and the screen fades
+8010A148,team_setup,solid,window Team Setup (5729): stick rotates the four players; A stores the teams
+8010A5F0,team_setup_close,solid,frees sprites and window
+8010A62C,team_setup_place_players,solid,player icons at the slots and COM marks
+8010A824,team_setup_place_frame,solid,three frame sprites from the slot table
+8010A8E4,count_games,solid,total and unlocked games per type and the shelf order table
+8010AF78,draw_zbuffer_fill,inferred,display list callback with the Z buffer as colour image while a flag is set
+8010AFEC,camera_main,solid,process: eye and up vector from angles and distance
+8010B574,camera_debug_control,solid,unused: controller 2 moves the camera and prints CROT INT CZOOM FOVY
+8010BD28,exit_check,solid,fades out on the leave flag
+8010BD98,exit_wait_fade,solid,after the fade: return or push or goto
+8010BEC0,battle_room_main,solid,process of the battle room; messages 56xx
+8010CB20,random_battle_enter,solid,message 5607 then the setup and back
+8010CBFC,random_battle_setup,solid,steps: wins; type; teams; first game; start
+8010D308,battle_board_shrink,solid,cosine scale of the board sprite to zero
+8010D3B0,battle_choose_wins,solid,message 5608; three cards; returns the choice
+8010D98C,battle_wins_cards_hide,solid,the three cards fold away
+8010DAB8,battle_choose_type,solid,message 5609; cards of types with three or more open games
+8010E1F0,battle_shuffle_games,solid,random order of the open games of the chosen type
+8010E40C,battle_type_cards_hide,solid,hides the type cards
+8010E494,battle_place_players,solid,player models and shadows at their team slots at once
+8010E6F0,battle_players_run_in,solid,players run in with step sounds; the host turns its head
+8010EE84,battle_players_run_out,solid,players turn round and run out
+8010F348,battle_picture_roulette,solid,30 random game pictures then the next game of the shuffled list
+8010F648,battle_after_game,solid,return from a game: score board; winners; next game or end of the match
+80110420,battle_find_winners,solid,players who earned coins (or first place in battle games) into a list
+80110554,battle_score_create,solid,board of player faces and win stars by team type
+80111380,battle_score_add_wins,solid,new stars for the winners; true when someone reaches the goal
+80111B08,battle_match_will_end,solid,true when a winner of this game reaches the goal
+80111BB0,battle_score_delete,solid,fades out and frees the score board
+80111ED8,battle_type_card_shrink,solid,vertical scale of the type card to zero
+80111F9C,battle_wins_card_shrink,solid,vertical scale of the wins card to zero
+80112060,battle_winner_effects,inferred,switches the particle fountains of the winning slots on or off
+80112200,game_guy_room_main,solid,process of Game Guy's room; messages 58xx
+80112CF4,game_guy_start,solid,Game Guy jumps on his table; then the player and the first game
+80112F98,game_guy_first_game,solid,10 coins; order of games; picture roulette; stake; start
+80113204,game_guy_end,solid,closes the board; Game Guy jumps down
+801134C0,game_guy_shuffle_games,solid,random order of eight games from the four kinds without direct repeats
+801136EC,game_guy_after_game,solid,result; 0 coins or 1000 coins; next game with a new stake
+80114048,game_guy_ask_quit,solid,messages 5813 and 5814
+801141EC,game_guy_board_open,solid,board sprites grow with a spin
+80114344,game_guy_board_close,solid,board shrinks and is freed
+80114404,game_guy_show_result,solid,stake times multiplier counted up; total coins; player cheers or not
+80114614,model_wait_motion_end,solid,waits until the motion of one room model is over
+801146D8,game_guy_result_hide,solid,shrinks and hides sprites 1-20 of the board
+80114804,game_guy_result_set_numbers,solid,stake; multiplier and product as digits
+801149F4,game_guy_picture_roulette,solid,30 random pictures and names; then the next game of the list
+80114C80,game_guy_choose_stake,solid,stick changes the stake by 1 or 10; up to 100 coins
+80114EBC,game_guy_picture_fade_out,solid,picture and name alpha to zero
+80114FA0,game_guy_give_present,solid,present model comes down to the player and shrinks
+801152C0,game_guy_win_effect,solid,process: turning light rays and fountain for 1000 coins
+80115590,game_guy_player_run_in,solid,player runs to the table
+80115848,game_guy_player_run_out,solid,player turns and runs back
+80115A9C,stake_number_show,solid,coin; cross and four digits at a position
+80115BB8,stake_number_set,solid,digits 17-20 of the board
+80115BE8,stake_number_hide,solid,hides sprites 15-20
+80115C5C,coin_total_create,solid,sprites of the coin total and its first value
+80115CAC,coin_total_set,solid,four digits
+80115CDC,sprites_set_number,solid,%4d into digit sprites; hides leading blanks
+80115E20,coin_total_delete,solid,frees the sprite set
+80115E4C,banner_text_init,solid,id tables to -1
+80115E9C,banner_text_create,solid,message text without control codes in banner letters
+80116024,banner_text_delete,inferred,closes the lettering
+801160A0,banner_text_set_alpha,solid,alpha of all letters
+8011611C,rays_create,solid,sprite with three own 320x120 I4 buffers
+80116260,rays_clear,solid,memset of the buffers
+801162B4,rays_draw,solid,draws the rays by column pattern into the buffer of this frame
+8011667C,models_load_list,solid,loads the models of a table until -1
+80116794,sprites_create_list,solid,creates the sprites of a table
+801168E0,sprites_delete_list,solid,frees such a set
+80116968,sprites_set_position,solid,one sprite of a set
+801169A0,sprites_show,solid,one sprite of a set
+801169C8,sprites_hide,solid,one sprite of a set
+801169F0,sprites_set_attr,solid,one sprite of a set
+80116A1C,sprites_clear_attr,solid,one sprite of a set
+80116A48,sprites_set_scale,solid,one sprite of a set
+80116A78,sprites_set_alpha,solid,one sprite of a set
+80116AA8,sprites_set_frame,solid,one sprite of a set
+80116AEC,sprites_set_priority,solid,one sprite of a set
+80116E24,camera_set_view,solid,takes view n of the room's camera table at once
+80116ED4,camera_move_to_view,solid,eased move to view n in some frames
+801177BC,camera_from_eye_target,solid,angles and distance from two points
+801178E0,camera_calc_up,solid,eye; target and up vector from angles and distance
+80117DD0,cursor_main,solid,process: hand sprite 17/14 slides to the chosen point
+801180A4,cursor_fade_main,solid,process: cursor alpha when shown or hidden
+801181F4,cursor_jump_to,solid,sets point n without movement
+8011822C,cursor_set_points,solid,stores the point table and clears the skip flags
+8011829C,cursor_set_speed,solid,frames per move
+801182A8,cursor_move_to,solid,sets the target point
+801182B4,cursor_set_visible,solid,show flag
+801182C0,cursor_disable_point,solid,skip flag of one point
+801182DC,cursor_find_point,solid,nearest point in the direction of the stick
+80118624,model_copy_position,solid,copies x y z between two models
+80118678,fountain_create,solid,four particle models with e268p01 texture and their control object
+80118888,fountain_start,solid,flag on
+801188A4,fountain_stop,solid,flag off
+801188BC,fountain_control,solid,object: emits from the models in turn while the flag is on
+801189C4,fountain_emit,solid,starts one free particle with random speed
+80118CD8,save_settings,inferred,calls 80050064 (save) with flags 28 and 13 kept clear
+80118B8C,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants

@@ -1,0 +1,4 @@
+address,name,status,note
+801059D0,notice_process,solid,shows sprites 32/0 to 32/4 chosen by the bits of the save error byte; a button press moves on; then scene 88
+80105E9C,notice_start,solid,scene event: resets sound and starts notice_process
+80105EDC,notice_start_copy,solid,same code for a second scene event

@@ -3,8 +3,7 @@
 
 Each CSV has the columns address,name,status,note. Names are short and local to
 the overlay; the full symbol is <prefix>_<name>, so that overlays never clash.
-A name spreads to functions with the same body in other USA overlays (calls into
-the main segment must also be the same), and then to the other versions, where
+A name spreads to functions with the same body in other USA overlays, and then to the other versions, where
 functions are paired in the same way as in port_symbols.py.
 
   name_overlays.py --check                 validate the CSV files
@@ -57,10 +56,45 @@ def by_segment(version):
     return out
 
 
-def body(words):
-    """Masked words that still tell calls into the main segment apart."""
-    keep = {i: p for i, k, p in references(words) if k == "jal" and p < RESIDENT_END}
-    return tuple(keep.get(i, w) for i, w in enumerate(masked(words)))
+def body(rom, f):
+    """The function's words with only the addresses inside overlays removed.
+
+    Constants, structure offsets and addresses in the main segment stay, and a
+    string is represented by its text, so two functions that merely look alike
+    ("rope" against "step") are kept apart.
+    """
+    words = func_words(rom.data, f)
+    out, delta = list(words), f.vram - f.rom
+    hi = {}
+    for i, w in enumerate(words):
+        op, rs, rt = w >> 26, w >> 21 & 31, w >> 16 & 31
+        if op == 15:
+            hi[rt] = i
+        elif (op == 9 or op >= 32) and rs in hi:
+            base = words[hi[rs]] & 0xFFFF
+            addr = (base << 16) + (w & 0xFFFF) - ((w & 0x8000) << 1)
+            if addr >= RESIDENT_END and addr >> 24 == 0x80:
+                out[hi[rs]] = words[hi[rs]] & 0xFFFF0000
+                out[i] = (w & 0xFFFF0000, text_at(rom.data, addr - delta))
+        elif op in (2, 3):
+            addr = 0x80000000 | (w & 0x3FFFFFF) << 2
+            if f.vram <= addr < f.vram + f.size:
+                out[i] = (op, addr - f.vram)
+            elif addr >= RESIDENT_END:
+                out[i] = op
+        if op in (8, 9, 10, 11, 12, 13, 14) or 32 <= op < 40:
+            if rt in hi and not (op == 9 and rt == rs):
+                hi.pop(rt)
+        elif op == 0 and w >> 11 & 31 in hi and w >> 11 & 31 != rs:
+            hi.pop(w >> 11 & 31)
+    return tuple(out)
+
+
+def text_at(data, offset):
+    if not 0 <= offset < len(data):
+        return None
+    raw = data[offset:offset + 64].split(b"\0")[0]
+    return raw if len(raw) >= 3 and all(32 <= c < 127 or c in (9, 10) for c in raw) else None
 
 
 def spread(rom, segs, names):
@@ -69,7 +103,7 @@ def spread(rom, segs, names):
     for seg, rows in names.items():
         for f in segs[seg]:
             if f.vram in rows and f.size // 4 >= MIN_WORDS:
-                known.setdefault(body(func_words(rom.data, f)), rows[f.vram])
+                known.setdefault(body(rom, f), rows[f.vram])
     out = {seg: dict(rows) for seg, rows in names.items()}
     copies = 0
     for seg, funcs in segs.items():
@@ -80,7 +114,7 @@ def spread(rom, segs, names):
         for i, f in enumerate(funcs):
             if f.vram in rows or (i == 0 and seg not in PREFIX) or f.size // 4 < MIN_WORDS:
                 continue
-            hit = known.get(body(func_words(rom.data, f)))
+            hit = known.get(body(rom, f))
             if hit and hit[0] not in used:
                 rows[f.vram] = hit
                 used.add(hit[0])

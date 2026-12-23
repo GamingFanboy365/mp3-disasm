@@ -1,0 +1,65 @@
+address,name,status,note
+80105B9C,stage_create,solid,calls every create function
+80105C10,scene_main,solid,jump table: fade start timer winner and exit
+801060C4,scene_leave,solid,stops music and returns
+801060E8,scene_exit_check,solid,exit signal starts a fade
+80106190,teams_create,solid,sorts players into two teams and creates them
+801065E8,team_update,solid,runs both roles and throws the finished log
+80106968,player_init,solid,axe 52/0 for the chopper and three logs for the partner
+80106F48,player_update,solid,shadow position motion change and frame counter
+80106FAC,player_logs_free,solid,deletes the log models in the hands
+80107080,feeder_update,solid,partner puts the chosen log on the stump
+80107C84,chopper_update,solid,chopper presses the matching button and splits the log
+80108840,feeder_com_input,solid,random button by COM level
+80108A80,chopper_com_input,solid,right button with a chance by COM level
+80108CE0,players_none_in_state,solid,true if no player record has the state
+80108D1C,frames_until_stop,inferred,counts steps of a falling speed until the sum turns
+80108D50,logs_create,solid,allocates 32 records of 120 bytes
+80108E54,logs_update,solid,blinks deletes and calls each log's own update
+80109044,log_spawn,solid,free record with a cloned model
+8010910C,log_get,solid,pointer to record n
+80109140,log_set_position,solid,stores three values at 10h
+80109190,log_set_rotation,inferred,stores three values at 1Ch
+801091DC,logs_free,solid,deletes every log and the pool
+8010925C,log_delete,solid,deletes models and clears the record
+80109350,log_split,solid,replaces a log by two halves with a puff
+801094E4,log_half_update,solid,random speed falls bounces and vanishes
+80109A00,log_models_load,solid,loads the nine models 52/3-11
+80109A7C,log_model_clone,solid,clones by button and part
+80109AD8,log_models_free,solid,deletes the nine models
+80109B34,stage_floor_create,solid,creates the main stage object
+80109B8C,stage_init,solid,stumps 52/1 log piles 52/2 and background sprites
+8010A0B0,clouds_update,solid,drift and size of the clouds by sine and random
+8010A300,sprite_data_load,solid,loads a sprite file and frees the buffer
+8010A344,score_logs_init,solid,ten log icons 52/15 per team
+8010A4C0,score_logs_update,solid,five logs make one big icon with a scale effect
+8010A6FC,score_logs_set,solid,stores the new count
+8010A724,puffs_init,solid,eight billboards of sprite 11
+8010A880,puffs_update,solid,moves puffs and steps the frames
+8010A9D4,puff_play,solid,free entry with position speed and scale
+8010ABA4,drops_init,solid,eight billboards of sprite 52/18
+8010AE58,drops_play,solid,free entry with position speed and scale
+8010B04C,camera_init,solid,start view and update object
+8010B17C,camera_debug_control,solid,pad moves the camera and prints the values; no caller found
+8010B86C,camera_update,solid,runs a camera move between two keys
+8010BCA8,camera_key_set,solid,stores the current view as key n
+8010BE94,camera_move_start,solid,target view and frame count
+8010C084,camera_build,solid,eye target and up from the angles
+8010C1D8,angle_difference,solid,shortest signed difference
+8010C2DC,angle_step_towards,solid,limited step to a target angle
+8010C49C,lerp,solid,a plus t times the difference
+8010C4B4,angle_approach,solid,step by a share of the difference
+8010C514,value_step_towards,solid,limited step to a target value
+8010C55C,object_set_data,solid,splits a pointer over four object fields
+8010C588,object_get_data,solid,joins the pointer again
+8010C5DC,player_motion_blend,solid,blended motion change with loop flag
+8010C6A4,player_motion_blend_from,solid,same with a start frame
+8010C714,player_motion_set,solid,direct motion change
+8010C7D0,player_motion_stop,solid,motion speed zero
+8010C7F8,player_motion_blend_finish,solid,copies the second motion when the blend ends
+8010C8B0,player_effect_hide,solid,hides the finished effect of the player
+8010C8E0,model_part_matrix_get,solid,walks the model tree to a named part
+8010CAC0,object_part_position_get,solid,part matrix times the object matrix
+8010CB64,billboard_make_coloured,solid,display list with changeable image and colour
+8010D74C,billboard_clone,solid,new model with the vertices of another
+8010DA84,billboard_vertices_make,solid,cuts the image into strips

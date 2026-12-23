@@ -207,5 +207,12 @@ if __name__ == "__main__":
         cfg.mkdir(parents=True, exist_ok=True)
         (cfg / "splat.yaml").write_text(yaml(rom))
         (cfg / "symbol_addrs.txt").touch()
-        (cfg / "symbol_addrs.overlays.txt").touch()
+        # symbols of overlays that were renamed would make splat fail; they come
+        # back with the next run of name_overlays.py
+        path = cfg / "symbol_addrs.overlays.txt"
+        lines = path.read_text().splitlines() if path.exists() else []
+        known = set(overlay_names(rom.version).values())
+        path.write_text("".join(
+            x + "\n" for x in lines
+            if "segment:" not in x or x.split("segment:")[1].split()[0] in known))
     print(rom.version)

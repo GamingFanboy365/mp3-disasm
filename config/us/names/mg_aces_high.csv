@@ -1,0 +1,50 @@
+address,name,status,note
+80105E44,scene_init,solid,clears the state and sets scene_main
+80105E84,scene_main,solid,jump table by game state then fade and return
+80105FC8,stage_init,solid,clouds rainbow and wind cylinder 56/11 with divider sprites
+801061E0,wind_update,solid,scrolls texture m223_03kaze and turns the cylinder
+801062DC,plane_init,solid,plane by character with missile smoke and exhaust models
+801068F4,plane_models_place,solid,body and carried missile follow position and tilt
+80106B70,plane_exhaust_place,solid,one of three exhaust models by engine power
+80106D2C,plane_debug_control,solid,pad turns the plane on three axes; no caller found
+80106EC0,plane_intro_update,solid,looping at the start then hands over to plane_update
+801071D4,plane_finish_update,solid,set after the game ends; flies on without shooting
+80107654,plane_update,solid,damage steering speed shots and border check
+80107F98,plane_turn_back_update,solid,climbing turn after leaving radius 3950
+801081A8,plane_crash_update,solid,nose goes down until height -3000
+8010843C,plane_missile_drop_offset,solid,missile slides into place after a reload
+801085B0,lives_hide,solid,hides two heart sprites of each player
+8010862C,planes_push_apart,solid,moves planes closer than 180 units
+801088A4,plane_com_input,solid,jump table of COM behaviours gives stick and buttons
+8010951C,com_steer_to,solid,stick and speed buttons towards a point
+80109928,com_choose_action,solid,random choice of target or wandering by COM level
+80109EEC,planes_in_view_find,solid,lists planes inside an angle and the nearest distance
+8010A0F0,nearest_shot_distance,solid,smallest distance to a flying shot of others
+8010A214,com_dodge_chaser,solid,random new point when another plane chases this one
+8010A51C,camera_follow_update,solid,behind the plane; distance changes with speed
+8010A884,camera_eye_store,solid,eye position from angles and distance
+8010A9D4,camera_intro_watch,solid,looks at the plane from its start height
+8010AADC,camera_intro_move,solid,30 frame move to the place behind the plane
+8010ACE0,camera_crash_view,solid,straight down from 2700 units
+8010AD4C,winner_camera_start,solid,steps from the current view over 60 frames
+8010AE30,winner_camera_move,solid,circles to the front of the plane
+8010B0E8,winner_camera_hold,solid,stays in front of the plane
+8010B224,camera_apply,solid,lookat from stored vectors and matrix build
+8010B26C,camera_freeze,solid,stores eye target and up then replaces the camera object
+8010B4BC,camera_frozen_watch,solid,fixed eye turns to follow the plane
+8010B618,shots_init,solid,bullet models hit smoke and a group of five per plane
+8010B760,shots_check_hits,solid,distance test of shots with planes and other shots
+8010B9F4,bullet_fire,solid,creates a bullet along the flight direction
+8010BCC4,shots_remove_all,solid,sends the delete message to every shot
+8010BD84,bullet_update,solid,flies until range ends or shows the hit smoke
+8010BF3C,missile_fire,solid,launches the carried missile and picks a target ahead
+8010C288,missile_update,solid,turns towards its target and ends in smoke
+8010C9DC,radar_init,solid,sprite 56/28 in the middle of the screen
+8010CA6C,radar_update,solid,plane icons by position with size by height
+8010CD88,start_fade_update,solid,fades in and starts the engine sounds
+8010CE5C,finish_update,solid,clears shots then shows the winner
+8010CFF8,winner_find,solid,last plane left or most hearts
+8010D1D8,winner_view_grow,solid,moves the screen dividers to the corner of the winner
+8010D6D4,missile_alert_mark_update,solid,sprite 56/39 above the plane when a missile picks it as target
+8010D994,missile_alert_icon_update,solid,sprite 56/40 at a fixed place while missiles follow
+8010DB20,scene_leave,solid,scene_return with 1

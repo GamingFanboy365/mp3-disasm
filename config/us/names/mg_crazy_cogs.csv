@@ -1,0 +1,60 @@
+address,name,status,note
+80105A3C,object_records_clear,solid,zeroes 70 records of 132 bytes
+80105BD0,cog_floor_height,solid,floor height by distance to the centre of the two cogs
+80105E4C,vector_to_angle,solid,quadrant tests that turn x and z into an angle
+8010611C,angle_ease_to_zero,solid,returns 6 degrees toward 0 when outside 5
+801061CC,debug_print_character,solid,prints a character label and ch=%d; nothing calls it
+80106270,floor_init,solid,background sprite 38/0 and a round collision area of radius 360
+80106418,plank_update,solid,raises or lowers a floor board for 20 frames after a hit
+801064AC,plank_init,solid,loads one of four floor board models
+8010654C,planks_create,solid,creates four floor boards
+801065F0,cog_large_update,solid,turns the rim of the main cog by the lever direction
+80106688,cog_large_init,solid,loads models 38/2 and 38/5
+80106770,cog_large_create,solid,creates the main cog
+801067AC,cog_right_update,solid,turns the second cog with the opposite speed sign
+8010683C,cog_right_init,solid,loads models 38/3 and 38/6 at the right
+80106910,cog_right_create,solid,creates the second cog
+8010694C,cog_left_update,solid,turns the third cog
+80106AB0,cog_left_create,solid,creates the third cog
+80106AEC,com_set_direction,solid,stores the lever direction and a random reaction delay
+80106B24,lever_com_push_target,solid,turns the cog so that the chosen player meets the next chomp
+80106D54,lever_com_pick_target,solid,compares angles of three players with the next chomp
+80106F54,lever_com_random,solid,random lever changes before a chomp is due
+80107078,lever_update,solid,eases the lever position by 5 and plays its sounds
+8010728C,lever_player_update,solid,solo player: stick x beyond 30 or COM drives the lever
+801074A0,lever_player_init,solid,loads the solo character and lever model 38/1
+80107778,lever_player_create,solid,creates the player of group 0
+80107884,intro_runner_init,solid,character copy placed 90 units from the centre for the opening
+80107AB8,intro_runners_create,solid,three copies with random order at 120 degree steps
+80107CA8,rotate_point,solid,rotates an x z pair around the centre
+80107D58,runner_voice_tick,solid,voice sound every 11 steps
+80107E00,intro_runner_update,solid,jump table: turn left and right then swap to the real players
+80108190,runner_knocked_update,solid,throws the player on an arc while spinning
+80108464,runner_com_input,solid,random stick and avoiding chomps near the player
+801087B8,runner_update,solid,cog rotation carries the player; input and knock state
+80108B0C,runner_init,solid,loads character and motions
+80108EE8,runners_create,solid,creates the players of group 1
+8010908C,smoke_init,solid,loads smoke model 38/8 out of view
+801091F4,smokes_create,solid,creates five smoke objects
+80109298,smoke_spawn,solid,moves the next smoke object to a hit with sound
+80109388,chomp_reset,solid,hides a chomp and picks a new start position
+801097EC,chomp_hit_check,solid,distance test against three players and knock direction
+80109A44,chomp_out_of_area,solid,limits of the random walk by chomp index
+80109B88,chomp_wander,solid,random sideways drift
+80109D24,planks_hit,solid,sets the four hit flags read by the players for rumble
+80109D44,chomp_update,solid,moves toward the floor then smoke and shadow scale
+80109F64,chomp_init,solid,model 10/98 first copy loaded and the rest cloned; angle by index
+8010A4A4,chomps_create,solid,creates ten chomps
+8010A548,com_queue_chomp,solid,adds a launched chomp to the list the lever COM reads by level
+8010A67C,chomp_launcher_update,solid,starts chomps at random intervals
+8010AA10,chomp_launcher_init,solid,clears the launch list
+8010AAA4,chomp_launcher_create,solid,creates the launcher object
+8010AAF0,giant_chomp_rise,solid,lifts chomp to 1500 then puts it above the cog
+8010ABE0,giant_chomp_update,inferred,opening chomp that crosses the view then lands with a floor hit
+8010AE08,giant_chomp_init,inferred,borrows chomp slot 4 and places it for the opening
+8010AF58,giant_chomp_create,inferred,creates that object
+8010AF94,camera_place,solid,fills eye target and zoom arrays
+8010B0F4,scene_main,solid,jump table: opening then banner timer finish and winner
+8010B46C,scene_start,solid,resets variables and creates every object
+8010B570,cameras_init,solid,one camera with scissor viewport and perspective
+8010B6E0,scene_setup,solid,heaps lights cameras and first objects

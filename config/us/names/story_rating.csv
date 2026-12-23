@@ -1,0 +1,35 @@
+address,name,status,note
+80105C30,scene_exit_watch,solid,waits for the end flag and starts the fade out
+80105CF8,scene_exit_go,solid,after the fade shuts windows down and changes scene
+80105DEC,scene_prop_place,solid,position and rotation of a model from its table row
+80105EA0,scene_props_load,solid,loads models from a table and places them
+801060D0,camera_preset_set,solid,copies target angles distance and field of view from a table row
+80106190,camera_update,solid,builds eye target and up from angles and distance
+80106754,camera_process,solid,runs camera_update each frame
+80106780,camera_path_play,solid,moves the camera along spline key points
+80106C84,controllers_init,solid,maps connected pads to the four player slots
+80106E48,player_won_check,solid,winner test per stage type; a loss sends the story to step 15
+80106FF0,rating_exists,solid,true if any saved star level is set
+80107030,rating_save,solid,copies the star levels to the saved record and saves the story
+801070D8,statue_rating_count,solid,number of star levels kept for the character
+80107140,statue_rating_save,solid,copies the star levels to the record of the character and saves
+80107204,stage_rating_process,solid,shows the star card; adds the new level; asks to save; goes to the next stage
+80107920,final_rating_process,solid,final star card with page arrows and the question to save the statue
+8010818C,final_rating_start,solid,sets the unlock flags and creates final_rating_process
+8010822C,final_rating_scene_process,solid,fades in and waits for the final star card
+8010832C,test_viewer_start,inferred,starts the shared star card viewer if a rank exists
+801083A4,test_scene_process,solid,event 3 fills the records with test values and opens the viewer
+801085E8,star_card_sprite_init,solid,sets up one sprite of the card
+801086E4,star_card_draw_stamps,solid,places the stamps of a range of stages
+80108884,star_card_draw_rank_totals,solid,counts each level of the current story and draws that many stamps
+80108AC0,star_card_draw_counts,solid,counts how often each level occurs and draws that many stamps
+80108CB8,star_card_draw_statue_counts,solid,star_card_draw_counts with the record of the character
+80108D04,star_card_draw_saved_counts,solid,star_card_draw_counts with the saved record
+80108D34,star_card_set_page,solid,title message and stamps for a page number
+80108F0C,star_card_process,solid,creates the card sprites and windows and turns the pages
+8010A370,star_level_calc,solid,sums the points of twelve stages and the final battle and returns the rank
+8010A4A4,star_card_create,solid,starts star_card_process for a kind of record
+8010A5C4,star_level_from_place,solid,Battle Royal map: level from coins and stars against the others
+8010A738,star_level_from_lead,inferred,Duel map: level from the lead over the opponent
+8010A7B0,star_level_from_result,inferred,final battle: level from a table by the stored result
+8010A7EC,star_level_calc_stage,solid,picks the rule by stage type for the player character

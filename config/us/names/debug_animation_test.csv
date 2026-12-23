@@ -1,0 +1,8 @@
+address,name,status,note
+80105B38,viewer_init,solid,loads all characters with motion 0 and shows the first
+80105C4C,viewer_update,solid,A/B change the motion number; pad changes character and model detail; prints MOTIONNO
+8010654C,characters_load,solid,loads two models for each of eight characters and links motions A3h and A4h; loads the current motion
+80106764,motion_load,solid,loads the requested motion number for all eight characters and blends the shown model to it
+80106898,camera_update,solid,C buttons and stick zoom rotate and pan the camera; Start resets it
+80106D7C,camera_reset,solid,zoom 400 centre height 64 no rotation field of view 45
+80106DF8,wait_exit,solid,fades out when the exit flag is set

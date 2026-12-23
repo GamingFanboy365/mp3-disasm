@@ -1,0 +1,50 @@
+address,name,status,note
+801059BC,scene_init,solid,
+80105B90,game_work_init,solid,one player number per group; allocates game and player work
+80105E1C,objects_create,solid,task lists for two players and the stage; background sprite system
+80105FB4,systems_update,solid,task lists; sprite slots; effects and billboards each frame
+80105FF0,stage_init,solid,clock models of directory 90; digits and effect slots
+80106534,player_init,solid,character; motions; dust billboard and hit box; adds its tasks
+80106904,camera_init_task,solid,one time view then removes itself
+80106980,count_draw,solid,two digit sprites from tens and ones
+80106AA8,start_sequence,solid,START banner; then lets players and hands run; adds COM tasks
+80106D80,result_check,solid,at 99 or when somebody was hit: FINISH and choice of the ending
+80107140,win_sequence,solid,winner banner; bgm 67 and win motion
+80107380,draw_sequence,solid,draw banner and exit
+801074CC,hands_intro_task,solid,turns the hands to the start place with ticks before the START
+80107838,hands_control_task,solid,counts passes; speed 1 plus 0.03 per pass; random reversals
+80107E88,hand_a_update,solid,adds its speed to the angle; tick sound pitch follows
+80108094,hand_b_update,solid,same for the hand that carries the players
+801082A0,rand_range_signed,inferred,random value between two limits with random sign
+80108368,player_jump_input,solid,A starts the jump task when standing
+8010847C,player_ride_hand,solid,x and z from the angle of the hand at a fixed radius
+80108678,player_turn_input,solid,stick turns the player on the spot
+801087BC,player_jump_task,solid,height with speed and gravity; jump and landing motion; dust
+80108B18,player_hit_check,solid,hit box flag: smoke; hit motion and knock off task
+80108C24,player_intro_input,solid,writes button and stick values before the START
+80108D90,winner_face_front,solid,turns to 180 degrees in ten frames
+8010908C,player_knocked_off_task,solid,flies off across the hand direction
+8010942C,player_motion_update,solid,starts the requested motion; voice for the win motion
+8010955C,player_motion_request,solid,stores the motion and its flag
+80109570,com_init,solid,reaction values by COM level; larger hit box
+801096B0,pad_clear_task,solid,zeroes the pad values of the player
+80109700,com_control,solid,random error chance grows with the count; presses A when the hand is near
+80109A00,systems_init,solid,allocates sprite; effect; billboard and task list tables
+80109A94,task_list_create,solid,slots and priority links for one object
+80109BE4,task_add,solid,prints SetFunc Error when the list is full
+80109F30,task_list_sort,solid,inserts active tasks by priority
+8010A07C,sprite_slot_create,solid,file to sprite group with attribute and speed
+8010A300,sprite_slots_update,solid,hides one-shot sprites after the last frame
+8010A3A8,effect_model_load,solid,model in one of eight slots
+8010A4A8,effect_model_start,solid,position; rotation; scale and visibility
+8010A620,effect_models_update,solid,hides finished ones
+8010A788,billboard_load,solid,sprite file as a model in one of two slots
+8010A90C,billboard_show_at,solid,fixed position; not called
+8010A9B0,billboard_show_follow,solid,follows given pointers or its own values
+8010ABCC,billboards_update,solid,position from the pointers; faces the camera; ends after the last frame
+8010D2FC,hit_boxes_init,solid,two boxes of 160 bytes
+8010D34C,hit_box_create,solid,corner points of a model with target list
+8010D49C,hit_box_add_target,solid,position pointers of a model
+8010D568,hit_box_set_points,solid,replaces the four points and the height
+8010D5DC,hit_boxes_update,solid,rotates the points; point in area test for every target
+8010D938,point_in_triangle_2d,inferred,cross products on x and z of an area

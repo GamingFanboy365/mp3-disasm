@@ -1,0 +1,204 @@
+address,name,status,note
+801059D0,ice_crack_picture_create,solid,allocates the crack picture record at a screen position and starts its process
+80105A64,ice_crack_picture_process,solid,loads the crack sprite 11/74 and uncovers it in a growing circle
+80105DB8,ice_crack_picture_delete,solid,restores the pixel pointer and frees the sprite and process
+80105E20,ice_crack_picture_set_position,solid,stores a new position and moves the sprite; no caller
+80105E80,star_host_space,solid,space beside the current star space where the star host stands
+80105EA8,star_order_shuffle,solid,60 random swaps of the eight star slots then stores the order
+80105FB0,star_advance,solid,next star slot; reshuffles after eight and avoids repeating the last one
+8010603C,star_space_place,solid,sets the space type of the current star slot and its game flags
+801060E0,star_space_check,solid,tells whether a space is the current star space
+80106154,star_reveal_process,solid,a new star spins in and settles above its space
+80106544,star_host_shift_back,inferred,eases the host model property at 34 to a stop at the start of the reveal
+801065D0,star_reveal_main,solid,scene that shows where the star is: host talks 5Exx; camera pans; star appears
+8010698C,star_get_process,solid,the star model spins; shrinks and flies to the player
+80106EEC,star_get,solid,runs star_get_process with the display locked and waits
+80106F60,view_map,solid,lets the current player look round the board; blocks other drawing
+80106FE8,view_map_from_menu,solid,same without the extra lock; used by shops and target menus
+80107044,junction_ui_open,solid,waits for the camera then creates five button hint icons
+80107114,junction_ui_close,solid,frees the five icons
+80107174,shop_item_choice,solid,item menu in the shop with cursor input made up for a COM player
+80107408,shop_enter_choice,solid,yes or no menu at the shop door with COM input
+80107620,com_boo_choose_loot,solid,star if a rival has one and coins allow; else coins
+80107750,com_boo_choose_victim,solid,best ranked rival that owns the chosen loot
+801078E8,boo_choice,solid,Boo menu for loot or victim with COM input
+80107BB4,boo_loot_choice,solid,calls boo_choice for coins or star
+80107BD4,boo_victim_choice,solid,calls boo_choice for the rival
+80107BF4,scene_direct_entry,solid,scene event 0: sets the board number and restarts through the launcher scene
+80107C2C,board_new_game,solid,scene event 1: players on chain 0; stars shuffled; shared counters cleared
+80107CC4,board_setup,solid,loads the board; hooks item and Boo events; places star and all objects
+80108014,scene_start,solid,scene event 2: music 24; board_setup; binds the four space event tables
+80108098,scene_return_from_minigame,inferred,scene event 3: board_setup and start in mode 1 without music or space events
+801080C4,star_model_create,solid,star model 58 floating over star slot n; registered on the map
+801081EC,star_models_stop,solid,kills the float process of each star
+80108250,star_models_init,solid,creates a star for every slot whose flag is not set
+801082FC,boo_model_create,solid,Boo model 10 at his space
+8010841C,boo_models_init,solid,creates the single Boo model
+80108478,bank_coins_update,solid,shows one coin pile per ten coins in the bank; both banks
+80108574,bank_coin_create,solid,one of the 2 by 5 coin piles beside a bank
+801086E0,bank_coins_init,solid,creates ten coin piles then bank_coins_update
+80108748,gate_create,solid,skeleton gate n facing across its path
+801088B4,gates_init,solid,creates the two gates
+80108914,gate_open_sound_process,solid,delayed second sound of an opening gate; per board number
+80108970,gate_open,solid,plays the opening motion and its sounds
+80108A38,gate_close_process,solid,delay then plays the motion backwards with a sound
+80108AE8,gate_close_start,solid,starts gate_close_process for a gate
+80108B24,map_markers_banks_add,solid,map marker type 8 at both bank spaces 113 and 111
+80108BA4,map_markers_shops_add,solid,map marker type 9 at both shop spaces 115 and 110
+80108C1C,next_space_if_from,solid,if the previous space is the first argument sets the next chain and slot
+80108CA4,space_107_route_leave,solid,sets the next space to chain 1 slot 6
+80108CC8,space_0_route,solid,sets the previous space to chain 1 slot 6
+80108D28,space_108_junction,solid,fork at space 108: calls junction_choice with its tables
+80108D60,space_122_junction,solid,fork at space 122: calls junction_choice with its tables
+80108D98,space_130_junction,solid,fork at space 130: calls junction_choice with its tables
+80108DD0,space_141_junction,solid,fork at space 141: calls junction_choice with its tables
+80108E80,space_125_junction,solid,fork at space 125 with up to four arrows: own arrow and COM code
+80109390,space_144_junction,solid,fork at space 144: calls junction_choice with its tables
+801093C8,space_145_junction,solid,fork at space 145: calls junction_choice with its tables
+80109400,space_22_reverse_junction,solid,fork at space 22 for reverse movement: calls junction_choice
+80109430,space_22_reverse_event,solid,only a player moving in reverse gets the fork at space 22
+80109474,space_1_reverse_junction,solid,fork at space 1 for reverse movement: calls junction_choice
+801094A4,space_1_reverse_event,solid,only a player moving in reverse gets the fork at space 1
+801094E8,space_93_reverse_junction,solid,fork at space 93 for reverse movement: calls junction_choice
+80109518,space_93_reverse_event,solid,only a player moving in reverse gets the fork at space 93
+8010955C,space_83_reverse_junction,solid,fork at space 83 for reverse movement: calls junction_choice
+8010958C,space_83_reverse_event,solid,only a player moving in reverse gets the fork at space 83
+801095D0,space_12_reverse_junction,solid,fork at space 12 for reverse movement: calls junction_choice
+80109600,space_12_reverse_event,solid,only a player moving in reverse gets the fork at space 12
+80109644,space_57_reverse_junction,solid,fork at space 57 for reverse movement: calls junction_choice
+80109674,space_57_reverse_event,solid,only a player moving in reverse gets the fork at space 57
+801096B8,space_53_route,solid,sets the next space to chain 1 slot 13
+80109718,space_45_route,solid,coming from space 46 the next is chain 15 slot 10
+8010973C,space_51_route,solid,coming from space 52 the next is chain 3 slot 6
+80109760,space_52_route,solid,coming from space 51 the next is chain 15 slot 2
+80109784,space_75_route,solid,sets the next space to chain 5 slot 11
+801097E4,space_78_route,solid,coming from space 76 the next is chain 7 slot 6
+80109808,space_87_route,solid,coming from space 89 the next is chain 2 slot 7
+8010982C,space_70_route,solid,coming from space 71 the next is chain 2 slot 7
+80109850,space_74_route,solid,coming from space 124 the next is chain 10 slot 2
+80109874,space_61_route,solid,sets the next space to chain 2 slot 7
+801098D4,space_64_route,solid,coming from space 63 the next is chain 14 slot 3
+801098F8,space_20_route,solid,coming from space 21 the next is chain 5 slot 11
+8010991C,space_79_route,solid,coming from space 80 the next is chain 10 slot 11
+80109940,space_86_route,solid,coming from space 85 the next is chain 2 slot 7
+80109964,space_95_route,solid,coming from space 96 the next is chain 12 slot 4
+80109988,space_97_route,solid,coming from space 96 the next is chain 11 slot 4
+801099AC,space_35_route,solid,coming from space 36 the next is chain 12 slot 4
+801099D0,space_69_route,solid,coming from space 68 the next is chain 1 slot 8
+801099F4,space_120_end_reverse,inferred,clears the reverse movement bit of the player at space 120
+80109A28,space_120_route,solid,sets the next space to chain 16 slot 1
+80109A6C,space_8_route,solid,coming from space 9 the next is chain 15 slot 10
+80109A90,space_38_route,solid,coming from space 39 the next is chain 14 slot 3
+80109AB4,space_31_route,solid,coming from space 32 the next is chain 10 slot 11
+80109AD8,gate_event,solid,Skeleton Key gate: asks to use the key; opens gate or turns the player away
+80109E84,space_23_reverse_junction,solid,fork at space 23 for reverse movement: calls junction_choice
+80109EB4,space_23_reverse_event,solid,only a player moving in reverse gets the fork at space 23
+80109EF8,bank_exit_route,solid,after the bank at space 23 a reversed player gets the fork there
+80109F54,star_space_exit_route,solid,sets the next space after stopping at star spaces 77 and 94 by the previous space
+8010A068,space_146_reverse_junction,solid,fork at space 146 for reverse movement: calls junction_choice
+8010A098,boo_exit_route,solid,after the Boo event at space 146: fork for a reversed player else fixed next space
+8010A134,message_choice,solid,answers the open message window; COM by random; fixed answer or AI table
+8010A3B8,message_choose_for_player,solid,shows a message to a given player and returns after input
+8010A474,item_icon_hide_process,solid,hides the item in use every frame while the map is viewed
+8010A4B4,star_event,solid,star space: 20 coins for a star with every refusal message
+8010A860,bank_event,solid,Koopa Bank: deposit; payout or Koopa Kard
+8010B394,shop_stock_find,solid,index of an item in the seven slot stock list
+8010B41C,shop_stock_count,solid,first empty slot of the stock list
+8010B484,item_bought_bounce_process,solid,squash and stretch of the item sprite with rumble
+8010B65C,shop_event,solid,Toad or Baby Bowser item shop; owner by turn or by phone call
+8010C914,model_fade_in,solid,raises alpha of model and shadow
+8010C9B4,model_fade_out,solid,lowers alpha of model and shadow then hides them
+8010CA54,boo_steal_star,solid,Boo sprite flies to the victim panel and takes a star; Boo Repellent blocks
+8010CE9C,boo_repelled_close_process,inferred,closes the message window when the repellent is used
+8010CEC0,boo_steal_coins,solid,Boo over the victim panel; button presses reduce the coins taken
+8010DCEC,coin_float_process,solid,coin clone rises 35 units while spinning
+8010DE40,coin_float_start,solid,starts coin_float_process from a model
+8010DE7C,boo_event,solid,Boo space or Boo Bell: loot and rival menus then the theft; messages 62xx
+8010F050,gate_0_close_event,solid,space 109 event: closes gate 0
+8010F06C,gate_1_close_event,solid,space 147 event: closes gate 1
+8010F088,trail_puff_create,solid,puff or sparkle model with velocity; growth and fade speed
+8010F1E4,trail_puff_update,solid,moves; grows and fades the puff then deletes it
+8010F2FC,magic_lamp_use,solid,lamp flies in; player is moved next to the star space and view fades
+8010F6C4,magic_lamp_arrive,solid,runs the event of the star host space after the lamp warp
+8010F730,warp_block_use,solid,Warp Block item: random player dice block; stores the warp target
+8010F8F0,item_carry_process,solid,hand sprite and item icon move together between two points
+8010FB54,item_carry_start,solid,creates item_carry_process with start; end; frames and hand sprite
+8010FC24,item_eat_anim,solid,hand lifts the item to the player; it shrinks and the player cheers
+8010FE54,item_use_anim,solid,hand carries the item off while both fade
+80110024,item_steal_anim,solid,hand carries the stolen item into a slot of the thief
+80110194,item_shake_anim,solid,hand carries the item; icon swings with a sound for bell and glove
+801104E0,item_phone_anim,solid,hand brings out the phone item and fades
+801106A4,item_icon_fly,solid,moves one item icon in n frames with optional grow or shrink
+8011093C,bowser_suit_wear,solid,smoke swirl; player model swapped for the suit; message 3A14
+80110BC8,bowser_suit_remove,solid,swirl again and the normal model returns
+80110E08,phone_ring_process,solid,one ring mark 19/440 flying off the phone icon
+80111018,cellular_shopper_use,solid,calls Toad or Baby Bowser: menu 3A01 then shop_event
+801112D8,bowser_phone_use,solid,menu 3A0A picks who Bowser visits
+80111678,lucky_lamp_use,solid,Mushroom Jeanie: messages 3A2F and 3A30; moves the star
+80112074,skeleton_key_discard,solid,the key talks when used as an item: messages 4100 to 4102
+801125BC,repellent_puff_process,solid,one growing puff at the spray can
+801127D8,boo_repellent_process,solid,spray can sprite slides in and sprays; item removed
+80112BCC,item_icon_fade,solid,fades the icon of the item in use in 64 frames
+80112C88,kard_coin_float_process,solid,coin clone rising from the Koopa Kard
+80112DDC,kard_coin_float_start,solid,starts kard_coin_float_process
+80112E18,kard_spin_process,solid,spins the card then shrinks it and removes the item
+80112FA8,koopa_kard_use,solid,card appears and all bank coins go to the player
+80113364,item_target_choice,solid,rival menu that refuses invalid rows; COM uses a stored target
+801135FC,item_icons_fade_out_process,solid,fades the three item icons of one player
+80113708,item_icons_fade_in_process,solid,places and fades in the items of the current player beside the rival
+801138E4,plunder_or_barter_use,inferred,chest item: picks a rival and flies icons both ways; item 16 needs different handling
+80114590,hit_effect_process,solid,plays a model motion once at another model then frees it
+80114650,game_guy_card_process,inferred,model 67 spins up; follows the chosen player and drops on them
+80114B80,lucky_charm_use,solid,Game Guy item: target menu; warning and result messages 2F03 and 2F04
+8011548C,sprite_move_to,solid,moves a sprite to a point in n frames
+801155C4,watch_number_process,inferred,fades in one of four Wacky Watch sprites
+80115734,watch_color_process,solid,cycles the sprite colour through a table
+801158FC,watch_swirl_process,solid,swirl model grows in stages driven by a shared state
+80115B80,wacky_watch_use,solid,Wacky Watch: sets five turns left; message 3A23
+80116484,junction_choice,solid,arrows at a fork; COM by AI table; sets the next space
+8011667C,curse_icon_delete,solid,removes object and model of the player curse mark
+801166F4,curse_icons_stop,solid,deletes the four update objects
+80116758,curse_icon_update,solid,mark circles over the player and copies the visible flag
+80116904,curse_icon_create,solid,mushroom or curse model over one player; kind 0 to 3
+80116A04,curse_icon_start,solid,object with random angle that runs curse_icon_update
+80116AA0,curse_icons_init,solid,recreates marks from the player status bits
+80116BA0,slow_curse_end_event,solid,end of turn: clears Poison Mushroom or Bowser curse
+80116DAC,slow_curse_dice,solid,Bowser curse message 4219; marks the limited dice block
+80116F0C,rumble_stop_process,solid,stops a rumble loop after 60 frames
+80116F5C,poison_mushroom_use,solid,rival menu; limits the dice; messages 3A06 to 3A09
+801174D4,reverse_curse_end_event,solid,end of turn: clears Reverse Mushroom or Bowser curse
+801176A4,reverse_curse_dice,solid,Reverse Curse message 421C then a new dice block
+801177DC,reverse_mushroom_use,solid,rival menu; sets the reverse bit; messages 3A02 and 3A05
+80117C60,plunder_chest_use,solid,takes an item of a rival; message 3A0D
+80118308,ice_slip,solid,player walks onto the ice; may slip and fall: message 0300
+80118A98,ice_slip_pass_event,solid,spaces 90; 71 and 62: slip check on the way
+80118AE8,ice_slip_leave_event,solid,same spaces: slip check in the other direction
+80118B7C,snowman_sleep_process,solid,sleeping Snowman 45 and the breath model 47
+80118D6C,snowman_wake,solid,replaces model 45 by the awake model 46
+80118E2C,snowman_sleep,solid,replaces model 46 by the sleeping model 45
+80118EEC,snowball_player_process,solid,player in the path: jumps on time or is hit
+80119924,snowball_path_count,solid,counts and marks the players on one path
+80119A20,snowball_paths_count,solid,sum over the two parts of a path
+80119A60,snowball_speed_set,solid,random or given speed out of three
+80119B3C,snowball_roll_process,solid,moves the ball to a target while it speeds up
+80119C54,snowball_roll_start,solid,creates snowball_roll_process
+80119D08,action_time_ui_process,solid,ACTION TIME banner; READY and GOOD and MISS marks for each player
+8011A764,hit_effect_load,solid,loads hit model 54
+8011A794,hit_effect_clone_process,solid,clone of the hit model plays once
+8011A838,hit_effect_start,solid,creates hit_effect_clone_process
+8011A8B8,hit_effect_free,solid,frees model 54
+8011A8D8,snowball_event,solid,Snowman rolls a snowball down one of two paths; coins of those hit
+8011B9A0,snowman_event,solid,Snowman menu 0201 for 5 coins
+8011BBA4,ice_shard_process,solid,ice piece 19/357 bursts at a space
+8011BD48,ice_flee_delay,solid,delay before a player reacts by space
+8011BD8C,ice_flee_process,solid,player turns and jumps to the edge of the lake
+8011BF3C,ice_crack_event,solid,lake cracks when a second player stops; both flee: message 0101
+8011C470,ice_space_event,solid,looks for another player on the lake; crack or warning 0100
+8011C58C,scene_star_reveal,solid,scene event 4: board_setup then star_reveal_main
+8011C5E0,com_poison_target,solid,lowest placed rival number accepted by the AI table
+8011C68C,com_reverse_target,solid,same for the Reverse Mushroom
+8011C750,com_items_can_wait,solid,true while enough turns are left for a slot limit
+8011C7A4,com_chance_vs_thieves,inferred,raises a chance when rivals hold a Plunder Chest or Barter Box
+8011C88C,com_choose_item,solid,scores the three items by a jump table and returns the best slot
+8011CE94,com_choose_shop_item,solid,walks a wish list per character with prices and chances
+8011D1F8,com_choose_enter_shop,solid,AI table answer at the shop door

@@ -1,0 +1,22 @@
+address,name,status,note
+80105C60,init_from_result,solid,second entry: sets the scene history and goes back to overlay 112 (instructions)
+80105CD8,dinghies_menu,solid,process: choose a course (Course 1-3) and then a boat type; messages 4600 and 4603
+80106294,retry_menu,solid,process: message 4607 Want to play again
+80106568,title_slide_in,solid,mini-game name (message 47xx) in banner letters slides in
+80106710,text_strip_codes,solid,copies a string and leaves out the control bytes
+8010677C,course_name_main,solid,process: letterings Course 1-3 (4608-460A) that slide with the stick
+80106BD0,boats_main,solid,process: three boat models on a turning ring and their type names (4604-4606)
+801079B4,points_menu,solid,process: number of points in steps of 100 up to 1000; messages 4601 and 4602
+80107E5C,points_set_text,solid,four digits as insert text
+80107F0C,course_picture_main,solid,process: preview picture slides; shrinks and grows with the menu step
+80108560,arrows_set_positions,solid,stores two positions for the arrow sprites
+80108590,arrows_main,solid,process: two arrow sprites (20/18 and 20/19) with fading
+801087C0,teams_fix_groups,solid,makes valid team numbers for team mini-games when all players are in one group
+80108934,exit_check,solid,fades out on the leave flag
+801089A0,exit_wait_fade,solid,after the fade: return or push or goto
+80108A60,camera_debug_control,solid,unused: controller 2 moves the camera and prints it with osSyncPrintf
+80109020,camera_main,solid,process: eye and up vector from angles and distance
+801095F4,picture_create,solid,sprite 18/14 and three buffers for decoded pictures
+801096EC,picture_load,solid,decodes an HVQ picture of directory 23 into the next buffer
+80109820,picture_delete,solid,sprite and buffers
+801098D8,dpad_to_stick,solid,makes stick values out of the D-pad

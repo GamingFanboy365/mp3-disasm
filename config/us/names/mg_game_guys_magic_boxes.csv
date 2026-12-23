@@ -1,0 +1,47 @@
+address,name,status,note
+80105A28,scene_init,solid,
+80105AC8,view_init,solid,fills one view record and applies it
+80105B44,window_system_init,solid,
+80105B60,objects_create,solid,spotlight; round data; mask; objects and scene update
+80105CCC,rounds_init,solid,random box for three rounds; COM picks and its win count by level
+80105FB4,sprites_init,solid,background 101/0 to 101/3; odds board; coin digits; face sprite
+80106558,curtains_init,solid,two curtains 101/6 with two sparkle models 101/7
+801066F8,game_guy_init,solid,model 10/99 with shadow
+80106828,toad_init,solid,model 10/0 with five motions
+80106A2C,box_a_init,solid,chest 101/9 on board 101/8
+80106B50,bowser_init,solid,model 10/238 with five motions
+80106CB8,box_b_init,solid,clones of the first chest and board
+80106DC4,scene_update,solid,jump table with 17 steps from opening to exit
+80107020,rules_message_process,solid,messages 2c00 to 2c02 with a question
+801071B8,enter_boxes_sequence,solid,both figures sink into the boxes under two lights; lids close
+80107834,shuffle_sequence,solid,frame table: curtains; sounds and Game Guy motions
+80107A3C,choose_message_process,solid,message 2c04
+80107AE0,start_banner_update,solid,
+80107B64,choose_update,solid,stick selects a box; ten second timer; A confirms; chosen box grows
+80108294,choose_end_update,solid,boxes back to normal size; finish banner
+80108498,box_light_start,solid,light circle on the chosen box; dark mask fades in
+8010861C,box_open_sequence,solid,lids open and the figures show; win or lose sounds
+80108914,continue_message_process,solid,messages 2c05 to 2c07 with the question to go on
+80108AF8,next_round_start,solid,counts the round; doubles the coins; mask fades out
+80108C04,result_banner_update,solid,winner banner and bgm 73 or lose text and bgm 71
+80108D88,hud_update,solid,blinking lights and coin digits
+801090F0,curtains_update,solid,close and open by 12 and 9 per frame with sparkle scale
+8010935C,game_guy_update,solid,motion by state
+8010942C,toad_update,solid,motion and place; turns when asked
+80109600,box_a_update,solid,follows Toad
+80109658,bowser_update,solid,motion and place; turns when asked
+80109884,scene_end,solid,stores coins and the factor of the rounds; fades out
+80109984,scene_exit_wait,solid,
+80109A0C,camera_init,solid,
+80109AD8,view_set,solid,field of view; distance; angles and centre
+80109B10,view_apply,solid,keeps the angles in 0 to 360
+80109C98,sprite_slot_load,solid,
+80109CFC,sprite_slot_set,solid,
+80109D3C,sprite_slot_show,solid,
+80109E1C,player_info_init,solid,pad; character; COM level and coins of the first player
+8010A000,mask_init,solid,full screen sprite 101/5 with its own buffers
+8010A1B0,mask_draw_circle,solid,
+8010A388,mask_erase_circle,solid,
+8010A4CC,mask_restore,solid,puts the file data back into the sprite
+8010A6AC,choice_ask,solid,two entry question with a start entry
+8010AC18,spotlight_update,solid,

@@ -1,0 +1,24 @@
+address,name,status,note
+80105A8C,host_face_create,solid,texture animation linked to the host model
+80105B98,host_face_set,solid,shows a loaded face texture or the default for -1
+80105C68,face_texture_load,solid,loads a texture file and returns the texture id
+80105CB0,ranking_create,solid,sprites 1st to 4th; names; star and coin digits; RESULTS title
+80106924,ranking_delete,solid,deletes the ranking sprite sets
+801069A4,ranking_hide,solid,sets the hidden bit on the ranking sprites
+80106A9C,ranking_show,solid,clears the hidden bit on the ranking sprites
+80106B94,stat_best_players,solid,bit per player who has the highest value of one of 13 statistics
+801074B4,stats_columns_draw,solid,shows four of 13 statistic columns; crowns and digits for each player
+80107964,stats_table_create,solid,board name; column icons; crowns; digits and the host with a message window
+80108548,stats_table_delete,solid,deletes the sprite sets and the background
+801085F8,stats_table_hide,solid,hides sprites; the host and the window
+8010879C,stats_table_show,solid,shows sprites; the host and the window; hides an arrow at either end
+80108958,stat_describe,solid,message and host face for the selected statistic
+80108A48,ranking_row_drop_process,solid,a ranking row falls in from the top and bounces; effect 178
+80108C70,title_drop_process,solid,the RESULTS title falls in and bounces; effect 179
+80108E1C,scene_main_process,solid,drops the rows; START toggles ranking and statistics; left and right scroll
+801096AC,scene_exit_update,solid,after the fade frees all systems and returns to the previous scene
+801096F0,scene_end_update,solid,hands over to scene_exit_update when the end flag is set
+80109714,systems_init,solid,actors; motion queue; sprite sets
+80109740,systems_shutdown,solid,reverse of systems_init
+8010976C,scene_camera_init,solid,two cameras and white light
+8010979C,scene_camera_free,solid,empty here; called at the scene exit

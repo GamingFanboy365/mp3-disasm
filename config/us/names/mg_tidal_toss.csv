@@ -1,0 +1,28 @@
+address,name,status,note
+80105B04,camera_init,solid,view and target plus the matrices for both projections
+80105C00,matrix_rotate_translation,solid,multiplies a vector by the 3x3 part
+80105C80,matrix_invert,solid,cofactors divided by the determinant then the translation
+80105E70,world_to_screen,solid,view matrix then divide by depth
+80105F40,screen_to_world,solid,inverse matrix at a given depth
+8010600C,stage_create,solid,creates the three collision objects
+80106104,stage_init,solid,sea sprite cloud sprites and the ring and stump models
+80106480,stump_floor_init,solid,round collision area of radius 345 at height 20
+80106514,sea_floor_init,solid,round collision area of radius 1380 at height -800
+801065AC,scene_main,solid,jump table: fade start timer winner and return
+80106D24,waves_draw,solid,callback that sorts and draws the sea surface mesh with the wave rings
+80108460,wave_spawn,solid,takes a free wave slot; speed height and width by the height of the pound
+801085A4,players_create,solid,creates four players with player_init
+80108638,player_init,solid,solo player with boat 43/5 or one of three on the stump
+80108F08,character_setup_simple,inferred,allocates engine player data by hand; no caller found
+80109180,solo_update,solid,ground pound height starts a wave
+80109584,effect_play_free,solid,plays the first hidden effect model of slots 9 to 11
+8010961C,islander_update,solid,wave ring hit test throws the player back
+8010A11C,solo_com_input,solid,jump and pound sequence with random pauses by level
+8010A490,islander_com_input,solid,jumps when a wave is near with a level based chance
+8010A7E4,player_data_get,solid,returns the engine data and the local data of a player
+8010A7F8,rand16,solid,linear congruential step mixed with rand8
+8010A850,distance_xz,solid,horizontal distance of two points
+8010A8A4,angle_xz,solid,atan2 result wrapped to 0-360
+8010A90C,sprite_data_load,solid,loads a sprite file and frees the file buffer
+8010A954,sprite_group_make,solid,group of n members with one data
+8010AA1C,sprite_image_get,solid,returns image n of loaded sprite data

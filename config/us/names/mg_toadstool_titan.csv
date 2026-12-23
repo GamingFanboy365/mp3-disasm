@@ -1,0 +1,16 @@
+address,name,status,note
+80105E50,game_state_init,solid,clears state and sorts players by slot
+801060AC,scene_main,solid,jump table by scene state from start to result
+80106984,music_volume_store,solid,keeps the current music volume in state and record
+801069DC,block_init,solid,brick 55/0 with shadow 55/1 as a floor box
+80106C98,stage_init,solid,backdrop 55/12 mushroom 55/2 and block pieces
+80107360,stage_update,solid,block choice and bursting with mushroom and screen shake
+8010AD8C,backdrop_draw,solid,display list that tiles the picture into a rectangle
+8010B4D4,model_motion_time_set,solid,passes on to model_set_motion_time
+8010B510,camera_init,solid,sets one fixed view the first time
+8010B658,player_init,solid,character at a start place with motions
+8010B99C,player_1_init,solid,player_init with 0 and a corner by random bits
+8010BA80,player_2_init,solid,player_init with 1 and a corner by random bits
+8010BB64,player_3_init,solid,player_init with 2 and a corner by random bits
+8010BC48,player_4_init,solid,player_init with 3 and a corner by random bits
+8010BD2C,player_update,solid,pad or COM input then movement and contact between players

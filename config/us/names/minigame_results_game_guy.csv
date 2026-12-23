@@ -1,0 +1,47 @@
+address,name,status,note
+80105C88,results_update,solid,18-step state machine: stake times multiplier; coin rain or dark screen and hammer; scene_return
+801061C8,stage_create,solid,loads the stage model and takes camera and light from it
+80106234,quit_check,inferred,on the quit flag fades out and returns
+801062B4,background_sprite_create,solid,sprite 25/0 over the whole screen
+8010630C,camera_from_model,solid,reads eye; target and field of view from the camera data of a model
+801065D0,player_main,solid,process: player; dizzy stars (0/131); hammer (25/3) and three light beams
+80106A50,hammer_fall,solid,hammer drops on the head; stars appear; sounds
+80106B94,hammer_bounce,solid,hammer flies off to the side until it touches the floor
+80106CC8,hammer_bounce_end,solid,second small bounce; then waits again
+80106D94,player_destructor,solid,empty
+80106D9C,hammer_start,solid,start position and rotation 400 above the player
+80106EA0,hammer_has_hit,solid,flag set when the hammer reaches the head
+80106EAC,fountain_request,solid,next player update starts the particle fountain
+80106EC0,fountain_begin,solid,calls fountain_create once and returns to the normal update
+80106EEC,fountain_create,solid,four particle models with e268p01 texture and their control object
+801070EC,fountain_emit,solid,starts one free particle with random speed
+801073F4,player_face_happy,inferred,switches the face texture for the win pose
+80107448,player_face_hurt,inferred,switches the face texture when the hammer hits
+801074A0,coin_rain_main,solid,process: 40 coin effects (33/38) and 40 sparkles (0/12)
+80107888,coin_rain_update,solid,spawns falling coins; sparkle; coin sound and rumble on landing
+80107E3C,coin_rain_destructor,solid,empty
+80107E44,coin_rain_start,solid,number of coins (up to 50 shown) and spawn interval
+80108034,coin_rain_is_done,solid,flag
+80108040,darkness_main,solid,process for the dark overlay (sprite 25/1)
+80108194,darkness_update,solid,alpha rises to 255 in 30 frames
+80108258,darkness_destructor,solid,empty
+80108260,darkness_start,solid,turns the overlay on with alpha 0
+8010829C,darkness_is_done,solid,flag
+801082A8,darkness_draw,solid,display list: I texture strips over the whole screen
+80108544,darkness_show,solid,draw flag on
+80108554,darkness_hide,solid,draw flag off; no caller
+80108560,darkness_set_alpha,solid,stores the alpha
+80108570,sum_main,solid,process: digit sprites for stake x multiplier = product
+80108AEC,sum_wait_start,solid,15 frames delay; skips the counting for a product of 0
+80108BD4,sum_count_up,solid,product counts up in 28 frames with coin sound
+80109044,sum_wait_end,solid,15 frames delay then the closing
+801090AC,sum_destructor,solid,empty
+801090B4,sum_start,solid,sets the flags and shows the sprites
+801090E8,sum_is_open,solid,flag set by sum_open
+801090F4,sum_is_closed,solid,flag set by sum_close
+80109100,sum_show,solid,shows the needed digits with height 0 and starts sum_open
+801093A0,sum_hide,solid,hides all its sprites
+80109478,sum_is_counted,solid,flag set after the counting
+80109484,sum_open,solid,vertical scale grows with a sine
+80109710,sum_close,solid,vertical scale to zero then hidden
+801072A8,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants

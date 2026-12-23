@@ -1,0 +1,38 @@
+address,name,status,note
+80105BB0,scene_start,solid,creates all objects then installs scene_update
+80105C0C,scene_update,solid,jump table: fade in; banners; timer; heads pop up; compare scores; exit
+801063B4,players_create,solid,sorts the two players and creates their objects
+8010660C,player_init,solid,loads the character and its motions
+80106AA4,player_update,solid,switch on the mini-game state; score and result motions
+80106CEC,com_control,solid,chooses a raised head; walks to it and jumps; reaction by COM level
+801075F4,player_add_score,solid,stores the place of the hit and updates the counter
+80107648,player_is_high,inferred,tests height against 44.1
+801076D8,collide_players,inferred,recursive push test between the two players
+80107CD8,floor_create,solid,
+80107D38,floor_init,solid,floor size 940; loads models 86/0 to 86/2
+801080D0,get_quadrant,solid,0 to 3 by signs; 4 when within 200 of the centre
+80108160,heads_create,solid,allocates the 14 heads
+801081C0,heads_init,solid,loads Baby Bowser 86/3 and clones it
+8010831C,heads_update,solid,runs the state function of each head and the hit test
+80108454,head_check_hit,solid,player lands on the head: bounce; rumble and score
+801089CC,head_state_hidden,solid,clears the record and hides the model
+80108A0C,head_state_rise,solid,height and scale go up
+80108B84,head_state_wait,solid,shakes; patterns by the type of the head
+80108D6C,head_state_sink,solid,height and scale go down
+80108E90,head_state_squash,solid,flattened for 15 frames after a hit
+80108F9C,head_state_shrink,solid,sinks into the hole after the hit
+80109080,head_start,solid,raises a head with duration and random type
+8010919C,head_get,solid,returns one of 14 records or 0
+801091D4,heads_sort_by_distance,solid,
+80109388,head_is_target,solid,up; or waiting with enough time left
+801093D4,head_get_time_left,solid,
+8010943C,com_find_head,solid,nearest usable head outside the quadrant of the other player
+8010958C,com_find_any_head,inferred,second choice with a looser test
+801096D0,heads_all_hidden,solid,
+80109704,head_order_init,solid,random order of the heads from tables
+80109890,score_create,solid,loads the digits and box sprites for both players
+80109990,score_update,solid,counts up to the score with a small bounce
+80109BFC,score_init_player,solid,player face and number sprites at each side
+80109E98,score_set,solid,
+8010B308,lerp,solid,a + (b - a) * t
+80109EB8,camera_init,solid,same code as mg_log_jam 8010B04C with other constants

@@ -1,0 +1,58 @@
+address,name,status,note
+80105C60,main_update,solid,switch on phase; fade and return
+80105D60,exit_wait,solid,returns when the fade is over
+80105DA4,player1_init,solid,player_init with index 0
+80105DC0,player2_init,solid,player_init with index 1
+80105DDC,player3_init,solid,player_init with index 2
+80105DF8,player4_init,solid,player_init with index 3
+80105E14,player_init,solid,character model; motions; place on the platform
+8010651C,player_update,solid,runs the callback; result pose
+80106664,com_plan_answer,solid,delay and answer by level and message length
+801069F8,com_press,solid,delayed A press then an answer button
+80106B5C,stage_init,solid,loads the stage models
+80106E98,sign_drop_process,solid,sign falls in and settles
+80107114,sign_pulse_create,solid,object that scales the sign
+80107168,sign_pulse_update,solid,sine scale of the sign
+8010720C,platforms_create,solid,four platforms with number bands
+8010747C,platform_update,solid,rises 4.7 a frame to its target
+80107558,platform_raise,solid,sets a higher target after a right answer
+80107584,crushers_create,inferred,one block above each player
+80107774,crusher_update,solid,falls; squashes the player and returns
+80107C18,crusher_drop,solid,starts the fall over one player
+80107C50,crusher_activate,inferred,sets a state read by the update
+80107C74,crushers_vanish,inferred,burst models after a 15 frame timer
+80107D70,impact_effect_create,solid,hidden effect model
+80107DE0,impact_effect_update,solid,hides the model after its motion
+80107E90,impact_effect_show,solid,places and restarts the model
+80107F28,head_effect_create,solid,star ring model above a player
+80107FCC,head_effect_show,solid,places it above a player and counts users
+8010811C,head_effect_hide,solid,hides it when the use count is zero
+80108178,score_marks_create,solid,mark sprites per player
+80108494,score_marks_update,solid,scales a new mark in
+801085F4,score_mark_add,solid,starts the next mark of a player
+80108688,host_create,solid,Toad on a cloud
+801087F8,host_update,solid,floats and changes motion by flags
+801089A4,host_set_flags,solid,stores the motion flags
+801089D0,is_near,solid,distance under 150
+80108B74,bubble_create,solid,object over the player who answers
+80108D10,com_process,solid,plans and presses for the COM players
+80108E20,bubble_update,solid,follows the answering player
+80109018,answer_process,solid,reads A B or Z from the player who buzzed
+80109414,questions_select,solid,picks the questions without repeats
+801096C0,question_is_allowed,solid,some questions need saved records
+8010A010,question_prepare_text,solid,sets the inserts of one question
+8010A184,question_find_answer,inferred,works out the right answer from saved data
+8010AB44,question_make_choices,solid,right answer and wrong ones in random order
+8010AEDC,choice_random_character,solid,wrong character not yet used
+8010AFAC,choice_random_number,solid,wrong number not yet used
+8010B0CC,quiz_process,solid,asks; waits; judges and repeats
+8010B900,buzz_process,solid,process form of the first press test; no reference found
+8010BA64,buzz_update,solid,first A press; random on a tie
+8010BB74,question_window_create,solid,text window for the question
+8010BD1C,choices_window_create,solid,A B Z sprites and text window
+8010C2F0,timer_process,solid,counts down the answer time
+8010C4C0,player_is_on_platform,solid,compares heights
+8010C504,endless_text_create,solid,debug text object; no reference found
+8010C558,endless_text_update,solid,debug text ENDLESS
+8010C5B8,window_pause_update,solid,hides windows when paused
+8010C624,dbg_motion_error,solid,prints MOTION ERROR! WINNER; no reference found

@@ -1,0 +1,113 @@
+address,name,status,note
+80105A58,direction_hints_create,solid,waits for the view then shows four button hints
+80105B10,direction_hints_delete,solid,removes the four button hints
+80105B64,scene_direct_entry,solid,scene event 0: board number 0 and restart through the launcher scene
+80105B9C,scene_new_game,solid,scene event 1: start spaces 28 and 27 for the players; counters reset
+80105C64,vec_direction_offset,solid,direction between two points turned by 15 degrees
+80105CC0,miss_text_process,solid,sprite MISS 19/492 bounces over a position with sound 202
+80105EB0,miss_text_start,solid,starts miss_text_process at a model position
+80105F20,attack_dodge_process,solid,target steps aside at the right time and MISS appears; then walks back
+801060D0,attack_dodge_start,solid,starts attack_dodge_process with a delay
+8010615C,attack_get_target_pos,solid,point before the target player or his partner
+80106240,attack_camera_on,solid,points the board camera at the shared target vector of an attack
+80106260,attack_camera_follow,solid,view moves with the attack by speed; to the partner or the player
+801062C0,attack_camera_follow_frames,solid,as attack_camera_follow with a number of frames
+80106308,view_shake_process,solid,random view offsets that get smaller
+8010645C,view_shake_start,solid,starts view_shake_process with size and step
+801064C8,bobomb_flat_swap,inferred,swaps a Bob-omb partner with the flat model 10/194 and back
+80106740,effect_model_prepare,solid,creates a hidden effect model with drawing layer set
+801067D4,effect_model_play,solid,shows the effect model at a position and plays it once
+80106828,koopa_attack,solid,partner 0 in the attack table
+80107188,goomba_attack,solid,partner 1 in the attack table
+801079B8,toad_attack,solid,partner 2 in the attack table
+80107EBC,bobomb_attack,solid,partner 3 in the attack table
+801084A4,whomp_attack,solid,partner 5 in the attack table; only plays its motion
+80108550,thwomp_attack,solid,partner 9 in the attack table; shakes the view
+80109404,boo_rear_attack,inferred,Boo grows and fades on the way; chosen by flag 16 in boo_attack
+80109888,boo_attack,solid,partner 4 in both attack tables
+8010A210,blizzard_attack,solid,partner 10 in the attack table
+8010AAB0,baby_bowser_grow,solid,flash; Baby Bowser is replaced by Bowser 10/46
+8010AD48,baby_bowser_shrink,solid,flash; Bowser becomes Baby Bowser again
+8010AFB4,bowser_fire_create,solid,16 flame billboards 11/71
+8010B130,bowser_fire_update,solid,moves and grows the flames; emits while switched on
+8010B480,bowser_fire_is_active,solid,looks for a flame that is still alive
+8010B4C0,bowser_fire_delete,solid,frees the flames
+8010B528,bowser_fire_on,solid,sets the emit flag
+8010B53C,bowser_fire_off,solid,clears the emit flag
+8010B54C,baby_bowser_attack,solid,partner 11 in the attack table; grows and spits fire
+8010BCD4,chain_chomp_attack,solid,partner 8 in the attack table
+8010CE68,snifit_attack,solid,partner 6 in the attack table
+8010D424,piranha_plant_attack,solid,partner 7 in the attack table
+8010D95C,attack_tables_set,solid,passes the front and back attack tables to the engine
+8010D9F4,scene_objects_init,solid,loads board 24; colours owned spaces; creates the board models
+8010DA84,scene_start,solid,scene event 2: music; space events; happening event and start
+8010DB00,scene_return,solid,scene event 3: back from a mini-game
+8010DB2C,windup_host_key_process,solid,turns the part neji of model 10/283 all the time
+8010DC04,windup_host_set_counter,solid,turns the part bell to the remaining visits
+8010DCA8,windup_host_create,solid,model 10/283 at space 29
+8010DD3C,blue_machine_create,solid,star machine 19/321 beside the start of player 1
+8010DDEC,blue_machine_shake_process,solid,rocks the machine with falling strength
+8010DF68,blue_machine_shake_start,solid,starts the rocking away from the player
+8010E008,blue_machine_shake_stop,solid,lets the rocking fade and resets the matrix
+8010E1B4,blue_machine_eject_process,solid,plays the motion and squashes on a cosine
+8010E2CC,blue_machine_eject_start,solid,starts blue_machine_eject_process
+8010E2F8,blue_machine_reset,solid,plays the motion backwards
+8010E348,red_machine_create,solid,star machine 19/322 beside the start of player 2
+8010E3F8,red_machine_shake_process,solid,rocks the machine with falling strength
+8010E574,red_machine_shake_start,solid,starts the rocking away from the player
+8010E614,red_machine_shake_stop,solid,lets the rocking fade and resets the matrix
+8010E7C0,red_machine_eject_process,solid,plays the motion and squashes on a cosine
+8010E8D8,red_machine_eject_start,solid,starts red_machine_eject_process
+8010E904,red_machine_reset,solid,plays the motion backwards
+8010E954,gate_guy_create,solid,hand model 19/329 at one of two gates
+8010EA74,gate_guys_init,solid,creates both gate guys
+8010EAD4,gate_guy_open,solid,plays the opening motion with sound 1C4 once
+8010EB44,gate_guy_close,solid,plays the motion backwards
+8010EB88,com_front_chance,inferred,chance to put the new partner in front from the opponent position
+8010EC78,com_front_chance_current,inferred,table value by the present front partner
+8010ED20,com_front_chance_new,inferred,table value by the new partner
+8010EDA0,com_choose_partner,solid,wanted partner by CPU level; character and random numbers
+8010EFBC,roulette_window_flash_process,solid,window colour pulses on two sines
+8010F12C,partner_roulette_process,solid,window drops in; pictures of partners pass; stops on one
+8010F99C,partner_roulette_run,solid,player hits the machine; message 1F07 in the lucky case; returns the partner
+80110068,start_space_event,solid,messages 1F00 to 1F06: 10 coins and a new partner in front or behind
+80110B7C,blue_start_event,solid,space 28: start_space_event for player 1
+80110BD8,red_start_event,solid,space 27: start_space_event for player 2
+80110C3C,turn_start_event,solid,debug partner menu in Japanese; Snifit finds coins; partner salary
+80111DFC,windup_host_event,solid,space 30: counter goes down; bonus mini-game at zero: message 1F30
+801123E8,happening_restore_hearts,solid,first in the happening table; hearts back to 5
+801124D8,happening_switch_places,solid,warps the two players: message 1F21
+80112514,happening_lose_coins,solid,takes up to 10 coins
+80112590,happening_get_coins,solid,gives 10 coins
+801125CC,happening_return_to_start,solid,player goes back to the start space: message 1F24
+8011264C,happening_get_spaces,solid,all spaces of the opponent change owner: message 1F2B
+801129C8,happening_power_up,solid,partners_power_double with light columns
+80112BB4,happening_power_down,solid,partners_power_restore with light columns
+80112DA0,happening_switch_partners,solid,front and back partner change places: message 1F2C
+801135D8,happening_clear_spaces,solid,nobody owns a space any more: message 1F2D
+801138D0,happening_get_20_coins,solid,gives 20 coins
+8011390C,happening_event,solid,banner HAPPENING 19/259; roulette; runs one of eleven events
+80113CAC,com_gate_34_red,inferred,condition in the COM table for the gate at 34 when player 2 decides
+801147FC,com_gate_34_blue,inferred,condition in the COM table for the gate at 34 when player 1 decides
+80115850,com_gate_34_threat,inferred,compares the opponent attack with the own hearts at the gate at 34
+801159F8,com_gate_33_blue,inferred,condition in the COM table for the gate at 33 when player 1 decides
+80116484,com_gate_33_red,inferred,condition in the COM table for the gate at 33 when player 2 decides
+80117480,com_gate_33_threat,inferred,compares the opponent attack with the own hearts at the gate at 33
+80117624,space_34_gate_event,solid,message 2100: pays 5 coins to pass the gate guy at 34
+801179AC,space_33_gate_event,solid,message 2100: pays 5 coins to pass the gate guy at 33
+80117D3C,space_13_route,solid,coming back over the next space the way goes to space 33
+80117DDC,space_1_route,solid,coming back over the next space the way goes to space 34
+80117E7C,space_19_gate_open,solid,opens the gate when the next space is 34
+80117ED8,space_19_route,solid,closes the gate and sets the next space; error text route 3 start
+80117FFC,space_15_gate_open,solid,opens the gate when the next space is 33
+80118058,space_15_route,solid,closes the gate and sets the next space; error text route 3 end
+80118178,space_26_route,solid,sets the previous space by the walking direction
+801181C4,space_2_route,solid,previous space is 34 at the first step in reverse
+80118210,space_12_route,solid,sets the previous space by the walking direction
+8011825C,space_14_route,solid,previous space is 33 at the first step in reverse
+801182A8,space_16_route,solid,previous space is 33 when not in reverse
+801182E4,space_18_route,solid,sets the previous space when not in reverse
+80118320,return_get_previous_space,inferred,empty here; called with two values of -1 before the return to start
+80118328,players_meet_check,inferred,compares the next space with the space of the opponent
+80118414,opponent_to_windup_host,solid,teleports the other player to space 30 for the bonus mini-game
+80118530,windup_host_leave_event,solid,direction arrows after the bonus mini-game at space 30

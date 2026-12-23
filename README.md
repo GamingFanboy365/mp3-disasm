@@ -17,7 +17,7 @@ in this repository; the tools produce all of it from your ROM.
 |---|---|---|---|---|
 | **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
 | **Code disassembled** | `███████████████████░` 99.36%<br>5,223,300 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,856 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,320 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,188 / 5,259,632 bytes |
-| **Functions named** | `█░░░░░░░░░░░░░░░░░░░` 9.02%<br>1,060 / 11,748 | `█░░░░░░░░░░░░░░░░░░░` 8.88%<br>1,044 / 11,753 | `█░░░░░░░░░░░░░░░░░░░` 8.69%<br>1,013 / 11,654 | `█░░░░░░░░░░░░░░░░░░░` 8.97%<br>1,054 / 11,753 |
+| **Functions named** | `█████████████████░░░` 89.62%<br>10,528 / 11,748 | `████████████████░░░░` 83.78%<br>9,847 / 11,753 | `█████████████████░░░` 86.46%<br>10,076 / 11,654 | `█████████████████░░░` 89.52%<br>10,521 / 11,753 |
 | **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
 | **MainFS files decoded** | `████████████████████` 100.00%<br>4,767 / 4,767 | `████████████████████` 100.00%<br>4,777 / 4,777 | `████████████████████` 100.00%<br>4,761 / 4,761 | `████████████████████` 100.00%<br>4,767 / 4,767 |
 <!-- progress:end -->
@@ -102,10 +102,23 @@ tools/              build, extraction and analysis scripts
 asm/ assets/ build/ generated from your ROM, never committed
 ```
 
-Names are maintained in `config/us/symbol_addrs.txt`. Run
-`tools/port_symbols.py` to carry them to the other versions; it pairs functions
-by instruction stream, so do not edit the other versions' files by hand. Overlay names come from
-`config/overlays.csv`; apply them with `tools/setup.py --regen ROM`.
+## Names
+
+Names are written for the USA version and carried to the others by tools, so do
+not edit the other versions' symbol files by hand.
+
+| Edit | For | Then run |
+|---|---|---|
+| `config/us/symbol_addrs.txt` | main segment | `tools/port_symbols.py ROM_US ROM...` |
+| `config/us/names/<overlay>.csv` | functions of one overlay | `tools/name_overlays.py ROM_US ROM...` |
+| `config/overlays.csv` | overlays themselves | `tools/setup.py --regen ROM`, then `name_overlays.py` |
+
+Finish with `tools/setup.py --regen ROM` to split and verify again. The tools
+need the versions they work on to be set up first.
+
+Library functions carry their SDK names; all other names are our own
+descriptions. Names marked `inferred` rest on weaker evidence than the rest, and
+none has been checked against original source code.
 
 ## Licence
 

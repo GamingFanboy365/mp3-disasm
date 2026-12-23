@@ -1,0 +1,47 @@
+address,name,status,note
+80105AB0,background_init,solid,sprite 92/6 placed in the world 11.1 degree view
+80105BA8,button_init,solid,model 92/0 pipe with button
+80105C5C,button_update,solid,ends the press motions and lowers the button on request
+80105E78,button_press,solid,motion and click; first press spins the wheel and later one stops it
+80105F18,button_release,solid,sets the release flag
+80105F60,button_hide,solid,flag to sink with sound 4ca
+80105F94,button_rise_start,solid,flag 8 moves it up by 4 per frame to minus 200
+80105FB0,scene_exit_wait,solid,after the fade shuts down and returns
+80105FE4,scene_update,solid,phases of the game: rise; timed press; prize or Bowser; ending
+801063B0,wheel_init,solid,models 92/1; 92/2 and 92/4
+80106514,wheel_update,solid,rotation speed grows to 2.4 then follows the stop flag
+80106718,wheel_spin_start,solid,sets flags 1 and 2
+80106734,wheel_spin_slow,solid,sets flags 1 and 4
+80106750,wheel_flip_start,solid,starts the flip process
+8010677C,wheel_flip_process,solid,turns wheel; prizes and shutters by 180 degrees in 30 frames
+80106910,player_init,solid,finds the human player; loads character and motions
+80106D2C,player_update,solid,position and scale; returns to idle after the press
+80106EB0,player_press_button,solid,press motion and button_press
+80106F54,player_win_motion,solid,win motion with character voice
+8010701C,player_lose_motion,solid,lose motion for the Bowser result
+801070CC,prizes_init,solid,six sprites from the prize table with Bowser faces 92/7
+801075D4,prizes_update,solid,puts the six prizes on a radius of 70 around the wheel
+80107820,prize_pulse_process,solid,scale of the chosen prize for 60 frames
+801078D8,plants_init,solid,two piranha plants 10/327 beside the wheel
+80107B0C,plants_flag_motion,inferred,motion change of both plants when the lamp stops
+80107CB4,plants_lose_motion,solid,motion change for the Bowser result
+80107D50,lamps_init,solid,18 clones of lamp 92/5 every 20 degrees
+80107F4C,lamps_update,solid,runs the light around in 20 degree steps; slows down; stops and ends the phase
+80108458,lamps_intro_process,solid,opening pattern of the lamps
+801089F4,lamps_win_process,solid,eight lamps run in both directions around the wheel
+80108E80,lamp_run_start,solid,light at 340 degrees with the loop sound
+80108F04,lamp_stop_request,solid,random stop position 4 to 7 steps ahead
+8010907C,lamp_blink_process,solid,three blinks of the stopped lamp
+80109130,zoom_to_wheel_process,solid,camera and wheel scale over 30 frames
+80109388,timer_process,solid,ten second banner timer; ends when the button is pressed
+80109454,shutters_init,solid,six wedges 92/3
+801095E4,shutters_update,solid,open the wedge under the light only
+8010985C,prize_create,solid,large sprite of the won prize
+80109A18,prize_update,solid,float; turn and rumble
+80109B90,prize_float_start,solid,sets the float flag
+80109BAC,prize_sparkle_start,solid,effect 11/4 that follows the prize
+80109C1C,prize_fly_process,solid,moves from the wheel to the player in 30 frames
+80109D44,bowser_init,solid,model 10/238 with shadow at a hidden place
+80109E90,bowser_update,solid,position; shadow scale by height
+80109FAC,bowser_jump_process,solid,jumps out of the wheel over 30 frames
+8010A190,camera_init,solid,11.1 degree view at distance 2887

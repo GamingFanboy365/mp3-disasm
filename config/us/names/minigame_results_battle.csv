@@ -1,0 +1,36 @@
+address,name,status,note
+80105CAC,results_update,solid,waits; starts the flight; adds the coins to the players; returns
+80105E0C,camera_init,solid,fixed distance; angles and target
+80105E64,quit_check,inferred,on the quit flag fades out and returns
+80105F50,background_callback_create,solid,model callback behind the scene
+801060A4,pot_share_out,solid,splits the battle pot (D_800CC4E8+1B0) by rank with a table for ties; rest left over
+80106660,players_main,solid,process: four players on their mushrooms
+80106908,players_destructor,solid,empty; registered as destructor
+80106910,players_idle,solid,empty state
+80106918,players_react,solid,happy motion with voice or sad motion for no coins
+801069FC,players_wait_end,solid,waits for the motions and A or 40 frames; then ends the scene
+80106BA0,coins_main,solid,process: 40 coin effects and 40 sparkles
+80106E98,coins_destructor,solid,empty
+80106EA0,coins_clear_rumble,solid,clears the rumble flags of the four players
+80106ED0,coins_update,solid,falling coins; sound; sparkle; one rumble per player
+80107260,coins_drop,solid,starts up to n coins at a random place near a point
+80107400,goomba_main,solid,process: flying Goomba (10/165) with item and parachute model
+801075EC,goomba_destructor,solid,empty; registered as destructor
+801075F4,goomba_idle,solid,empty state
+801075FC,goomba_start,solid,next state goomba_fly
+80107610,goomba_fly,solid,flies over the players and drops their shares; a second flight for the rest
+80107B5C,goomba_set_position,solid,moves both models
+80107BDC,goomba_set_rotation,solid,turns both models
+80107C44,goomba_show,solid,shows its three models
+80107CA4,goomba_hide,solid,hides its three models
+80107D10,mushrooms_main,solid,process: mushrooms with 1st to 4th (27/1 to 27/4) by rank
+80107F94,mushrooms_destructor,solid,empty
+80107F9C,mushrooms_carry_players,solid,puts the players on the chara node of the mushroom motion
+801080A0,mushrooms_restart_motion,inferred,plays the mushroom motions from frame 0
+80108130,shares_main,solid,process: speech bubble and digit sprites (27/6 and 27/7) per player
+8010829C,shares_idle,solid,empty state
+801082A4,shares_destructor,solid,empty
+801082AC,shares_start,solid,next state shares_open
+801082C0,shares_open,solid,bubbles grow over the heads; then numbers and the reactions
+80108510,shares_set_number,solid,coins of one player in one to three digits
+80108858,shares_hide,solid,hides the sprites of one player; no caller

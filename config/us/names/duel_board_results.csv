@@ -1,0 +1,22 @@
+address,name,status,note
+80105BD0,cannon_scene_run,solid,two players enter the star cannon 19/347 one by one and are shot at the camera
+80106C4C,platforms_spin_update,solid,turns the two star platforms until told to stop at the front
+8010709C,player_flip_platform_process,solid,player runs to the place and the platform beside him flips over
+80107644,coin_numbers_show,solid,digits 19/453 over each player from the coin count
+80107A58,coin_numbers_hide,solid,deletes the pulse objects and digit sprites
+80107AF4,stamina_heart_pulse_update,solid,size of the leading heart follows a sine
+80107BC0,stamina_hearts_show,solid,heart stars 20/10 over the players with the quarters left; the larger one pulses
+80107E7C,stamina_hearts_hide,solid,frees the heart stars and their textures
+80107F3C,clouds_fall_process,solid,six clouds 19/457 fall past again and again until the stop flag
+8010856C,results_run,solid,stamina then coins compared; winner: messages 2001 to 2005
+8010A978,scene_exit_update,solid,records the winner and goes to the result table or the unlock scene
+8010AAE8,systems_init,solid,same code as in party_board_results
+8010AB1C,systems_shutdown,solid,same code as in party_board_results
+8010ABB0,scene_background_free,solid,same code as in party_board_results
+8010AC6C,firework_set_picture,solid,same instructions as in party_board_results with other constants
+8010AC74,firework_set_target,solid,same instructions as in party_board_results
+8010AC84,firework_set_start,solid,same instructions as in party_board_results
+8010AC94,firework_set_flight_time,solid,same instructions as in party_board_results
+8010AC9C,firework_set_flags,solid,same instructions as in party_board_results with other constants
+8010ACB4,firework_get_flags,solid,same instructions as in party_board_results with other constants
+8010ACBC,firework_set_hold_time,solid,same instructions as in party_board_results

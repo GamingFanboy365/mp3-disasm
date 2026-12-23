@@ -1,0 +1,21 @@
+address,name,status,note
+80105AFC,burst_particles_create,solid,same code as in party_board_opening
+80105C7C,burst_particle_emit,solid,same code as in party_board_opening
+80105DE0,burst_particles_update,solid,same code as in party_board_opening
+80105FA8,host_face_create,solid,texture animation c204n_0_DEF from 10/126 linked to the host model
+801060B4,host_face_set,solid,shows one of the loaded face textures or the default for -1
+80106184,face_texture_load,solid,loads a texture file and returns the texture id
+801061CC,players_swap,solid,same code as in party_board_opening
+80106254,players_sort_by_dice,solid,same code as in party_board_opening
+801062E8,lift_bob_update,solid,same code as in party_board_opening
+801063A4,lift_ride_process,solid,star platform 19/510 with four players lands and they vanish in light
+801068E4,host_hop,solid,host jumps while the text window is made anew lower on the screen
+80106990,turn_order_decide,solid,messages 1601 and 1602; the dice results are forced for the demo
+80106F40,board_arrival_run,solid,background 22; host with face textures; messages 1600 and 1607
+80107408,scene_main_process,solid,lift ride then arrival then sets the end flag
+80107448,scene_exit_update,solid,same role as in party_board_opening
+801074A4,scene_end_update,solid,when the end flag is set fades out and hands over to scene_exit_update
+801074E8,systems_init,solid,same code as in party_board_opening
+8010751C,systems_shutdown,solid,same code as in party_board_opening
+80107550,scene_background_init,solid,camera; white light and background 21
+80107594,scene_background_free,solid,same code as in party_board_opening

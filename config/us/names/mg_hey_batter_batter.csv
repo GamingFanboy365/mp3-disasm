@@ -1,0 +1,28 @@
+address,name,status,note
+801059BC,scene_init,solid,
+80105A4C,lights_init,solid,
+80105AB8,camera_init,solid,
+80105C44,player_find_human,solid,first player of group 0
+80105CE8,objects_create,solid,
+80105DE0,com_swing_choose,solid,COM only: random frame number for its swing
+80106048,scene_update,solid,jump table: fade; intro; START; pitch; FINISH; result; exit
+801062E0,camera_intro_move,solid,eased moves between view tables; bgm start
+80106744,pitch_sequence,solid,three second countdown then the throw and wait for the ball
+80106928,result_sequence,solid,hit or miss; camera to the panels; motions of player and Bowser
+80106C24,scene_fade_out,solid,
+80106C6C,scene_exit_wait,solid,
+80106CBC,scene_abort_check,solid,
+80106CE4,clouds_init,solid,sky sprite 93/0 and five clouds 93/3
+80106FA8,clouds_update,solid,scale waves
+801070D8,stage_init,solid,field 93/1 and home plate 93/2
+80107144,batter_init,solid,character with bat 93/5 and its motions
+80107464,batter_update,solid,motion by state; walk to the plate and practice swing
+801079D0,bowser_ball_init,solid,Bowser 10/238 with ball 93/9 and 93/4 and shadows
+80107C48,bowser_ball_update,solid,throw; flight of 30 frames; swing timing picks the panel or a miss
+80108B48,panels_init,solid,five panels 93/6 with item sprites and stars
+80108D90,prize_update,solid,hides the other panels; brings the item of the hit panel to the player
+8010951C,explosions_init,solid,smoke 11/6 and 93/8 for five panels
+80109630,explosions_update,solid,one kind at the hit panel and the other at the rest
+801098DC,camera_ease_step,solid,sine easing between two views
+80109A78,sprite_create,solid,file to sprite with attribute; priority and position
+80109B24,motion_load_checked,solid,returns an error value on failure

@@ -1,0 +1,56 @@
+address,name,status,note
+80105C98,exit_process,solid,waits for the exit request; fades and returns
+80105D50,block_put,solid,fills a grid cell and creates its sprite
+80105E88,player_get_held,solid,held buttons with the stick as D pad
+80105FCC,player_get_pressed,solid,pressed buttons; COM reads its own words
+8010604C,board_init,solid,loads sprites; clears the grids; start patterns
+80106A44,block_sprite_create,solid,sprite of one colour for a player
+80106ACC,piece_can_move,solid,tests the cell beside the upper block
+80106BB0,piece_can_move_wide,inferred,same test for the lower or second block
+80106C98,piece_move_down,solid,moves and undoes it when a cell is filled
+80106E40,crusher_move_down,solid,same for the two column wide Thwomp
+80107000,column_height,solid,first empty row of a column
+80107070,column_count_blocks,solid,counts blocks in a column
+80107108,column_count_single,solid,counts cells with state 1
+8010718C,match_contains,solid,looks a cell up in the match list
+80107224,block_remove,solid,frees the sprite; clears the cell; spawns shards
+80107400,match_collect,solid,recursive same colour search; prints BlockDelete Over
+80107880,clear_adjacent,solid,removes neighbours of one colour
+80107BB0,match_remove,solid,removes the listed cells and counts them
+80107CBC,chain_text_process,inferred,popup sprites after a match
+80108568,board_resolve,solid,finds matches; drops blocks and repeats
+801088F4,piece_lock,solid,writes the piece into the grid then resolves
+80108A50,block_count_neighbors,solid,same colour cells around one cell
+80108BB0,block_fall_destructor,solid,cleans up a falling block
+80108C80,block_fall_process,solid,one block falls to the next filled cell
+8010913C,crush_destructor,solid,frees the process data
+80109160,crush_column_process,solid,squashes the blocks of a column
+8010961C,crusher_land,solid,compares two columns; shake; rumble and crush
+801098A0,score_draw_process,solid,writes the score digits
+80109C04,block_put_and_drop,solid,block_put then a fall process
+80109D24,next_piece_process,solid,next piece; a Thwomp after ten removed
+8010A0D8,board_intro_process,inferred,sprites that move in at the start of each board
+8010A4B4,column_has_room,inferred,checks four cells above a position
+8010A588,player_lose_process,solid,board falls and the lose sprite appears
+8010A958,player_destructor,solid,ends one player's board; clears its pieces
+8010AD20,player_process,solid,whole game loop of one player with COM choice
+8010CF4C,board_fall_process,solid,offset grows until 300
+8010CFF8,shard_update,solid,thrown piece with gravity
+8010D290,shards_spawn,solid,four shards from one cell
+8010D490,cloud_process,inferred,cloud sprites that appear at random times
+8010D8E8,board_shake_process,solid,sine offset for 1080 degrees
+8010D9AC,pause_visibility_process,solid,hides next piece sprites when paused
+8010DB98,board_sway_process,solid,sine offset of the hanging boards
+8010E12C,best_score_process,inferred,digits from saved value 8 in one player mode
+8010E868,timer_draw,solid,frames to minutes; seconds and hundredths
+8010EAA0,timer_process,solid,counts down from 5400
+8010ECD8,falling_thwomp_process,inferred,Thwomp sprite falls behind at random times
+8010EEB0,players_kill_remaining,solid,ends the player processes still running
+8010EF30,main_process,solid,intro; play; result; saves the best value
+8010F570,sprite_batch_init,solid,buffers and the draw object
+8010F678,sprite_batch_add,solid,one sprite type with room for many copies
+8010F810,sprite_batch_draw,solid,builds the display list for all copies
+8010FEDC,batch_sprite_create,solid,takes a free entry; returns its handle
+8010FF78,batch_sprite_set_position,solid,by handle
+80110000,batch_sprite_free,solid,by handle
+8011006C,batch_set_offset,solid,vertical offset per player

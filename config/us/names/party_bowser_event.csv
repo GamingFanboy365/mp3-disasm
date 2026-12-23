@@ -1,0 +1,35 @@
+address,name,status,note
+80105A8C,roulette_tick,solid,sound 104 when the hand moves
+80105AD8,roulette_update,solid,states: windows slide in; hand runs over five events; A stops it; slide out
+80106968,roulette_get_result,solid,returns the chosen event; no direct caller
+80106980,roulette_is_done,inferred,returns -1 without a roulette object; no direct caller
+8010699C,roulette_clear,solid,sets all handles to -1
+80106A54,roulette_hand_delete,solid,deletes the hand sprite group and its data
+80106AB8,roulette_delete,solid,deletes windows; button hint and sprites
+80106C78,roulette_sprites_create,solid,Bowser picture 19/491; title BOWSER EVENT 19/489 and flames 19/608
+80106FC8,roulette_hand_create,solid,hand sprite 19/490
+80107090,shuffle_blocked_count,inferred,counts players on 13 listed spaces of Chilly Waters; blocks Bowser Shuffle
+80107190,roulette_create,solid,picks five different events by chance and writes them into five windows
+80107648,roulette_start,solid,sets the roulette to state 0
+80107658,coins_to_pay_get,solid,amount by event kind; game phase and rank
+801076CC,coins_gift_get,solid,gift amount by game phase and rank
+80107724,hud_show_duel_side,solid,HUD layout 24 with the player; waits 20 frames
+8010775C,hud_show_duel_side_now,solid,as hud_show_duel_side without waiting
+8010778C,coins_for_bowser_event,solid,Coins for Bowser: messages 420D and 420E; one player pays
+801078CC,coin_potluck_event,solid,Bowser's Coin Potluck: messages 4210 and 4211; everyone pays the same
+80107A9C,bowser_suit_event,solid,message 4212 Bowser Suit Giveaway
+80107DDC,bowser_phone_event,solid,message 4214 Bowser Phone Giveaway
+80108360,bowser_cast_spell,solid,flash model grows and shrinks over Bowser
+801085E4,bowser_curse_event,solid,message 4217; curse on all players
+80108664,reverse_curse_event,solid,message 421A; reverse curse on all players
+801086E4,bowser_shuffle_event,solid,message 421D; swaps the player positions
+801087F0,coins_share_process,solid,sums all coins and gives everyone a quarter
+80108A2C,bowser_revolution_event,solid,message 421F; everyone gets the same number of coins
+80108BB0,bowser_ran_away_event,solid,message 4222; Bowser shrinks away
+80108D2C,scene_main_process,solid,Bowser greets; gift for poor players or the roulette; runs the chosen event
+801091C4,scene_exit_update,solid,after the fade frees all systems and returns to the previous scene
+80109220,scene_end_update,solid,when the end flag is set fades out and hands over to scene_exit_update
+8010926C,systems_init,solid,actors; player motions; motion queue; sprite sets
+801092A0,systems_shutdown,solid,reverse of systems_init
+801092D4,scene_background_init,solid,camera and background 2
+80109320,scene_background_free,solid,closes the background

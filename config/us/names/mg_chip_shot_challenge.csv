@@ -1,0 +1,30 @@
+address,name,status,note
+80105DE0,player_get_rank,solid,counts players with more stars times 1000 plus coins
+80105EB8,intro_update,solid,opening flight over the course by phase time
+8010646C,main_update,solid,switch on phase; finds the shortest distance at the end
+80106B84,course_init,solid,loads green; hole and Lakitu models; sets main_update
+80107048,burst_create,solid,four particle models with texture e268p01
+801071A8,burst_spawn_update,solid,starts a particle on each model every fourth frame
+80107238,burst_spawn,solid,random velocity for the first free particle
+801073D4,burst_update,solid,model callback; moves particles with gravity
+80107520,shot_display_init,solid,ten arrow models; digit sprites; MISS model
+80107960,distance_show,solid,splits a number into four digit sprites
+80107BB0,hole_in_show,solid,sign and particles once the ball is in the hole
+80107E94,miss_show,solid,sign shown when the ball stops outside the green
+8010802C,result_hide,solid,hides the digits and the signs
+80108108,ball_init,solid,loads the golf ball and its shadow
+80108274,player_init,solid,models; club; motions; sets player_update
+801085C0,player1_init,solid,player_init with order entry 0
+80108638,player2_init,solid,player_init with order entry 1
+801086B4,player3_init,solid,player_init with order entry 2
+80108730,player4_init,solid,player_init with order entry 3
+801087AC,player_update,solid,seven state turn: walk in; aim; power; swing; watch
+801091E8,shot_guide_update,solid,bends ten arrows along the shot direction and power
+801094D8,ball_update,solid,flight; bounce; roll; then shows distance; hole or miss
+80109AD0,ball_collide,solid,calls the hole and ground tests
+80109B24,ball_check_hole,solid,distance to the hole; drops in or curves round the rim
+80109DE0,ball_collide_ground,solid,ground height; lands or starts to fall
+80109EF0,ball_shadow_update,solid,scales and places the shadow by height
+8010A04C,ground_height,solid,height and normal of the course mesh below a point
+8010A3DC,ball_apply_slope,solid,pushes the ball by the ground normal
+8010A454,com_update,solid,aims at the hole with a random error by COM level

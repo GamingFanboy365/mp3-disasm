@@ -1,0 +1,51 @@
+address,name,status,note
+80105C18,window_system_init,solid,
+80105C34,player_info_init,solid,
+80105DCC,objects_create,solid,
+80105F24,result_init,solid,random factor for the second chomp; names; winning choice of the COM; chance of the first
+8010612C,scene_update,solid,jump table: fade; opening; START; eating; FINISH; result; exit
+801063F0,opening_sequence,solid,spotlight; rules; choice; message; cakes appear
+80106594,rules_message_process,solid,messages 2e00 to 2e02 with a question
+8010672C,chomp_name_process,solid,blue and red window; the one of the current choice is shown
+80106918,choose_update,solid,stick or COM moves the choice; ten second timer; A confirms
+80106C0C,choice_message_process,solid,message 2e04 with the choice
+80106CB4,cakes_appear_sequence,solid,star disc appears first; then the flag that shows both cakes
+80106D48,game_guy_signal_sequence,inferred,Game Guy motion while the star disc pulses with a sound
+80106EE4,eating_sequence,solid,each 30 frames one chomp by chance eats one or two parts of its cake
+801071F8,result_motion_set,solid,win and lose motions; compares choice and winner
+801072B4,scene_end,solid,stores coins and factor; fades out
+80107418,sprites_init,solid,
+80107478,background_init,solid,102/0 with two light patterns
+80107514,odds_board_init,solid,
+80107550,odds_factor_init,solid,sprite x4 to x64 by the factors
+80107750,chomp_faces_init,solid,faces 102/4 and 102/5
+801077D4,player_icon_init,solid,
+80107894,cakes_init,solid,sprite 102/11 at projected places
+80107A8C,coins_sprites_init,solid,
+80107B50,sprites_update,solid,
+80107B8C,lights_blink_update,solid,three steps of five frames
+80107CAC,chomp_faces_update,solid,chosen face pulses
+80107F74,player_icon_update,solid,grows and shrinks at the choice
+80108218,cakes_update,solid,animation number by eaten parts; hidden at six
+80108538,coins_draw,solid,
+8010878C,player_piece_init,solid,face model by character
+80108878,player_piece_update,solid,drops from 600 next to the choice with a bounce
+80108AC4,game_guy_init,solid,
+80108CB8,game_guy_update,solid,motion by state; hops back when the star disc appears
+80108FE0,chomp_a_init,solid,model 10/217 on the left with shadow
+801092F0,chomp_a_update,solid,eating sway around x of minus 190; win and lose moves
+80109AA8,chomp_b_init,solid,clone on the right with scale 0.3
+80109DE4,chomp_b_update,solid,same as the first with x of 175
+8010A604,star_disc_init,solid,round star disc 102/13 with shadow
+8010A784,burst_init,solid,model 11/6 at the coin place
+8010A820,star_disc_update,solid,grows at the start; pulses with sound 539; ends hidden or small
+8010AA94,burst_update,solid,
+8010AAD8,crumbs_create,solid,one object per cake
+8010AB3C,crumbs_a_init,solid,model 102/14
+8010AC74,crumbs_a_update,solid,restarts the motion with random scale
+8010AD94,sprite_create,solid,file to sprite with attribute; priority and position
+8010B004,rules_ask,solid,two entry question
+8010B1F4,world_to_screen,solid,
+8010B5A8,spotlight_update,solid,
+80105AB8,camera_init,solid,same code as mg_game_guys_roulette 80105A78 with other constants
+8010C39C,mask_init,solid,same code as mg_game_guys_roulette 80109E6C with other constants

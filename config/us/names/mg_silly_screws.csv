@@ -1,0 +1,46 @@
+address,name,status,note
+801059BC,scene_init,solid,heap; objects; lights; two cameras and the game work
+80105C34,game_work_init,solid,records for two sides; six nuts each; 180 second time value 5400
+80105F18,scene_start,solid,finds the two players; creates every object; fades in
+8010619C,background_init,solid,loads models 88/0; 88/1 and 88/9
+8010640C,background_update,solid,shows only pieces near the camera and moves passed pieces ahead
+801066A4,frame_init,inferred,loads 88/12 twice at height 1300
+80106840,frame_update,solid,shows only the pieces near the camera
+801069A8,screw_init,solid,loads the screw 88/2 as six segments and the end piece 88/10
+80106B3C,screw_update,solid,shows only the pieces near the camera
+80106C90,nuts_init,solid,loads the six coloured nuts and sets their start positions
+80106EB4,nuts_object_update,solid,runs task list 2 or 3
+80106F48,player_init,solid,loads the character with the arrow 88/11 and button signs 88/13 and 88/14
+80107428,player_object_update,solid,runs the task list of the player and the motion
+80107464,camera_init_task,solid,start view of both cameras
+8010759C,camera_intro_move,solid,eased flight along the screws over 120 frames
+8010790C,camera_goal_move,solid,moves to the winner over 50 frames
+80107CC4,camera_follow_player,solid,moves on when the player is far enough ahead
+80107DC8,camera_debug,solid,TRANSLATE; ROTATE; ZOOM text and pad control; not referenced
+801083DC,timer_update,solid,shows the banner timer for the last 30 seconds; starts the time up ending
+8010864C,start_sequence,solid,START banner; music and start of the play tasks
+8010895C,finish_sequence,solid,FINISH banner; waits for the winner; fades out and exits
+80108A88,time_up_sequence,solid,hides the signs; FINISH and draw banners; exit
+80108C74,goal_check,solid,first player at the end wins; random choice when both arrive together
+80108EAC,nuts_random_start,solid,random start position of every nut from a table
+80108FEC,background_place_next,solid,next piece 800 further; four in all
+8010909C,screw_place_next,solid,next segment 450 further; six in all
+80109144,nut_update,solid,turns the nut by the player speed; moves it along the screw; released at the gap
+801094D4,arrow_update,solid,direction arrow shows which way the nut has to go
+801099AC,winner_banner_task,solid,winner banner; music and winning motion
+80109B30,player_control,solid,A and B turn the nut in opposite directions; screw sound pitch
+8010A118,player_motion_update,solid,jump table: choice of the walking; turning; jumping and idle motions
+8010A5D4,player_turn_around,solid,turns between 0 and 180 degrees in five frames
+8010A688,player_jump_to_next,solid,jumps forward 450 to the next nut or to the goal
+8010AC3C,com_control,solid,compares nut position with the gap and presses A or B; delays by COM level
+8010B18C,round_nearest,inferred,loops with steps of one and a half limit
+8010B270,task_lists_init,solid,allocates six task lists with their sizes
+8010B418,task_add,solid,stores function; id and parameters; prints SetFunc Error when full
+8010B7EC,sprite_slot_create,solid,loads a sprite file and fills a slot
+8010BA5C,sprite_slots_update,solid,ends one-shot animations
+8010BD50,obj_copy_model_transform,solid,copies position and rotation of the first model into the object
+8010B33C,task_list_init,solid,same code as mg_motor_rooter 8010DE8C with other constants
+8010B54C,task_remove,solid,same code as mg_motor_rooter 8010E084 with other constants
+8010B5B4,task_list_clear,solid,same code as mg_motor_rooter 8010E194 with other constants
+8010B668,task_list_run,solid,same code as mg_motor_rooter 8010E248 with other constants
+8010B760,task_list_sort,solid,same code as mg_cheep_cheep_chase 8010D9E8 with other constants

@@ -1,0 +1,48 @@
+address,name,status,note
+80105E90,results_update,solid,waits; walks the players in; later clears the winner's coins and returns
+80105FD4,quit_check,inferred,on the quit flag fades out and returns
+80106080,belltop_main,solid,process: character with the turn number cap (10/282) in the middle
+80106270,belltop_idle,solid,empty state
+80106278,belltop_get_hit,solid,squashed by the dice character; then throws the coins to the winner
+80106544,belltop_destructor,solid,empty
+8010654C,belltop_request_hit,solid,next state belltop_get_hit
+80106560,belltop_request_stop,solid,next state belltop_stop_throwing
+80106574,belltop_stop_throwing,solid,finishes the throwing motion and goes back to the normal one
+80106730,belltop_request_turn,inferred,next state belltop_turn_bell
+80106744,belltop_turn_bell,solid,number cap turns 60 degrees from 0 to 5; then ends the scene
+80106850,belltop_set_bell_angle,solid,sets the bell node to the turns left in the motions
+80106930,player_1_main,solid,process: left player
+80106B68,player_1_idle,solid,empty state
+80106B70,player_1_loop_winning,solid,looped motion while the coins come
+80106BD8,player_1_react_win,solid,motion; then waits for its end and goes on
+80106C3C,player_1_react_lose,solid,motion for the other result
+80106CA0,player_1_react_draw,solid,motion after a draw; then goes on
+80106D04,player_1_destructor,solid,empty
+80106D0C,player_1_walk_in,solid,walks in from the left; turns to the front; starts the next step
+80106F38,player_2_main,solid,process: right player
+80107170,player_2_idle,solid,empty state
+80107178,player_2_loop_winning,solid,looped motion while the coins come
+801071E0,player_2_react_win,solid,motion for the winner
+80107244,player_2_react_lose,solid,motion for the loser or a draw
+801072A8,player_2_walk_in,solid,walks in from the right
+801074B0,player_2_destructor,solid,empty
+801074B8,players_walk_in,solid,sets the walk state of both players
+801074DC,winner_start_loop,solid,sets the coin motion for the side that won
+8010751C,players_react,solid,voices and reaction states by winner side
+80107618,players_react_draw,solid,reaction states after a draw
+80107654,player_wait_reaction,solid,waits for the end of the motion and starts coins_give
+80107710,coins_main,solid,process: 20 coin effects (33/38) and 20 sparkles
+80107AF4,coins_idle,solid,empty state
+80107AFC,coins_destructor,solid,empty
+80107B04,coins_init_throw,solid,number of coins (up to 50) and interval
+80107C74,coins_start_throw,solid,stores the side and starts coins_throw
+80107CA4,coins_throw,solid,coins fly in an arc to the winner; sound; sparkle; rumble
+80108304,coins_request_give,solid,next state coins_give
+80108318,coins_give,solid,shows the number over the winner; adds the coins; then turns the bell
+801084B0,tumble_main,solid,process: blue dice character (10/118)
+80108818,tumble_idle,solid,empty state
+80108820,tumble_jump_in,solid,flies in on a spline and jumps on Belltop
+80108D28,tumble_destructor,solid,empty
+80108E04,tumble_request_jump,solid,next state tumble_jump_in
+80108E18,tumble_request_face,solid,next state tumble_change_face
+80108E2C,tumble_change_face,solid,other face texture animation

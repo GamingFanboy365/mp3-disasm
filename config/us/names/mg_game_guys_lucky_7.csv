@@ -1,0 +1,53 @@
+address,name,status,note
+80105A28,scene_init,solid,
+80105AC8,camera_init,solid,
+80105C08,window_system_init,solid,
+80105C24,player_info_init,solid,pad; character; COM level and coins of the first player
+80105E34,objects_create,solid,work; spotlight and all objects; sets the scene update
+80105F70,scene_update,solid,banners between the sequences and the outcome kinds
+80106248,opening_sequence,solid,spotlight; entrance; rules question; waits for the answer
+80106370,rules_message_process,solid,messages 2b00 to 2b02
+80106500,entrance_sequence,solid,player walks in and Game Guy drops from height 800
+80106854,turn_message_sequence,solid,one process with messages before each roll
+80106A0C,roll_sequence,solid,block turns until A or the timer ends; number of 1 to 6 appears
+80106CF4,count_sequence,solid,adds one step per frame group; turns; bust at 8
+80107090,game_guy_message_process,inferred,messages about the total of Game Guy
+80107270,player_choice_process,solid,asks for another roll by total; COM chance per total
+80107668,result_sequence,solid,compares both totals with 8; lucky seven has its own sound and confetti
+8010783C,game_guy_bust_sequence,solid,falls with a bounce
+80107AC4,player_bust_sequence,solid,falls with a bounce
+80107DE4,scene_end,solid,stores coins and factor; fades out
+80107EEC,scene_exit_wait,solid,
+80107F6C,totals_init,solid,clears totals; turn and outcome
+80107F98,sprites_init,solid,
+80107FD8,background_init,solid,100/0 with two light patterns
+801080E8,number_sprites_init,solid,numbers 1 to 7
+8010826C,coins_sprites_init,solid,digits and coin sign
+80108374,sprites_update,solid,
+801083A0,lights_blink_update,solid,three steps of ten frames
+80108498,numbers_scale_update,solid,the sprite of the total grows and the others shrink
+801085D4,coins_draw,solid,three digit number up to 999
+801087B4,player_init,solid,
+80108B64,player_update,solid,motions by state; steps to the block and back
+801092B0,game_guy_init,solid,model 10/99 with its motions
+80109570,game_guy_update,solid,motions by state; steps to the block and back
+80109FA4,dizzy_effect_init,inferred,model 0/131
+8010A04C,dizzy_effect_update,inferred,at the block place when asked
+8010A0DC,lines_effect_init,solid,model 11/47
+8010A19C,lines_effect_update,solid,shown at Game Guy when somebody busts
+8010A278,burst_effect_init,solid,model 11/6
+8010A3B8,dice_init,solid,dice block 100/11
+8010A458,dice_update,solid,over the roller; random rotation; hidden after the hit
+8010A8A4,rolled_number_init,solid,six number models 100/12 to 100/17
+8010AA8C,rolled_number_update,solid,rises with a scale then hides
+8010AD44,message_window_open,solid,
+8010ADB8,message_window_close,solid,
+8010ADF8,message_wait,solid,player presses A; COM sends its keys
+8010AF44,rules_ask,solid,two entry question
+8010B13C,roll_again_ask,solid,two entry question
+8010B334,confetti_init,solid,four particle models with an animated texture
+8010B498,confetti_update,solid,
+8010B528,confetti_add,solid,starts particles in random places
+8010BB88,spotlight_update,solid,same opening as the roulette
+8010B6E0,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants
+8010C97C,mask_init,solid,same code as mg_game_guys_roulette 80109E6C with other constants

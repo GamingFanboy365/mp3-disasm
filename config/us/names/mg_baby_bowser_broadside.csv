@@ -1,0 +1,98 @@
+address,name,status,note
+801059BC,scene_setup,solid,heaps lights camera and the first two objects
+80105B94,game_state_init,solid,allocates shared state player records and team records with cannon angles
+80105DE4,scene_wait_fade,solid,waits for the end signal then starts the fade out
+80105E88,camera_update,solid,wraps camera angles to 0-360 and runs task group 0
+80105F64,stage_create,solid,creates arena lava and player objects and sorts players into teams
+80106288,stage_update,solid,runs its task group then camera and effect pools
+801062C4,arena_init,solid,loads tower cannon ball shell and boss models plus collision shapes
+80106E40,arena_update,solid,runs task group 2 and copies the model transform
+80106E70,lava_init,solid,loads lava model 45/3
+80106EC4,lava_update,solid,scrolls and swells the lava with sine waves
+80107140,player_init,solid,character motions cannon and three shot records
+80107600,player_update,solid,runs the player's task group and the motion tick
+80107630,camera_place_task,solid,sets target angle and zoom once then ends
+801076AC,score_update,solid,writes tens and units of both teams and caps at 99
+80107854,timer_task,solid,counts down; at zero finish banner and winner choice
+80107A00,sound_stop_task,solid,waits 15 frames then stops all sound
+80107A80,start_task,solid,start banner then gives each player an input task
+80107C64,winner_task,solid,win and lose tasks for the two teams then the banner
+80107FE0,draw_task,solid,all four players get the lose task and the draw banner
+801081A4,exit_task,solid,fade out then scene return
+80108210,arena_spin_task,solid,turns two arena models in the last 600 frames
+80108350,boss_move_task,solid,moves the boss between random spots of a five entry table
+80108614,boss_shake_task,solid,damped tilt of the boss after a hit
+801087CC,model_anim_restart,solid,sets speed 1 and frame 0
+80108804,boss_hit,solid,stores the tilt direction of the shot and starts the shake
+80108860,cannon_com_input,solid,level dependent aim error and wait then virtual stick and button
+80109058,shot_hits_target,solid,projects a shot along the aim and tests the collision shapes
+8010913C,cannon_control,solid,turns by stick with a motor sound and fires on A
+80109434,cannon_place,solid,puts cannon and player on the ring and limits the aim
+801096E8,shots_update,solid,flight with gravity then hit test and score
+801098F8,shot_burst,solid,plays the burst effect and hides the ball
+80109970,shot_find_free,solid,first free record of three
+801099D4,shot_fire,solid,start position speed flash and rumble
+80109BD8,player_win_task,solid,turns to the front and plays the win motion
+80109D2C,player_lose_task,solid,plays the lose motion after the result shows
+80109D94,player_motion_update,solid,applies the requested motion and the follow-up motion
+80109EB0,player_motion_set,solid,stores motion and request flag
+80109EBC,player_motion_queue,solid,stores the follow-up motion
+80109ED0,pools_init,solid,allocates sprite effect picture and task group pools
+80109F64,task_group_init,solid,allocates n task records of 68 bytes and the order list
+8010A0B4,task_add,solid,first free record gets priority data and function
+8010A158,task_end,solid,clears the record and marks the group for sorting
+8010A1B0,task_end_by_id,solid,ends every task of a group with a given id
+8010A264,task_group_clear,solid,clears all records of a group
+8010A2C4,task_group_run,solid,sorts if needed then calls each task in order
+8010A3C8,task_group_sort,solid,linked list by priority
+8010A598,hud_sprite_add,solid,loads a sprite file and hides it in a pool of 14
+8010A738,hud_sprite_show,solid,position and visible flag
+8010A7CC,hud_sprite_hide,solid,hidden flag and state 1
+8010A81C,hud_sprites_update,solid,hides sprites whose animation has ended
+8010A8C4,effect_add,solid,loads a model with animation into a pool of 16
+8010A9D4,effect_add_clone,solid,same as effect_add but clones a loaded model
+8010AADC,effect_find_free,solid,hidden entry of the wanted kind
+8010AB80,effect_play,solid,transform and start delay of an entry
+8010ACF8,effects_update,solid,start delay and hiding at the end of the animation
+8010AE60,picture_add,solid,billboard model from a sprite file into a pool of 8
+8010AFF4,picture_find_free,solid,hidden entry of the wanted kind
+8010B098,picture_play,solid,shows an entry at a position with a colour
+8010B198,picture_follow,solid,shows an entry tied to three position pointers
+8010B328,picture_get,solid,pointer to entry n
+8010B360,picture_model_get,solid,model record of entry n
+8010B3B4,pictures_update,solid,follows the camera and steps the frames
+8010B54C,billboard_make_fixed,solid,display list with one image and a given alpha
+8010BCBC,billboard_make_animated,solid,display list with a changeable image
+8010C8D4,billboard_make_coloured,solid,display list with changeable image and colour
+8010D4C0,billboard_set_frame,solid,points the list at image n
+8010D590,billboard_set_frame_coloured,solid,points the list at image n and sets the colour
+8010D6C4,billboard_vertices_make,solid,cuts the image into strips that fit texture memory
+8010DAE8,colliders_init,solid,allocates 12 records of 228 bytes and sets the update
+8010DB38,collider_add,solid,shape points and transform pointers of a model
+8010DC88,collider_add_copy,solid,shares shape and transform with another record
+8010DDDC,collider_set_points,solid,replaces points and height
+8010DE70,colliders_update,solid,transforms the points and recomputes the plane
+8010E018,body_init,solid,hit list radius and model of a moving body
+8010E0B0,body_check_colliders,solid,tests one body against its list by shape type
+8010E348,body_vs_cylinder,solid,height range then flat distance
+8010E538,body_vs_sphere,solid,distance in three axes
+8010E710,body_vs_plane,solid,crossing or distance to the plane then polygon test
+8010E9FC,point_in_polygon,solid,sign of cross products along the main axis
+8010ED1C,plane_distance,solid,signed distance of a point
+8010EDC0,body_vs_floor_shape,solid,height and same side of every edge
+8010F004,cross_xz,solid,flat cross product of a point and an edge
+8010F060,lerp_step,solid,linear step with frame counter; returns 1 at the end
+8010F0D8,bezier_quadratic,solid,three weights of (1-t) and t
+8010F144,shuffle,solid,fills 0..n-1 and swaps at random
+8010F250,object_copy_model_transform,solid,wraps model angles and copies the transform
+8010F3C4,plane_from_points,solid,normal by cross product and offset
+8010F5C8,vector_to_angles,solid,pitch and yaw of two points
+8010F6F8,angles_make_near,solid,changes one of two angles so they differ by at most 180
+8010F878,mtx_identity,solid,ones on the diagonal
+8010F900,mtx_translate,solid,identity plus translation row
+8010F958,mtx_rotate_x,solid,cosine and sine in rows 1 and 2
+8010F9C0,mtx_rotate_y,solid,cosine and sine in rows 0 and 2
+8010FA28,mtx_multiply,solid,4x4 product
+8010FADC,mtx_apply_translation,inferred,translation row times the 3x3 part
+8010FB74,mtx_from_angles,solid,translation times two rotations
+8010FC2C,points_transform,solid,applies a matrix to n points

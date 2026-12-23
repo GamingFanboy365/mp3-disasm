@@ -1,0 +1,24 @@
+address,name,status,note
+80105E74,exit_wait_fade,solid,returns a scene once the fade is done
+80105EA0,camera_follow_climbers,solid,view height and depth from the highest and nearest climber
+801060D0,camera_opening,solid,starts the first boulder after 40 frames and moves the view
+80106410,scene_main,solid,jump table over the engine state; hill object callback
+80106B58,hill_init,solid,loads hill model 37/0 and scenery 37/3 as floor
+80106C8C,ramp_init,solid,loads the red ramp model 37/1 as floor
+80106DAC,climber_init,solid,loads one of the three climbing players and sets its callbacks
+8010707C,climber_hit,solid,voice sound rumble and 105 frames when a boulder hits
+80107194,climber_goal_check,solid,restores input and ends play when z passes -600
+80107298,climber_com_input,solid,saves the pad and steers around the nearest boulder
+80107924,climber_init_left,solid,first start position minus 80
+80107A20,climber_init_center,solid,second start position
+80107B0C,climber_init_right,solid,third start position plus 80
+80107C08,roller_init,solid,loads the solo player and the machine model for the character
+80108000,roller_com_input,solid,aims the angle at a climber and presses A
+801083D8,roller_update,solid,turns by stick within 60 degrees and releases a boulder with A
+80108798,roller_fall_update,solid,solo player drops to the ground after losing
+80108A08,boulder_init,solid,loads boulder 37/2 with shadow and effects and collision callbacks
+80108CFC,boulder_smoke_place,solid,puts the oldest smoke model at the boulder
+80108E5C,boulder_update,solid,states: wait then held then rolling then reset
+801093B8,boulder_accelerate,solid,adds 0.3 to the speed up to 35
+80109410,boulder_land,solid,smoke and a small random bounce
+801095A0,boulder_wall_bounce,solid,reflects the direction on the wall normal with sound and rumble

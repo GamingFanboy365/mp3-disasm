@@ -1,0 +1,29 @@
+address,name,status,note
+80106054,room_update,inferred,empty update of the room object
+8010605C,room_init,solid,loads the room 81/0 and light 81/1 plus the two screen divider sprites
+80106210,room_create,solid,
+80106250,player_result_face,inferred,relinks a texture animation of the character to a file loaded in win or lose
+80106328,player_pant_voice,solid,repeats a voice every eleventh step while running
+801063E8,player_set_motion,solid,starts a motion only when it differs from the last one; voice for motion 7
+80106510,player_human_move,solid,stick to angle and speed; moves the player
+80106718,flames_trigger,solid,drops or removes the two flames as the lap count advances
+8010683C,player_com_move,solid,COM level picks the random spread; walks round the eye
+801070CC,player_bounce_back,solid,moves to the stored target after touching the eye
+8010725C,player_burned,solid,hit by a flame: four smoke models 1/20 rise from the player then recovery
+80107804,player_collide,solid,arena radius 280; the eye; and the two flames of the section
+80107CBC,player_update,solid,states before; during and after play; counts laps by crossing 330 degrees
+80108330,player_init,solid,loads the character with four motions; smoke models and shadow
+80108AAC,players_create,solid,
+80108BBC,judge,solid,stores the results; all four become 3 when nobody finished
+80108D3C,break_ties,solid,random order for players with the same rank
+80108E8C,eye_update,solid,follows the player; bump recoil; shrinks and bursts at the end
+80109478,eye_init,solid,loads the eye 10/349; bump effect 81/2 and smoke 81/3
+80109854,eyes_create,solid,one eye for each of the four sections
+801098F8,flame_update,solid,jump table: choose place; fall; bounce; wander; shrink
+8010A0CC,flame_init,solid,loads flame 10/138 with texture animation c201n_00 and shadow 81/6
+8010A3C0,flames_create,solid,eight objects: two for each section
+8010A54C,scene_free,solid,after the fade frees the texture animation files
+8010A684,scene_update,solid,state 0 start banner; 1 timer; 2 countdown; 3 judge; 4 fade out
+8010A8EC,scene_start,solid,resets the state; creates all objects; fades in
+8010AAF8,scene_init,solid,heap; objects; lights; pause and camera setup
+8010A464,cameras_init,solid,same code as mg_pipe_cleaners 801096C0 with other constants

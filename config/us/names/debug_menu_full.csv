@@ -1,0 +1,7 @@
+address,name,status,note
+80105FC8,input_update,solid,turns buttons and stick of four pads into menu key bits with auto-repeat
+80106770,menu_init,solid,same steps as menu_init of the tidied menu with ten pages
+80106A10,list_update,solid,draws ten labels with PAGE:n/10 and MODE; handles cursor and launch
+80107DEC,launch_init,solid,only installs launch_update
+80107DFC,launch_update,solid,character join screen then pushes the chosen scene
+80108890,cursor_move_page,solid,steps the page (0 to 9) and skips empty ones

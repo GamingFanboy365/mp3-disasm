@@ -1,0 +1,129 @@
+address,name,status,note
+80105BDC,scene_flow_process,solid,song then wait for the fade then Start skips a scene already seen
+80105CCC,scene_abort_check,solid,leaves when the debug exit flag is set
+80105D4C,backdrop_motion_play,solid,plays the motion of the backdrop model with sound 216h
+80105DA0,backdrop_motion_reverse,solid,plays the same motion backwards; no caller
+80105E34,backdrop_load,solid,loads background picture 29/18 and model 1D0014h
+80105EF4,backdrop_hide,solid,hides the backdrop model and picture
+80105F28,backdrop_show,solid,shows the backdrop model and picture
+80105F5C,camera_update,solid,eye target and up into the engine camera
+80105FDC,scene_end_request,solid,sets the flow state that fades out
+80105FEC,stamp_card_show,solid,starts the card process with the stamp number
+80106028,stamp_card_process,solid,draws the card and its stamps with flash and sound
+801068C8,stamp_card_done,solid,returns the flag set at the end of the card process
+801068E4,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
+801069B8,message_window_create,solid,one text window at the bottom
+80106A20,message_open,solid,opens the text window
+80106A50,message_close,solid,closes the text window
+80106A74,message_say,solid,sets a text and waits for it
+80106AC8,message_set,solid,sets a text without waiting
+80106AF4,message_wait,solid,waits until the window has finished
+80106B30,player_is_character,solid,compares with the story character
+80106B48,obj_walk_to_vec,solid,calls the version with a turn flag and passes 1
+80106B64,obj_walk_to_vec_ex,solid,moves in n steps; the shadow stays on the ground; optional turn
+80106D98,obj_fly_to_vec,solid,calls the version with a turn flag and passes 1
+80106DB4,obj_fly_to_vec_ex,solid,moves in n steps; the shadow keeps the height of the model
+80106FC8,obj_walk_to,solid,takes x y z
+80106FF4,obj_walk_to_ex,solid,takes x y z and a turn flag
+80107024,obj_fly_to,solid,takes x y z
+80107050,obj_fly_to_ex,solid,takes x y z and a turn flag
+80107080,obj_turn_over_time,solid,rotation in n steps
+80107228,obj_turn_to,solid,takes x y z angles
+80107254,model_wait_motion_end,solid,sleeps until the motion is at its end
+801072A0,model_is_motion_end,solid,compares motion time with its length
+8010734C,obj_step_by_angle,solid,moves by angle and speed for n frames
+801074E8,obj_walk_to_slow_start,inferred,takes x y z; the step grows after the first 50 frames
+80107850,path_create,solid,key points into a spline object
+80107B54,path_get_position,solid,point on the spline at t
+801083FC,path_delete,solid,frees the spline object
+8010842C,courage_scene_init,solid,entry of sub-scene 1; starts one process per character
+801085D8,courage_obj_idle,solid,empty step used as the resting routine
+801085E0,courage_player_process,solid,loads the story character and runs its step
+80108A28,courage_player_get_stamp,solid,shows the stamp card; later leaves with the others
+80109698,courage_player_gesture,inferred,plays one motion; waits; stands again
+8010975C,courage_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
+80109790,courage_player_look_at_daisy,solid,turns the player towards Daisy once
+801097B8,courage_tumble_process,solid,loads model A0075h and runs its step
+80109B30,courage_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
+80109E70,courage_tumble_leave,solid,moves 1000 units to the right and hides
+80109F48,courage_tumble_hop,solid,12 frame hop with a sine and a new face
+8010A0A8,courage_script_beauty_dispute,solid,Daisy is offered the Beauty Stamp; a duel must decide
+8010ABC4,courage_tumble_look_at_player,solid,turns towards the player every frame
+8010ABE4,courage_rival_process,solid,loads Mario or Luigi
+8010AE14,courage_rival_lament_and_leave,inferred,two voices; then runs off
+8010AF44,courage_daisy_process,solid,loads model 90000h and runs its step
+8010B320,courage_daisy_arrive,solid,appears with the backdrop motion and walks up slowly
+8010B5DC,courage_daisy_leave,solid,walks 1000 units to the right and hides
+8010B6F8,courage_daisy_finish_motion,solid,waits for the motion then stands
+8010B77C,courage_bowser_process,solid,loads model A002Fh and runs its step
+8010B9D4,courage_bowser_knocked_away,solid,Bowser arrives; Daisy throws him into the distance
+8010C4B8,courage_koopa_a_process,solid,loads model A00EEh and runs its step
+8010C6A4,courage_koopa_a_run_in,solid,runs in then repeats one motion
+8010C85C,courage_koopa_b_process,solid,clones the model of the first helper
+8010CA04,courage_koopa_b_run_in,solid,runs in then repeats one motion
+8010CBE8,courage_star_process,solid,loads the Millennium Star model A0122h at double size
+8010CFE4,courage_star_swap_model,solid,exchanges the shown model with the second one and copies the pose
+8010D214,courage_star_swap_model_call,solid,only calls courage_star_swap_model
+8010D230,courage_star_swap_third_model,solid,same exchange with the third model
+8010D460,courage_star_swap_third_model_call,solid,only calls the function above; no caller
+8010D484,courage_star_leave,solid,moves 1000 units to the right and hides
+8010D560,courage_star_turn,solid,turns to a fixed angle
+8010D594,courage_cast_make_room,inferred,player and two others move left for 20 frames; run in the slot of the star
+8010D7D8,courage_cast_watch_bowser,inferred,the same three turn after Bowser; run in the slot of the star
+8010DADC,courage_star_turn_later,solid,waits 60 frames then turns; no caller
+8010DB30,courage_star_float_process,solid,adds a sine to its height each frame
+8010DC78,courage_stamps_process,solid,loads two stamps and a particle emitter
+8010DE84,courage_stamp_fly_to_player,solid,two spline flights with a particle trail
+8010E1A0,courage_beauty_stamp_offer,solid,second stamp flies in; waits; flies back
+8010E3F0,courage_model_face_model,solid,turns one model towards another with atan2
+8010E538,courage_tumble_look_at_daisy,solid,turns towards Daisy every frame
+8010E558,courage_script_process,solid,object that runs the script of the scene
+8010E5D0,courage_helper_process,solid,second script object for actions in parallel
+8010E648,courage_bowser_scream,solid,the scream text stays while Bowser flies off
+8010E6B4,courage_daisy_step_up,solid,faces the player; walks 15 frames forward
+8010E7B0,courage_tumble_drop,solid,lowers its height each frame to the ground value; no caller
+8010E870,courage_star_turn_back,inferred,turns to a fixed angle
+8010E8C0,courage_player_step_up,solid,faces Daisy; walks 15 frames forward; both change faces
+8010EA34,courage_tumble_notice_daisy,solid,hop; new face; turns to Daisy
+8010EBCC,courage_player_startled,inferred,new face; effect model; jumps back 10 frames
+8010EDFC,courage_daisy_startled,inferred,effect model; jumps back 10 frames
+8010F02C,courage_player_face_front,solid,turns to angle 0 and plays one motion
+8010F0B8,courage_daisy_face_front,solid,turns to angle 0 and plays one motion
+8010F14C,courage_loop_sound_start,solid,starts a repeating sound of player; rival or Daisy
+8010F240,courage_loop_sound_stop,solid,stops the slot
+8010F2BC,courage_loop_sound_process,solid,plays the sound again when the motion restarts
+8010F41C,courage_daisy_steps_fade_in,solid,raises the volume of her steps over 180 frames
+8010F4D0,love_path_create,solid,key points into a spline object
+8010F7D4,love_path_get_position,solid,point on the spline at t
+8011007C,love_path_delete,solid,frees the spline object
+801100AC,love_scene_init,solid,entry of sub-scene 0; starts one process per character
+80110200,love_obj_idle,solid,empty step used as the resting routine
+80110208,love_player_process,solid,loads the story character and runs its step
+80110620,love_player_get_stamp,solid,shows the stamp card; makes room for Bowser; leaves
+801113BC,love_player_gesture,inferred,plays one motion; waits; stands again
+80111480,love_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
+801114B4,love_player_turn_aside,inferred,turns to a second fixed angle; no caller
+801114E8,love_tumble_process,solid,loads model A0075h and runs its step
+80111820,love_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
+80111B60,love_tumble_leave,solid,waits for Bowser twice; then moves off and hides
+80111C48,love_tumble_hop,solid,12 frame hop with a sine and a new face
+80111DB8,love_rival_process,solid,loads Peach or Luigi
+80111FE8,love_rival_lament_and_leave,inferred,two voices; then runs off
+80112104,love_smoke_process,solid,sixteen billboards that grow and move from a table
+80112514,love_smoke_emit_at_bowser,solid,every third frame starts new billboards at Bowser
+8011275C,love_bowser_process,solid,loads model A002Fh and runs its step
+8011299C,love_bowser_speech,solid,demands what is owed; steps aside; calls himself an idiot
+80112F38,love_koopa_a_process,solid,loads model A00EEh and runs its step
+80113138,love_koopa_a_follow_bowser,solid,moves on the flags set by Bowser
+80113470,love_koopa_b_process,solid,clones the model of the first helper
+80113618,love_koopa_b_follow_bowser,solid,same steps for the second helper
+80113974,love_star_process,solid,loads the Millennium Star model A0122h
+80113B6C,love_star_leave,solid,waits for Bowser; then moves off and hides
+80113CF8,love_star_turn,solid,turns to a fixed angle
+80113D2C,love_star_float_process,solid,adds a sine to its height each frame
+80113E58,love_stamp_process,solid,loads the stamp object and a particle emitter
+80114018,love_stamp_fly_to_player,solid,two spline flights with a particle trail
+80114334,love_model_face_model,solid,turns one model towards another with atan2
+8011447C,love_loop_sound_start,solid,starts a repeating sound of player or rival
+80114560,love_loop_sound_stop,solid,stops the slot
+801145DC,love_loop_sound_process,solid,plays the sound again when the motion restarts

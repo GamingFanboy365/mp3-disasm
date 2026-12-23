@@ -1,0 +1,30 @@
+address,name,status,note
+80106034,border_flames_grow,solid,during the opening each flame grows in turn with a sound
+801061E8,belt_flames_shrink,solid,scales three flame and shadow models down to zero
+801062DC,scene_main,solid,jump table by game state; one player left ends the game
+801065DC,ground_init,solid,loads the plate 54/5 far below as floor
+801067A8,stage_init,solid,four belts 54/0 54/1 roller gears and three flames
+80106DA0,player_init,solid,character with motions and puff models
+80107238,player_update,solid,distance to three belt flames; burns and pushes the player up
+80107454,player_move_callback,solid,height with bounces off the belts and rising hit sounds
+80107798,player_com_input,solid,replaces the pad of COM players
+801084B4,player_1_init,solid,player_init with 0 and a random free corner
+801085D8,player_2_init,solid,player_init with 1 and a random free corner
+80108730,player_3_init,solid,player_init with 2 and a random free corner
+80108888,player_4_init,solid,player_init with 3 and a random free corner
+801089E0,flame_models_load,solid,sixteen copies of 10/138 with animations 10/140 and 10/141
+80108C64,player_puffs_update,solid,four puffs start at the position and widen by a table
+80108DE0,border_flame_init,solid,takes one flame model and a ring position
+80108FCC,border_flame_update,solid,follows its border point with a pulsing size
+80109108,border_flame_points_calc,solid,spreads points along the rectangle around the belts
+801093E8,belt_flame_steer,solid,random turning and drift of one flame between front and back
+8010980C,belt_flames_update,solid,carries flames over and around the belts by belt speed
+80109FA8,stage_update,solid,belt speeds sounds and carrying of players
+8010A548,belt_speeds_pick,solid,new random speed per belt reached in 20 frames
+8010A6A4,belts_stop,solid,brings the speeds to zero in 20 frames
+8010A754,belts_narrow,solid,width minus 10 per frame and moves the gears
+8010A9AC,belt_speeds_step,solid,adds the change to each belt speed
+8010AA2C,belt_index_at,solid,belt from x and z or -1 outside
+8010AB9C,belt_index_at_z,solid,belt from z only
+8010ACBC,belt_vertices_scale,solid,vertex x scaled by the belt width
+8010AE6C,belt_texture_scale,solid,texture coordinates scaled by new and old width

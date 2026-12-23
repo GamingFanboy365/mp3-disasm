@@ -1,0 +1,49 @@
+address,name,status,note
+80105B94,main_update,solid,switch on phase; sorts the scores at the end
+80105EC0,player_create,solid,models; motions and state for one player
+80106418,player_update,solid,flags drive steering; fall speed and screen limits
+80106788,parasol_open,solid,opening motion and sound; clears the closed flag
+8010687C,parasol_close,solid,closing motion; sets the closed flag
+8010693C,player_hit,solid,spin for 30 frames; closes the parasol; rumble
+801069E4,player_spin_update,solid,turns 30 degrees a frame until the timer ends
+80106AB4,player_steer,solid,stick moves sideways inside the screen
+80106CDC,player_check_button,solid,A button opens or closes the parasol
+80106DB0,player_tilt_update,solid,turns 10 degrees a frame towards the target tilt
+80106E14,player_collide,solid,other players push; items add points or hit
+801071B4,player_ride_update,solid,rides the cloud in the opening then jumps off
+801074CC,com_steer,solid,sorts items by distance and steers by COM level
+801076D4,com_press_button,solid,decides on the button from the nearest item
+801079D8,com_item_distance,solid,distance to an active item or -1
+80107A44,player_push_update,solid,sideways push that slows by 8 a frame
+80107B5C,player_blink_start,solid,sets the blink flag and 45 frames
+80107B78,player_blink_update,solid,hides the models on odd frames
+80107C30,player_blink_stop,solid,shows the models and clears the flag
+80107C94,player_lock_start,solid,control off for 10 frames
+80107CD4,player_lock_update,solid,counts the lock down
+80107D14,player_lock_stop,solid,gives control back
+80107D30,cloud_create,solid,cloud model that carries the players
+80107E6C,cloud_update,solid,moves on a sine path chosen by flags
+8010803C,cloud_process,solid,times the arrival; waits for the end; returns
+80108178,background_init,solid,two sprites one above the other
+801082CC,background_update,solid,scrolls the two sprites and wraps them
+801083F8,background_speed_process,solid,ramps the scroll speed up and down
+8010856C,small_sprite_process,inferred,up to five sprites that start at random times
+801086F0,small_sprite_create,inferred,picks x; speed and size for one sprite
+80108878,small_sprite_update,inferred,rises; scale pulses; hides above the screen
+801089E0,side_sprites_init,solid,six sprites at the left and right edges
+80108C1C,side_sprites_update,solid,scrolls them and wraps by 480
+80108DD0,side_speed_process,solid,ramps the scroll speed of the side sprites
+80108F6C,throwers_create,solid,creates five Hammer Bros
+80108FFC,throwers_process,solid,brings in a thrower every 30 frames
+801090A8,thrower_appear,solid,alternates left and right side of the screen
+801092B0,thrower_create,solid,loads the Hammer Bro model and motions
+801093D4,thrower_update,solid,scrolls up; throws at frames 37 to 39
+80109604,items_create,solid,18 items and the shuffled kind table
+801096BC,items_process,solid,picks random kinds when a thrower signals
+8010995C,item_throw,solid,starts an item at the thrower with random speed
+80109B38,item_create,solid,three effects; clones share the first load
+80109D74,item_update,solid,gravity; rotation; hides off screen
+80109F7C,find_contact,solid,nearest player or item within range
+8010A160,score_create,solid,player icons and digit sprites
+8010A484,score_draw_process,solid,writes the coin counts to the digits
+8010A75C,camera_init,solid,sets distance; angles; target and perspective

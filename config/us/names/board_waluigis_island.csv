@@ -1,0 +1,97 @@
+address,name,status,note
+801064DC,star_get_process,solid,same role as in board_chilly_waters
+80106A3C,star_get,solid,same code as in board_chilly_waters
+80107744,scene_direct_entry,solid,scene event 0: sets the board number and restarts through the launcher scene
+80107780,board_new_game,solid,same role as in board_chilly_waters
+80107828,board_setup,solid,same role as in board_chilly_waters
+80107B54,scene_start,solid,same role as in board_chilly_waters
+80107BD8,scene_return_from_minigame,solid,same instructions as in board_chilly_waters
+80107D2C,star_models_stop,solid,kills the float processes and frees the counter texture
+80107E44,boo_model_create,solid,same instructions as in board_chilly_waters with other constants
+80107F64,boo_models_init,solid,same instructions as in board_chilly_waters with other constants
+801080BC,bank_coin_create,solid,same instructions as in board_chilly_waters with other constants
+80108228,bank_coins_init,solid,same instructions as in board_chilly_waters with other constants
+80108290,gate_create,solid,same instructions as in board_chilly_waters with other constants
+801083FC,gates_init,solid,same instructions as in board_chilly_waters with other constants
+801084B8,gate_open,solid,same instructions as in board_chilly_waters with other constants
+80108580,gate_close_process,solid,same instructions as in board_chilly_waters with other constants
+80108630,gate_close_start,solid,same code as in board_chilly_waters
+8010866C,map_markers_banks_add,solid,same instructions as in board_chilly_waters with other constants
+80108764,exit_pipe_create,solid,pipe model 19/390 at space 139 where every pipe leads
+801087DC,pipes_create,solid,three pipe models 19/389 at listed spaces
+801088B4,dynamite_count_refresh,solid,sets the counter texture frame from the shared countdown
+801088F4,dynamite_count_free,solid,frees the counter texture data and animation
+80108950,dynamite_create,solid,model 19/393 at space 148 with the texture animation count_1_DEF
+80108A10,board_textures_free,solid,only calls dynamite_count_free
+80108A2C,bridges_create,solid,two models 19/391 that face across the water; one starts lowered
+80108B9C,space_107_route_leave,solid,sets the next space to chain 1 slot 10
+80108BD0,action_time_banner_process,solid,ACTION TIME sprite 19/247 flips in then fades
+80108F68,action_time_banner_start,solid,starts action_time_banner_process
+80108F94,arrow_spinner_process,solid,arrow 19/392 steps through four directions until the jump
+801091EC,arrow_spinner_event,solid,jump to choose one of four ways; message 1000 when no jump was made
+8010980C,space_119_junction,solid,fork at space 119: calls junction_choice with its tables
+80109870,space_129_junction,solid,fork at space 129: calls junction_choice with its tables
+80109918,space_145_junction,solid,fork at space 145: calls junction_choice with its tables
+80109950,space_122_junction,solid,fork at space 122: calls junction_choice with its tables
+80109988,space_116_junction,solid,fork at space 116: calls junction_choice with its tables
+80109A50,space_151_junction,solid,fork at space 151: calls junction_choice with its tables
+80109B1C,space_114_junction,solid,fork at space 114: calls junction_choice with its tables
+80109B54,space_149_junction,solid,fork at space 149: calls junction_choice with its tables
+80109C04,space_123_junction,solid,fork at space 123: calls junction_choice with its tables
+80109CA4,space_126_junction,solid,fork at space 126: calls junction_choice with its tables
+80109D44,space_115_junction,solid,fork at space 115: calls junction_choice with its tables
+80109E28,space_113_junction,solid,fork at space 113: calls junction_choice with its tables
+80109F10,space_55_junction,solid,fork at space 55: calls junction_choice with its tables
+80109F68,space_7_junction,solid,fork at space 7: calls junction_choice with its tables
+80109FC0,space_71_junction,solid,fork at space 71: calls junction_choice with its tables
+8010A018,space_82_junction,solid,fork at space 82: calls junction_choice with its tables
+8010A070,pipe_exit_reverse_junction,solid,fork after a pipe for reverse movement only
+8010A0C8,space_153_junction,solid,fork at space 153: calls junction_choice with its tables
+8010A120,space_21_junction,solid,fork at space 21: calls junction_choice with its tables
+8010A178,space_92_route,solid,sets the next space to chain 3 slot 3
+8010A1D8,space_44_route,solid,sets the next space to chain 2 slot 8
+8010A238,space_3_route,solid,sets the next space to chain 2 slot 13
+8010A298,space_111_route,solid,sets the next space to chain 21 slot 0
+8010A2F8,space_110_route,solid,sets the next space to chain 21 slot 0
+8010A358,space_109_route,solid,sets the next space to chain 21 slot 0
+8010A3B8,space_27_route,solid,sets the next space to chain 5 slot 5
+8010A418,space_11_route,solid,next space depends on whether the player comes from space 7
+8010A488,space_112_route,solid,next space depends on whether the player comes from space 151
+8010A4F8,space_117_route,solid,next space depends on whether the player comes from space 116
+8010A560,space_41_route,solid,sets the next space to chain 11 slot 20
+8010A5C0,space_59_route,solid,sets the next space to chain 4 slot 3
+8010A620,space_52_route,solid,sets the next space to chain 13 slot 4
+8010A680,space_60_route,solid,sets the next space to chain 4 slot 3
+8010A6E0,space_80_route,solid,sets the next space to chain 15 slot 4
+8010A740,space_81_route,solid,sets the next space to chain 3 slot 8
+8010A7A0,space_63_route,solid,sets the next space to chain 15 slot 4
+8010A800,space_70_route,solid,sets the next space to chain 16 slot 8
+8010A860,pipe_trap_event,solid,one chance in two that a trap opens and drops the player to a pipe: message 0E00
+8010AE18,space_0_route,solid,sets the previous space to chain 1 slot 9
+8010AE78,gate_key_choice,solid,message choice where a COM player always takes the first row
+8010B088,gate_event,solid,Skeleton Key gate: messages 4103 to 4106; opens the gate or turns the player away
+8010B4AC,bank_exit_route,solid,empty here; called at the end of bank_event
+8010B4B4,star_space_exit_route,solid,empty here; called at the end of star_event
+8010B4BC,boo_exit_route,solid,empty here; called at the end of boo_event
+8010BBF0,bank_event,solid,same role as in board_chilly_waters
+8010C9EC,shop_event,solid,same role as in board_chilly_waters
+8010F07C,coin_float_process,solid,same code as in board_chilly_waters
+8010F1D0,coin_float_start,solid,same code as in board_chilly_waters
+8010F20C,boo_event,solid,same role as in board_chilly_waters
+801103E0,gate_0_close_event,solid,same code as in board_chilly_waters
+801103FC,gate_1_close_event,solid,same code as in board_chilly_waters
+80111CCC,bowser_suit_wear,solid,same instructions as in board_chilly_waters with other constants
+80114018,kard_coin_float_process,solid,same code as in board_chilly_waters
+8011416C,kard_coin_float_start,solid,same code as in board_chilly_waters
+801146F4,item_target_choice,solid,same instructions as in board_chilly_waters with other constants
+80119698,motion_actor_process,solid,plays the model motion to its end and deletes the actor
+801196F0,motion_actor_start,solid,starts motion_actor_process for an actor
+80119748,dynamite_event,solid,countdown message 0F00; explosion at zero hits players on listed spaces
+80119E00,bridge_event,solid,raises one bridge and lowers the other: message 1100
+8011A110,happening_event,solid,picks dynamite_event or bridge_event by the space
+8011A1E8,random_spaces_set_type,solid,gives the listed spaces the current random type
+8011A2A0,random_spaces_choose_type,solid,picks a type that differs from the last one
+8011A30C,pipe_event,solid,player jumps into one of the pipes at 132; 118 or 134 and comes out elsewhere
+8011A89C,com_poison_target,solid,same role as in board_chilly_waters
+8011A96C,com_reverse_target,solid,same role as in board_chilly_waters
+8011AB80,com_choose_item,solid,same instructions as in board_chilly_waters with other constants

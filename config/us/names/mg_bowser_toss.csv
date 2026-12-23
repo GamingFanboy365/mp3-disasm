@@ -1,0 +1,45 @@
+address,name,status,note
+80105C80,scene_start,solid,creates all objects then installs scene_update
+80105CEC,scene_update,solid,jump table: banners; timer; compare distances; record; result; fade out
+80106568,players_create,solid,sorts the two players and creates their objects
+801067B0,player_init,solid,loads the character and motions; attaches the model of Bowser
+80106BC4,player_update,solid,stick turns set the spinning speed (3 to 45); button lets go; spin sound pitch
+80107E84,com_control,solid,random strength and error by COM level; steers and releases
+801080D0,com_simulate_throw,solid,steps the throw with gravity over a range of angles
+8010840C,players_ready,solid,both player records are in state 5
+80108444,players_finished,solid,both player records are in state 10
+8010847C,model_swap_data,inferred,exchanges a pointer between two models of the player
+801084DC,bowser_create,solid,two 100-byte records for the thrown Bowsers
+8010858C,bowser_attach,solid,gives Bowser to a player on item_hook and samples the hook path
+80108800,bowser_get,solid,returns the record of a player
+8010882C,bowser_update,solid,jump table: held; released; flight; bounce with dust; slide; stop
+80109DB8,bowser_build_matrix,solid,translate; rotate and scale matrix from the object
+80109E4C,bowser_hook_matrix,solid,blends two sampled matrices of the hook path
+80109F20,bowsers_idle,solid,both records in state 0 or 9
+80109F68,bowser_count_flight_steps,solid,simulates gravity until the ground is reached
+8010A028,dust_create,solid,loads sprite 11 and creates the dust particle models
+8010A17C,dust_update,solid,moves; scales and animates the particles
+8010A2D4,dust_spawn,solid,starts a free particle with position and speed
+8010A4A8,ground_create,solid,
+8010A500,ground_init,solid,loads castle; ground; and line models and the distance sign sprites
+8010A908,ground_update,solid,repeats the ground pieces along the camera position; distance signs
+8010AD98,sky_create,solid,day; dusk and night backgrounds 85/7 to 85/9 for both views
+8010AF38,sky_update,solid,scrolls the sky sprites with the camera and changes them by height
+8010B41C,distance_text_create,solid,digits; MISS and yards sprites
+8010B7AC,distance_text_update,solid,jump table of the counting; MISS and new record animations
+8010C1A0,distance_text_show,solid,starts text with a distance; or MISS when there is none
+8010C23C,distance_text_counted,solid,both texts reached state 0x1F
+8010C274,distance_text_hide,solid,sets state 0x20
+8010C2A4,distance_text_hidden,solid,both texts reached state 0x40
+8010C2DC,camera_create,solid,
+8010C570,camera_debug,solid,CAMERA TEST_MODE text; moves centre; rotation and zoom by pad; not referenced
+8010CDB8,camera_update,solid,moves both cameras to their targets over some frames
+8010D080,camera_wrap_angles,solid,keeps the camera angles within 0 to 360
+8010D250,camera_move_to,solid,sets target and frame count; 65535 keeps a value
+8010D43C,camera_apply,solid,eye point from centre; angles and distance
+8010D8A0,lerp,solid,a + (b - a) * t
+8010D918,mtx_lerp,solid,interpolates 16 values
+8010D9E0,hook_path_create,solid,samples the matrices of a model object over a motion
+8010DB9C,hook_path_sample,solid,evaluates the model hierarchy at one time
+8010DDC4,hook_path_free,solid,
+8010DDFC,sprite_model_create,solid,builds a custom model that shows a sprite

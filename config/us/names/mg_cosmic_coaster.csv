@@ -1,0 +1,37 @@
+address,name,status,note
+80105D80,scene_start,solid,clears the frame counters and sets scene_main
+80105DAC,scene_main,solid,jump table by engine phase; finds the winner
+80105FEC,progress_bar_init,solid,sky 49/14 track 49/15 goal 49/16 and icons
+801063CC,progress_bar_update,solid,icon height by distance and rail positions
+80106530,rails_update,solid,four rail pieces wrap every 3000 units
+80106720,left_team_init,solid,team_init with 0
+8010673C,right_team_init,solid,team_init with 1
+80106758,team_init,solid,cart models 49/1-3 and two characters
+80106D10,team_update,solid,cart speed lean hits and lights
+80107888,team_win_update,solid,seven step ending of the winners
+8010803C,camera_follow_winner,solid,limits the camera offset to the cart
+801080C8,camera_move_in,solid,brings the camera closer by 30 per frame
+8010812C,com_choose_lane,solid,asks for coming signs and stores the free lane
+801083D0,com_stick,solid,stick value towards the lane by level
+8010869C,intro_camera,solid,fades in then moves the camera in 30 steps
+80108C9C,cart_light_from_star,solid,light direction and colour from the nearest star
+801090C0,shooting_stars_init,solid,six star and tail sprites 49/18 49/19
+8010923C,shooting_star_find_free,solid,first free index of six
+80109290,shooting_stars_spawn,solid,random timer angle and place per half
+801096A8,shooting_star_update,solid,moves the sprite and removes it outside the half
+80109900,scene_leave,solid,scene return
+8010991C,obstacles_init,solid,loads eleven models and two groups of 55
+80109A38,obstacles_spawn,solid,creates entries of two lists within 9000 units
+80109BFC,obstacle_create,solid,clones a model by type; prints obj over when full
+8010A244,sign_update,solid,swaps to the broken model when hit
+8010A434,sign_broken_update,solid,deletes itself after the motion
+8010A528,sign_wide_update,solid,swaps to the left or right broken model when hit
+8010A838,star_update,solid,lights the objects within 1600 units
+8010ABE0,meteors_place,solid,random ring positions for 50 entries of type 5
+8010AF04,meteor_init,solid,random spin on three axes
+8010B04C,meteor_update,solid,spins and deletes itself when passed
+8010B1DC,goal_init,solid,allocates the swing data of the goal
+8010B234,goal_update,solid,swaps the star of the goal when the winner passes
+8010B5C4,com_targets_forget,solid,clears the stored targets that point to a deleted object
+8010B644,cart_hit_check,solid,boxes of cart and riders against signs and stars
+8010B97C,lane_blocked_mask,solid,six bit mask of the lanes taken by signs at one depth

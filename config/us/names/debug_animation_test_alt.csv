@@ -1,0 +1,4 @@
+address,name,status,note
+80105C90,viewer_update,solid,same structure as viewer_update of the other animation viewer; prints MOTIONNO
+80106428,characters_load,solid,loads only characters 6 and 7 (the two newcomers) and their motion
+80106630,motion_load,solid,loads the requested motion number for characters 6 and 7; bit 15 passes a flag to the blend

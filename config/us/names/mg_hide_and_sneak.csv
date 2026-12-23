@@ -1,0 +1,63 @@
+address,name,status,note
+80105A3C,random_below,solid,rand8 times the limit divided by 256
+80105BB4,gfx_setup_opaque,solid,display list words for plain textured drawing
+80105C98,gfx_setup_blended,solid,display list words for translucent textured drawing
+80105D64,gfx_set_alpha,solid,one set-colour command with the given alpha
+80105D94,debug_print_view,solid,prints Zoom and Rot; only strings use it
+80105EC4,debug_camera_control,solid,pad C and A buttons move camera angles and zoom and print them; nothing calls it
+80106548,motion_set,solid,sets a motion and its loop attribute
+801065B0,motion_shift,solid,blends to another motion
+8010661C,turn_toward,solid,turns the object by 10 degrees a frame toward an angle
+80106738,stage_init,solid,background sprites 39/0 and 39/1 with curtain and gate models
+80106960,stage_create,solid,creates the stage object
+8010699C,seeker_motion_set,solid,changes motion only when it differs
+80106ABC,seeker_com_input,solid,random wait then walks to a switch position
+80106D10,seeker_update,solid,jump table by round state: walk between switches and pound one
+80107638,seeker_init,solid,loads the solo character and motions
+801078E4,seeker_create,solid,creates the player of group 0
+801079E8,hider_update_visibility,solid,hides the model while it passes behind a hideout
+80107BD8,hider_motion_set,solid,changes motion only when it differs
+80107CF4,hider_random_other_spot,solid,random standing hideout other than the last one
+80107D98,path_spot0_to_spot1,solid,route table row 0 column 1; ends at x -250 z -1600
+80107EF0,path_spot1_to_spot0,solid,route table row 1 column 0
+80108040,path_spot0_to_spot2,solid,route table row 0 column 2
+80108130,path_spot2_to_spot0,solid,route table row 2 column 0
+80108278,path_spot0_to_spot3,solid,route table row 0 column 3
+8010841C,path_spot3_to_spot0,solid,route table row 3 column 0
+80108588,path_spot1_to_spot2,solid,route table row 1 column 2
+80108670,path_spot2_to_spot1,solid,route table row 2 column 1
+801087B4,path_spot1_to_spot3,solid,route table row 1 column 3
+801088A0,path_spot3_to_spot1,solid,route table row 3 column 1
+80108990,path_spot2_to_spot3,solid,route table row 2 column 3
+80108AF0,path_spot3_to_spot2,solid,route table row 3 column 2
+80108BD8,path_same_spot,solid,diagonal of the route table; does nothing
+80108BE0,hider_run_paths,solid,first run by lane then follows the route table between random spots
+80109578,spot_lists_clear,solid,empties the list of hiders at each hideout
+801095DC,spot_lists_fill,solid,puts each remaining hider in the list of its hideout
+80109688,hider_choose_spot,solid,stick direction or random COM choice among standing hideouts
+80109870,hider_return,solid,walks back to the front line after a round
+80109BF4,hider_out_update,solid,found player runs off the screen and is hidden
+80109D88,hider_update,solid,jump table by round state
+8010A1CC,hider_init,solid,loads one hider and its motions
+8010A48C,hiders_create,solid,creates the three players of group 1 in random order
+8010A6BC,hideout_scroll_texture,solid,shifts the hideout texture so that it sinks or rises
+8010A7A4,hideouts_all_up,solid,compares raised hideouts with those still in play
+8010A824,hideouts_all_down,solid,true when all four are at -64
+8010A88C,hideout_update,solid,raises or lowers one hideout by 4 a frame
+8010AAC8,hideout_init,solid,loads one of models 39/4 to 39/7
+8010ABC8,hideouts_create,solid,creates four hideouts
+8010AC78,arrows_fade_in,solid,adds 26 to the alpha up to 255
+8010ACB8,arrows_hide,solid,sets the alpha to 0
+8010ACC4,arrows_draw,solid,callback that draws one arrow sprite for each remaining hideout
+8010AFA0,arrows_init,solid,loads sprites 39/8 to 39/11
+8010B0D0,arrows_create,solid,creates the arrow object
+8010B118,switches_shuffle,solid,random order of the switches for the hideouts left
+8010B33C,switch_update,solid,switch box rises and sinks by 4 a frame
+8010B410,switch_init,solid,box 39/13 with one of four hideout textures
+8010B55C,switches_create,solid,creates four switch boxes
+8010B600,round_update,solid,jump table: choose then curtain then pound then reveal then return
+8010BBBC,camera_place,solid,fills eye target and zoom arrays once
+8010BD40,scene_main,solid,jump table: start banner and rounds and winner
+8010BFE8,scene_start,solid,resets variables and creates every object
+8010C220,scene_setup,solid,heaps lights cameras and first objects
+80107B30,runner_voice_tick,solid,same code as mg_crazy_cogs 80107D58 with other constants

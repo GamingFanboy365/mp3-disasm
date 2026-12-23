@@ -45,6 +45,38 @@ leftovers. The notable ones, also described in
 | `0x80055DBC` | another sprite data loader |
 | `0x80052A90`, `0x80062A30` | not identified |
 
+### In the overlays
+
+USA addresses. Overlays share their address range, so the overlay name is part
+of the location. "No caller" means no call or pointer in the disassembly.
+
+| Overlay | Function | What it is |
+|---|---|---|
+| `engine_party_board` | `0x800DA810`, `0x800DA8BC` | waits for a given sequence of button presses, like a cheat code; no caller |
+| `engine_party_board` | `0x800DA950` | prints two counters, `KMS:` and `KMC:`, for hidden star and coin spaces |
+| `engine_minigame` | `0x800E04C8` | live editor for camera and movement constants |
+| `chance_time` | `0x801086DC`, `0x801086F0` | start a cut scene in which the two host Toads raise trumpets; no caller |
+| `mg_cheep_cheep_chase` | `0x8010A938`, `0x8010AF70` | second control scheme with alternating A and B. The switch, `0x8010E010`, is 0 in the ROM and nothing writes it |
+| `mg_mpiq` | `0x8010C504`, `0x8010C558` | print `ENDLESS`. The flag at `0x8010C9F8` is read in eight places and only ever set to 0, which looks like a disabled endless quiz |
+| `mg_tidal_toss` | `0x80108F08` | second version of the player setup; no caller |
+| `mg_dizzy_dinghies` | `0x80106494` | camera move after the goal; no caller |
+| all six duel maps | `0x80110C3C` in `duel_gate_guy` | Japanese debug menu for giving any of the twelve partners to either player. It opens on turn 1 only if player 1 has no partner at all, which normal play does not seem to allow |
+| `file_select` | `0x8010BE30`, `0x8010C25C` | updates for an 18-column keyboard, probably from the Japanese version; no caller |
+| `story_rating` | `0x801083A4` | fills the story record with test values and opens the viewer |
+| `debug_player_viewer` | `0x80105BB4` | page for the four player records; never started |
+
+Camera test code, driven by a controller and often printing its values, is left
+in these overlays: `mg_log_jam`, `mg_hide_and_sneak`, `mg_hyper_hydrants`,
+`mg_curtain_call`, `mg_stacked_deck`, `mg_slap_down`, `mg_three_door_monty`,
+`mg_merry_go_chomp`, `mg_cheep_cheep_chase`, `mg_rockin_raceway`,
+`mg_bowser_toss`, `mg_silly_screws`, `mg_swinging_with_sharks`,
+`minigame_stage_select`, `minigame_room` and `story_scenes_4`. Most of it has no
+caller.
+
+Two messages give away original names or limits: `Can't Find TextureName!
+mSetupGetMpAttrIdx` in `game_setup`, and `BlockDelete Over` in
+`mg_marios_puzzle_party`, after which the code loops forever.
+
 ### Scrambled 64DD code
 
 `0x80071C8C`-`0x80072020` is stored scrambled in the ROM: two bytes of each
@@ -65,7 +97,7 @@ Europe. See [overlays.md](overlays.md) for the evidence.
 | 0, 127 | the two debug menus | not in the releases; boot shortcut in the prototype |
 | 86, 87 | animation viewers | 86 from the debug menus; nothing refers to 87 |
 | 89 | save setup, sets unlock flags | no caller found in the USA release; boot shortcut in the prototype |
-| 102 | player record viewer | no caller found in the USA release; boot shortcut in the prototype |
+| 102 | story record viewer | no caller found in the USA release; boot shortcut in the prototype |
 | 118 | message viewer | debug menus |
 | 126 | empty slot, labelled `SAMPLE` in the full debug menu | debug menu |
 

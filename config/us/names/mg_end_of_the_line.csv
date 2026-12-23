@@ -1,0 +1,40 @@
+address,name,status,note
+80105E0C,scene_work_init,solid,clears results; COM count and state then installs scene_update
+80105E88,scene_update,solid,switch on the mini-game state; finds winner or draw; exit
+80106444,track_init,solid,loads track; signpost; wall and tunnel models and the overlay sprites
+801069D8,track_scroll,solid,moves the track pieces and shifts both trains back by one length
+80106CDC,track_set_section,solid,hides everything of one side then shows the models of the section asked for
+80107F0C,chimney_smoke_create,solid,three smoke models 84/16 for each train
+80107FF0,chimney_smoke_start,solid,sets camera masks and links the smoke to its train
+801080C8,chimney_smoke_update,solid,puffs rise from 340 above the train and grow
+801082D8,player_init,solid,loads train 84/0; cart 84/1; star and the character with motions
+801088A4,intro_ride_update,solid,player rides in and is thrown upwards above 4000
+80108F0C,intro_fall_update,solid,player drops back into the cart; bounce and smile motions
+8010937C,drive_update,solid,stick picks left or right arrow; the train turns at the fork; engine sound
+80109E70,tunnel_update,solid,compares the choice with the correct side; three right choices reach the goal
+8010A17C,wrong_way_update,solid,the train flies off track and the count of right choices returns to zero
+8010A434,goal_stop_update,solid,the train slows down and its sound fades
+8010A708,winner_turn_update,solid,turns the character by 5 degrees per frame to 65
+8010A7D0,winner_celebrate,solid,result value; winning motion and voice
+8010A8B4,draw_celebrate,inferred,used when both finish together; third motion and state 4
+8010A91C,curtain_out_start,solid,shows the first cover sprite and fades it in
+8010AA1C,curtain_out_update,solid,
+8010AA7C,curtain_out_end,solid,hides the sprite and deletes the object
+8010AAC8,curtain_in_start,solid,same for the second cover sprite; used in the tunnel
+8010AC80,com_choose_side,solid,random numbers against the COM level decide left or right
+8010AF28,opening_fade_update,solid,fade in; then starts the engine sounds and state 1
+8010B064,finish_update,solid,waits for the winner then starts celebration and state 4
+8010B190,camera_player_follow,solid,1000 in front of the character
+8010B234,camera_intro,solid,200 above the train; 700 up and 600 behind
+8010B300,camera_intro_to_drive,solid,slides the camera behind the train and starts drive_update
+8010B4EC,camera_tunnel,solid,at track level just ahead of the train
+8010B588,camera_wrong_way,solid,fixed eye point while the train flies off
+8010B640,split_screen_merge,solid,the winner's half grows to the full screen
+8010BE24,camera_goal_move,solid,interpolates to the goal view and scales the sprite
+8010BF64,camera_goal_set,solid,fixed goal view with 33 degree field
+8010C060,cameras_apply,solid,lookat and matrices for every camera in use
+8010C110,star_place,solid,puts a model on the line from the camera to the player
+8010C3F4,steam_create,solid,loads 84/18 for both trains
+8010C47C,steam_show,solid,places the steam beside the stopped train
+8010C574,steam_idle,solid,empty callback installed by steam_show
+8010C580,scene_exit,solid,returns one level

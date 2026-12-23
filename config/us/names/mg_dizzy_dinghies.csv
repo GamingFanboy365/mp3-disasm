@@ -1,0 +1,19 @@
+address,name,status,note
+80105CAC,camera_follow,solid,centre ahead of the boat; further with speed
+80105EB4,water_update,solid,vertex heights from two sine waves round the boat and a fixed point
+80106494,camera_goal_move,solid,after the goal; eases to the boat and to zoom 2000; not referenced
+8010655C,lakitu_start_update,solid,Lakitu 10/137 swings the signal lights 67/7 by phase
+80106818,lakitu_leave_update,solid,rises after the start then hides
+80106970,course_objects_update,solid,nearest course objects in reach get one of thirty models
+80106DF4,stage_update,solid,water; Lakitu; start sounds; music and record banner by phase
+80107098,stage_init,solid,course model; water; signal lights; Lakitu and course objects
+80107738,boat_init,solid,character on boat 67/0 to 67/2; three sets of speed values
+80107DE8,boat_init_first,solid,boat_init for player 0
+80107E04,boat_spray_add,solid,next of six spray slots behind the boat
+80108488,steer_average,solid,mean of the last twenty values
+80108514,drift_average,solid,mean vector of the last twenty frames
+801085F4,boat_update,solid,stick steering; A throttle; gauge; spray; wall hits; goal
+801090BC,boat_wall_hit,solid,correction from the wall test; rumble by speed
+80109238,boat_move,solid,adds speed; wall collision; then slower by 0.925
+80109420,hud_init,solid,digits; frame; face icon and speed gauge
+801095D4,goal_check,solid,crosses the plane of the course goal within 1400; ends the phase

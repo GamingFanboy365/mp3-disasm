@@ -1,0 +1,33 @@
+address,name,status,note
+80105D64,camera_update_lookat,solid,eye from focus distance and angles
+80105EA0,camera_fit_players,solid,grows the distance until all players are visible
+8010616C,exit_update,solid,fades the sound then returns
+801061E4,wave_height,solid,two sine rings around two centres
+80106308,water_update,solid,vertex heights and colours from the waves
+80106680,camera_intro_update,solid,opening flight and light direction
+8010698C,camera_to_winner,solid,eases to the winner's position
+80106A58,progress_update,solid,laps and place on the oval as one distance per player
+80106DB8,main_update,solid,switch on phase; winner; fade
+801071BC,stage_init,solid,basin; water and coral models
+8010750C,player_init,solid,character in a barrel boat; splash models
+80107880,player1_init,solid,player_init with index 0
+8010789C,player2_init,solid,player_init with index 1
+801078B8,player3_init,solid,player_init with index 2
+801078D4,player4_init,solid,player_init with index 3
+801078F0,splash_spawn,solid,next of six foam models behind the player
+80107D18,speed_average,inferred,mean of the last 20 values
+80107DD4,position_average,solid,mean of the last 20 positions
+80107F08,player_update,solid,stick spin to speed; tilt; foam and pose
+8010860C,plane_normal,solid,cross product of three points
+801086A0,player_tilt_to_wave,solid,normal of three water heights
+80108898,player_push_others,solid,circle overlap with every other player
+801089C0,player_push_limit,solid,undoes a big push and rumbles
+80108B98,player_move,solid,speed; pushes; walls and drift
+80108DF8,hud_init,solid,lap frames; digits and face icons
+80109340,hud_show_lap,solid,LAP sprite and digits
+80109458,hud_blink_reverse,solid,REVERSE sprite blinks
+8010956C,hud_show_finish,solid,FINISH sprite
+8010960C,track_section,solid,quarter of the oval from the position
+801096BC,track_forward_dot,solid,heading against the track direction
+801098AC,com_update,solid,aims at a lane point and writes the stick
+80109E2C,lap_update,solid,counts crossings of four gate planes

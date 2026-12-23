@@ -1,0 +1,20 @@
+address,name,status,note
+80106040,room_create,solid,picks the door look and creates the two room objects
+80106134,room_init,solid,loads room; wall and door models; installs main_update
+80106424,room_outer_init,inferred,second collision object without a model
+801064E0,main_update,solid,ten state switch: start; timer; round change; result; exit
+80106FBC,doors_push_out,solid,keeps a player outside the swing of an opening door
+8010713C,players_create,solid,creates four objects running player_init
+801071D8,player_init,solid,player model; motions; start position from a table
+80107ABC,player_update,solid,switch on the main state; movement; key use; round change
+80108A90,com_update,solid,five state COM; writes the pad button word
+801090FC,player_get_data,solid,returns the player structure and its private data
+80109110,keys_create,solid,creates the keys and shuffles their positions
+80109264,key_init,solid,model by index modulo 3; position from the shuffled table
+80109444,key_update,solid,ground; carried and thrown states; wall limits
+80109858,key_collide,solid,releases the carried key; tests the other keys; pick up on item_hook
+80109CDC,keys_delete,solid,frees models and objects of all keys
+80109D70,rand16,solid,linear congruential generator seeded with rand8
+80109DBC,angle_of,solid,atan2df wrapped to plus or minus 180
+80109E88,model_get_node_position,solid,position of a named node such as item_hook at a frame
+80105B38,camera_init,solid,same code as mg_tidal_toss 80105B04 with other constants

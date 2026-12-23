@@ -1,0 +1,4 @@
+address,name,status,note
+80105B50,viewer_process,solid,runs viewer_run then sets the end flag and closes the windows
+80105B8C,viewer_run,solid,picks a message group from a list and shows its messages one after another in a window
+801063BC,background_process,inferred,loads model 7/160 with motion 7/1 and animates a texture on it until the viewer ends

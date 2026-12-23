@@ -1,0 +1,123 @@
+address,name,status,note
+801059D0,scene_init,solid,objects camera scissor lights and windows
+80105BC0,start,solid,event entry: scene_init then scene_start
+80105BF0,slots_clear,solid,clears the sprite model and window slots
+80105CC4,sprite_get,solid,returns the sprite object of a slot
+80105EC0,sprite_unload,solid,sprite_delete then sprite_data_free
+80105EEC,sprites_unload_all,solid,sprite_unload on all 64 slots
+80105F84,sprite_enable,solid,only calls sprite_show
+80105FA0,sprite_disable,solid,only calls sprite_hide
+801063F4,models_delete_all,solid,model_slot_delete on all 64 slots
+80106450,model_slot_get_motion,solid,returns the motion handle of a slot
+80106550,model_slot_set_scale,solid,stores and applies the scale
+80106654,model_slot_get_scale,solid,reads the stored scale
+80106A48,background_sprite_create,solid,loads one picture and shows it at the screen centre
+80106AAC,background_sprite_delete,solid,deletes that sprite and its data
+80107810,window_get,solid,returns the window number of a slot
+80107C50,background_debug_update,inferred,holding B turns the background colour to red
+80107C84,scene_start,solid,reads the three files and creates the main process
+80107CF8,main_process,solid,intro; file choice; mode choice; saves the last used file and goes to the next scene
+801083AC,buttons_create,solid,creates the Copy and Erase button sprites
+80108440,buttons_delete,solid,deletes sprites 1 to 3
+8010846C,menu_run,solid,loop over the cursor result: open a file or copy or erase or edit a name
+80108834,files_count_used,solid,counts files whose first byte is the 91h marker
+80108878,buttons_update,solid,greys out Copy unless one or two files are used and Erase when none is
+801088DC,buttons_slide_in,solid,moves the button sprites from y 352 to 224 in ten frames
+80108A94,buttons_slide_out,solid,moves them back and hides them
+80108C34,message_slide_in,solid,moves window 4 up from the bottom edge
+80108D74,message_slide_out,solid,moves window 4 down and hides it
+80108EB8,file_open,solid,selected file: an empty one asks for a name and is created with save_set_defaults; a used one is loaded
+80109570,cursor_run,solid,moves the cursor over files and buttons and returns the position on A
+80109904,name_enter_new,solid,message 2A11h then the keyboard with an empty name
+80109968,name_edit,solid,opens the keyboard with the present name
+801099A8,copy_choose_file,solid,cursor limited to the files allowed by three flags; returns the file or -1
+80109B2C,file_copy_run,solid,asks for source and target; save_copy_slot and message Copying
+8010A028,file_erase_run,solid,asks twice then clears the marker saves and shows the melting model
+8010A680,file_models_create,solid,loads the file model (used or empty) and its letter for one file
+8010A7D8,model_dissolve,inferred,animates a material threshold on a cloned model until it is gone then deletes it
+8010A978,name_cursor_set,solid,puts sprite 13h under the given letter of the name
+8010A9B4,cursor_get_position,solid,screen position of a cursor index: files are projected and buttons come from a table
+8010AB1C,cursor_set_position,solid,puts the cursor sprite on an index at once
+8010AB58,cursor_set_angle,inferred,empty; receives a small value that swings with a frame counter
+8010AB60,cursor_slide,solid,moves the cursor in five frames to an index
+8010AC58,name_entry_run,solid,creates the keyboard sprites and runs name entry for one file
+8010B4D0,keyboard_get_char_1,solid,reads a two byte character from the first table set
+8010B4FC,keyboard_get_char_2,solid,reads a character from the second table set
+8010B528,keyboard_get_char_3,solid,reads a character from the third table set
+8010B554,name_buffer_load,solid,copies a name into the edit buffer
+8010B598,name_buffer_store,solid,copies the edit buffer out
+8010B5D4,keyboard_get_position,solid,screen position for page column and row
+8010B684,keyboard_page_highlight,solid,shows the marker sprites of the other keyboard pages
+8010B6F4,keyboard_button_highlight,solid,selects one of the function buttons (sprites 7 to 11)
+8010B80C,keyboard_button_blink,solid,fades the selected function button up and down
+8010B998,keyboard_buttons_update,solid,input while the cursor is on the function buttons: page back and end
+8010BDC4,keyboard_cursor_show,solid,puts the key cursor on the current key
+8010BE14,keyboard_cursor_hide,solid,hides the key cursor sprite
+8010BE30,keyboard_keys_update_1,solid,key input for an 18 column layout with character set 1; nothing calls it
+8010C25C,keyboard_keys_update_2,solid,the same with character set 2; nothing calls it
+8010C688,keyboard_keys_update,solid,key input for the 13 column layout that the USA version uses
+8010C9B4,keyboard_run,solid,input loop of the keyboard; an empty name is replaced by one of six stock names chosen at random
+8010CCA8,mode_select_run,solid,choice between Story and Party with the continue or new game questions
+8010D13C,story_panel_create,solid,sprites of the story panel: character difficulty stage turns
+8010D660,party_panel_create,solid,sprites of the party panel: Battle Royal and Duel save data
+8010DD54,story_panel_delete,solid,deletes sprites 20 to 30
+8010DDC0,story_panel_show,solid,shows them according to the story save flags
+8010DEEC,story_panel_hide,solid,hides them
+8010DF58,party_panel_delete,solid,deletes sprites 1Fh to 2Fh
+8010DFF4,party_panel_show,solid,shows them according to save flags 16h and 17h
+8010E1B4,party_panel_hide,solid,hides sprites 1Fh to 2Fh
+8010E250,camera_orbit_to_vectors,solid,rotation centre and distance to eye target and up vectors
+8010E740,camera_init,solid,sets perspective 20 degrees distance 3000 and first lookat
+8010E864,camera_process,solid,applies the camera each frame; debug modes let the stick move it
+8010F10C,camera_stop,solid,kills the camera process
+8010F12C,camera_start,solid,camera_init and camera_process with debug control off
+8010F168,screen_create,solid,title window; three file windows and plates; models; cursor
+8010F5C8,screen_delete,solid,deletes models windows and sprites
+8010F65C,title_sprite_delete,solid,deletes sprite slot 12
+8010F678,title_sprite_set,solid,loads one of five title pictures into slot 12 and places it
+8010F760,file_plate_create,solid,name plate sprite of a file; one of two pictures
+8010F844,file_plate_show,solid,shows the plate sprite and the name window of a file
+8010F874,file_plate_hide,solid,hides the plate sprite and the name window of a file
+8010F8A4,file_appear_update,solid,scales a file model from 0.1 to full size while moving it
+8010FBE0,file_appear_start,solid,creates the appear object and shows both models of a file
+8010FC58,file_disappear_update,solid,the reverse of file_appear_update
+8010FF48,file_disappear_start,solid,creates the disappear object
+8010FFA0,file_to_name_entry_update,solid,moves the file model to -400 340 while scaling
+801102F0,file_to_name_entry_stop,solid,deletes that object
+80110320,file_to_name_entry_start,solid,creates that object with its frame count
+801103A0,file_from_name_entry_update,solid,moves the file model back to its place
+801106FC,file_from_name_entry_stop,solid,deletes that object
+8011072C,file_from_name_entry_start,solid,creates that object with its frame count
+801107AC,file_move_update,solid,moves a file model between two points with three turns
+80110B4C,file_move_stop,solid,deletes that object
+80110B7C,file_move_start,solid,creates the move from the present position to x y z
+80110C84,file_effects_clear,solid,clears the three effect records
+80110CC0,file_effect_stop,solid,deletes the effect object of a file
+80110D0C,file_effect_slide_update,solid,linear move of one model
+80110E70,file_effect_start,solid,replaces the effect object of a file by another callback
+80110F04,file_effect_slide_start,inferred,starts the linear move; nothing calls it
+80110FB0,file_effect_stop_and_reset,solid,stops the effect and sets the scale back to 0.8
+80111004,file_selected_update,solid,squash and stretch of the selected file with a sine
+801110F0,file_selected_start,solid,starts file_selected_update
+80111144,file_settle_update,solid,the same squash dying out over 45 frames
+8011132C,file_settle_start,solid,starts file_settle_update; used after erasing
+8011139C,file_copy_flight_stop,inferred,copy of file_effect_stop placed before the flight callback
+801113E8,file_copy_flight_update,solid,moves a copied file in an arc from its source to its target
+80111660,file_copy_flight_start,solid,starts the arc between two file positions
+80111790,camera_zoom_out_update,solid,moves the camera from distance 3000 towards the chosen file
+80111944,camera_zoom_start,solid,creates the final camera move with its frame count
+801119F4,stick_repeat_clear,solid,clears the direction and the counter of stick_to_dpad_repeat
+80111A08,stick_to_dpad_repeat,solid,stick to direction bits with auto-repeat after nine frames
+80111B14,stick_to_dpad,solid,turns the stick into direction button bits once per push
+80111C30,files_read,solid,loads the three save slots and finds the last used one
+80111CBC,file_info_read_story,solid,character difficulty turns and stage of the story save
+80111E78,file_info_read_battle_royal,solid,settings and turns of the saved Battle Royal game
+80111FFC,file_info_read_duel,solid,settings and turns of the saved Duel game
+80112184,file_info_read,solid,name and the three save summaries of one file
+801122B0,file_name_recover,inferred,copies the name again when the save error bits mention the file
+80112494,file_name_set,solid,copies ten bytes into the name of a file
+80112508,file_name_get,solid,copies the name of a file up to its end
+80112584,file_save,solid,writes the name and the last used file number into the save data and saves
+801125E8,name_get_length,solid,counts two byte characters up to ten
+801126C0,story_character_get_icon,inferred,two table bytes chosen by the story character and flag 40
+80112758,story_load,solid,loads the story save and sets flag 40 when stage is not 0 or a game is in progress

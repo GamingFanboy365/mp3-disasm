@@ -1,0 +1,24 @@
+address,name,status,note
+80105C54,game_params_init,solid,fills the engine's game settings block
+80105CE8,camera_init,solid,one full screen camera
+80105E1C,main_update,solid,runs the phase; exit request; fade and return
+80105F5C,fireball_places_init,solid,rings of start places around the centre
+80106348,fireball_init,solid,fireball model with its shadow
+80106584,fireball_update,solid,switch on phase and on the attack state
+801067CC,fireball_drop_in,solid,falls from above in the intro with a landing sound
+801068F8,attack_state_update,solid,first fireball steps wander; gather and formation
+80106B7C,fireball_add,solid,shows one more at the place of the first
+80106C68,fireballs_store_position,solid,start values for the gather move
+80106CDC,fireball_wander,solid,random direction every 15 frames; turns at radius 700
+80106F04,fireball_gather,solid,thirty frames to the centre
+80106FAC,formation_set_targets,solid,circle; line or cross places by type
+80107440,fireball_to_formation,solid,thirty frames from the centre to its place
+80107578,fireball_formation_move,inferred,the first one moves the pattern; the others keep their place
+80107BD4,fireball_hit_players,solid,box test; burn state; voice and rumble
+80107DA4,player_init,solid,character; start place by a random order
+801080C8,player_update,solid,switch on phase; counts burnt players; winner
+801085A4,player_intro_walk,solid,walks out from the centre then faces it
+80108710,player_thrown_update,solid,flies out of the ring and falls
+80108AA0,com_update,solid,checks every fireball and steers by level
+80109660,com_choose_side_angle,solid,angle to the centre plus or minus 60 or 90
+801097B0,stage_init,solid,ring picture; front ropes and floor

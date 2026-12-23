@@ -1,0 +1,39 @@
+address,name,status,note
+80105FE4,scene_update,solid,START; ten second timer; FINISH; win or miss banner; exit
+80106334,player_model_init,solid,holds the sit motion; shadow set up
+80106398,player_swing_update,solid,sits on the swing step; A or the COM timing jumps off
+80106870,player_jump_update,solid,falls; lands on a barrel within 80 or in the water
+80106D44,player_in_water_update,solid,ripple scale and fade; voice
+80107044,player_landed_update,solid,stays on the barrel until the landing motion ends
+801071A8,player_win_update,solid,centres on the barrel; win motion with voice; turns to the front
+80107384,swing_matrix_init,solid,stores the matrices of the parts rope and step
+801073F0,swing_start_update,solid,pulled back and let go
+80107628,swing_update,solid,sine angle; switches to the slowing one after the jump
+801076DC,swing_slow_down,solid,amplitude falls by one half per frame
+801077C4,barrels_init,solid,five barrels with item sign textures and random bob
+80107954,barrels_update,solid,bobbing; the landed one sinks and swings back
+80108474,item_create,solid,sprite of the won item over the barrel with sparkles
+801085F4,item_update,solid,rises in an arc; camera and sparkles follow
+801088F0,camera_move_start,solid,stores the current view; target and length
+801089A4,camera_move_update,solid,sine eased
+80108B24,water_scroll_init,solid,model 96/1 with zero offset
+80108B4C,water_scroll_update,solid,texture offset 0 to 32
+80108C08,swing_set_angle,solid,rotates rope; moves step; sound pitch and volume follow
+80108DB0,swing_step_get_position,solid,world position of the part step
+80108E00,swing_rope_get_position,solid,world position of the part rope; not called
+80108E50,mtx_rotate_z,inferred,sin and cos applied to two rows
+80108F20,model_part_get_position,solid,model transform times part matrix
+80109020,camera_debug,solid,L; C and pad keys move zoom; perspective and centre; not referenced
+801096AC,camera_debug_reset,solid,back to the saved view
+80109730,model_place_from_table,solid,position and rotation of a table entry
+8010979C,models_load_table,solid,loads models and motions listed in the table
+801098C0,scene_end_update,solid,after the result or an abort fades out
+80109950,shark_process,solid,model 10/340 swims along a path
+80109B04,path_measure,solid,sums the distances between path points
+80109C90,path_follow,solid,spline through the points; turns the model
+8010A0C0,bowser_look_at_player,solid,turns the part c162_000-atama
+8010A260,player_shadow_update,solid,moved by the light direction; alpha by height
+8010A41C,ripples_init,solid,twenty models from 11/49
+8010A4DC,ripples_update,solid,placed behind the sharks when they are near the surface
+8010AA68,bowser_angle_init,solid,stores the start angle of the ridden shark
+8010AAA0,bowser_leave_update,solid,after the result Bowser and shark turn and swim off

@@ -1,0 +1,19 @@
+address,name,status,note
+80105AF4,camera_init,solid,view angle and distance then the matrices and their inverse
+80105FF0,players_create,solid,creates four player objects
+80106084,player_init,solid,position by team and character scale and round record
+80106504,character_setup,solid,allocates engine player data and motion slots
+8010679C,player_update,solid,jump table by game state; stick speed then eating and collisions
+801070E8,player_com_input,solid,seeks the densest cell of the pizza grid and turns at random
+801078C4,players_push_apart,solid,circle overlap of four players
+80107A64,player_block_by_toppings,solid,nearest uneaten topping pixel pushes the player back
+80107E6C,pizza_eat,solid,subtracts the bite mask from the picture and lowers the counts
+801083A8,player_data_get,solid,returns engine data and round data
+801083BC,stage_create,solid,creates background and pizza objects
+80108470,background_init,solid,sprite 44/0 at the screen centre and scene callback
+801084F8,pizzas_init,solid,two pizza pictures and pixel counts per grid cell and topping counts
+801087DC,scene_main,solid,jump table: fade banner timer and winner by fewest pixels left
+80108C50,crumbs_update,solid,hides crumb sprites when their animation ends
+80108D1C,crumb_spawn,solid,takes a free sprite of 16
+80108E48,crumb_spawn_coloured,solid,crumb at the mouth in the colour of the eaten pixel
+801090B4,sprite_pixels_get,solid,picture data pointer of frame n
