@@ -18,7 +18,7 @@ in this repository; the tools produce all of it from your ROM.
 | **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
 | **Code disassembled** | `███████████████████░` 99.36%<br>5,223,296 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,852 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,316 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,184 / 5,259,632 bytes |
 | **Functions named** | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,747 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,753 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,654 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,753 |
-| **Overlays identified** | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 130 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 131 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 130 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 130 |
+| **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
 | **MainFS files viewable** | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 | `████████████░░░░░░░░` 63.58%<br>3,037 / 4,777 | `████████████░░░░░░░░` 63.45%<br>3,021 / 4,761 | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 |
 <!-- progress:end -->
 
@@ -82,6 +82,9 @@ own and has `--help`:
 ## Documentation
 
 - [ROM map](docs/rom-map.md) and [compression](docs/compression.md)
+- [Overlays](docs/overlays.md): what each of the 130 code overlays is
+- [Unused content](docs/unused.md)
+- [Version differences](docs/version-differences.md), prototype included
 - Formats: [backgrounds](docs/formats/hvq.md), [text](docs/formats/text.md),
   [audio](docs/formats/audio.md)
 

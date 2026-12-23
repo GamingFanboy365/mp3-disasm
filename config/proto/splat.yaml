@@ -350,1815 +350,1815 @@ segments:
       - [0x97860, data, main/main]
       - [0xA7A50, rodata, main/main]
       - {type: bss, vram: 0x800A9770, name: main/main}
-  - name: ovl_82
+  - name: engine_minigame
     type: code
     start: 0xAA370
     vram: 0x800D99C0
     bss_size: 0x820
     subalign: null
     exclusive_ram_id: engine
-    symbol_name_format: $VRAM_ovl_82
+    symbol_name_format: $VRAM_engine_minigame
     subsegments:
-      - [0xAA370, asm, ovl_82/800D99C0]
-      - [0xABE40, asm, ovl_82/800DB490]
-      - [0xB4960, asm, ovl_82/800E3FB0]
-      - [0xB7020, asm, ovl_82/800E6670]
-      - [0xB8280, asm, ovl_82/800E78D0]
-      - [0xB9540, asm, ovl_82/800E8B90]
-      - [0xB96A0, asm, ovl_82/800E8CF0]
-      - [0xBB130, asm, ovl_82/800EA780]
-      - [0xBD420, asm, ovl_82/800ECA70]
-      - [0xBDE90, asm, ovl_82/800ED4E0]
-      - [0xBEF20, data, ovl_82/ovl_82]
-      - [0xBF390, rodata, ovl_82/ovl_82]
-      - {type: bss, vram: 0x800EEC10, name: ovl_82/ovl_82}
-  - name: ovl_81
+      - [0xAA370, asm, engine_minigame/800D99C0]
+      - [0xABE40, asm, engine_minigame/800DB490]
+      - [0xB4960, asm, engine_minigame/800E3FB0]
+      - [0xB7020, asm, engine_minigame/800E6670]
+      - [0xB8280, asm, engine_minigame/800E78D0]
+      - [0xB9540, asm, engine_minigame/800E8B90]
+      - [0xB96A0, asm, engine_minigame/800E8CF0]
+      - [0xBB130, asm, engine_minigame/800EA780]
+      - [0xBD420, asm, engine_minigame/800ECA70]
+      - [0xBDE90, asm, engine_minigame/800ED4E0]
+      - [0xBEF20, data, engine_minigame/engine_minigame]
+      - [0xBF390, rodata, engine_minigame/engine_minigame]
+      - {type: bss, vram: 0x800EEC10, name: engine_minigame/engine_minigame}
+  - name: engine_duel_board
     type: code
     start: 0xBF5C0
     vram: 0x800D99C0
     bss_size: 0x2D60
     subalign: null
     exclusive_ram_id: engine
-    symbol_name_format: $VRAM_ovl_81
+    symbol_name_format: $VRAM_engine_duel_board
     subsegments:
-      - [0xBF5C0, asm, ovl_81/800D99C0]
-      - [0xC0120, asm, ovl_81/800DA520]
-      - [0xC07C0, asm, ovl_81/800DABC0]
-      - [0xC2200, asm, ovl_81/800DC600]
-      - [0xC2820, asm, ovl_81/800DCC20]
-      - [0xC29E0, asm, ovl_81/800DCDE0]
-      - [0xC50B0, asm, ovl_81/800DF4B0]
-      - [0xC5250, asm, ovl_81/800DF650]
-      - [0xC63F0, asm, ovl_81/800E07F0]
-      - [0xC9FB0, asm, ovl_81/800E43B0]
-      - [0xCA310, asm, ovl_81/800E4710]
-      - [0xCB2C0, asm, ovl_81/800E56C0]
-      - [0xCD9A0, asm, ovl_81/800E7DA0]
-      - [0xD1E10, asm, ovl_81/800EC210]
-      - [0xD3570, asm, ovl_81/800ED970]
-      - [0xD40D0, asm, ovl_81/800EE4D0]
-      - [0xD67A0, asm, ovl_81/800F0BA0]
-      - [0xDCAD0, asm, ovl_81/800F6ED0]
-      - [0xDCD50, asm, ovl_81/800F7150]
-      - [0xDD160, asm, ovl_81/800F7560]
-      - [0xE09E0, asm, ovl_81/800FADE0]
-      - [0xE4950, asm, ovl_81/800FED50]
-      - [0xE8530, asm, ovl_81/80102930]
-      - [0xE8760, asm, ovl_81/80102B60]
-      - [0xE9860, data, ovl_81/ovl_81]
-      - [0xEA680, rodata, ovl_81/ovl_81]
-      - {type: bss, vram: 0x80105810, name: ovl_81/ovl_81}
-  - name: ovl_80
+      - [0xBF5C0, asm, engine_duel_board/800D99C0]
+      - [0xC0120, asm, engine_duel_board/800DA520]
+      - [0xC07C0, asm, engine_duel_board/800DABC0]
+      - [0xC2200, asm, engine_duel_board/800DC600]
+      - [0xC2820, asm, engine_duel_board/800DCC20]
+      - [0xC29E0, asm, engine_duel_board/800DCDE0]
+      - [0xC50B0, asm, engine_duel_board/800DF4B0]
+      - [0xC5250, asm, engine_duel_board/800DF650]
+      - [0xC63F0, asm, engine_duel_board/800E07F0]
+      - [0xC9FB0, asm, engine_duel_board/800E43B0]
+      - [0xCA310, asm, engine_duel_board/800E4710]
+      - [0xCB2C0, asm, engine_duel_board/800E56C0]
+      - [0xCD9A0, asm, engine_duel_board/800E7DA0]
+      - [0xD1E10, asm, engine_duel_board/800EC210]
+      - [0xD3570, asm, engine_duel_board/800ED970]
+      - [0xD40D0, asm, engine_duel_board/800EE4D0]
+      - [0xD67A0, asm, engine_duel_board/800F0BA0]
+      - [0xDCAD0, asm, engine_duel_board/800F6ED0]
+      - [0xDCD50, asm, engine_duel_board/800F7150]
+      - [0xDD160, asm, engine_duel_board/800F7560]
+      - [0xE09E0, asm, engine_duel_board/800FADE0]
+      - [0xE4950, asm, engine_duel_board/800FED50]
+      - [0xE8530, asm, engine_duel_board/80102930]
+      - [0xE8760, asm, engine_duel_board/80102B60]
+      - [0xE9860, data, engine_duel_board/engine_duel_board]
+      - [0xEA680, rodata, engine_duel_board/engine_duel_board]
+      - {type: bss, vram: 0x80105810, name: engine_duel_board/engine_duel_board}
+  - name: engine_party_board
     type: code
     start: 0xEB410
     vram: 0x800D99C0
     bss_size: 0x32A0
     subalign: null
     exclusive_ram_id: engine
-    symbol_name_format: $VRAM_ovl_80
+    symbol_name_format: $VRAM_engine_party_board
     subsegments:
-      - [0xEB410, asm, ovl_80/800D99C0]
-      - [0xEBF70, asm, ovl_80/800DA520]
-      - [0xED030, asm, ovl_80/800DB5E0]
-      - [0xED6D0, asm, ovl_80/800DBC80]
-      - [0xEF030, asm, ovl_80/800DD5E0]
-      - [0xEF2E0, asm, ovl_80/800DD890]
-      - [0xF3590, asm, ovl_80/800E1B40]
-      - [0xF5CF0, asm, ovl_80/800E42A0]
-      - [0xF6810, asm, ovl_80/800E4DC0]
-      - [0xF6B00, asm, ovl_80/800E50B0]
-      - [0xFAA60, asm, ovl_80/800E9010]
-      - [0xFAED0, asm, ovl_80/800E9480]
-      - [0x100790, asm, ovl_80/800EED40]
-      - [0x101370, asm, ovl_80/800EF920]
-      - [0x1024C0, asm, ovl_80/800F0A70]
-      - [0x1069D0, asm, ovl_80/800F4F80]
-      - [0x107070, asm, ovl_80/800F5620]
-      - [0x1072C0, asm, ovl_80/800F5870]
-      - [0x1076D0, asm, ovl_80/800F5C80]
-      - [0x10B9D0, asm, ovl_80/800F9F80]
-      - [0x10CEB0, asm, ovl_80/800FB460]
-      - [0x1141A0, asm, ovl_80/80102750]
-      - [0x1143D0, asm, ovl_80/80102980]
-      - [0x115040, data, ovl_80/ovl_80]
-      - [0x1167E0, rodata, ovl_80/ovl_80]
-      - {type: bss, vram: 0x80105550, name: ovl_80/ovl_80}
-  - name: ovl_00
+      - [0xEB410, asm, engine_party_board/800D99C0]
+      - [0xEBF70, asm, engine_party_board/800DA520]
+      - [0xED030, asm, engine_party_board/800DB5E0]
+      - [0xED6D0, asm, engine_party_board/800DBC80]
+      - [0xEF030, asm, engine_party_board/800DD5E0]
+      - [0xEF2E0, asm, engine_party_board/800DD890]
+      - [0xF3590, asm, engine_party_board/800E1B40]
+      - [0xF5CF0, asm, engine_party_board/800E42A0]
+      - [0xF6810, asm, engine_party_board/800E4DC0]
+      - [0xF6B00, asm, engine_party_board/800E50B0]
+      - [0xFAA60, asm, engine_party_board/800E9010]
+      - [0xFAED0, asm, engine_party_board/800E9480]
+      - [0x100790, asm, engine_party_board/800EED40]
+      - [0x101370, asm, engine_party_board/800EF920]
+      - [0x1024C0, asm, engine_party_board/800F0A70]
+      - [0x1069D0, asm, engine_party_board/800F4F80]
+      - [0x107070, asm, engine_party_board/800F5620]
+      - [0x1072C0, asm, engine_party_board/800F5870]
+      - [0x1076D0, asm, engine_party_board/800F5C80]
+      - [0x10B9D0, asm, engine_party_board/800F9F80]
+      - [0x10CEB0, asm, engine_party_board/800FB460]
+      - [0x1141A0, asm, engine_party_board/80102750]
+      - [0x1143D0, asm, engine_party_board/80102980]
+      - [0x115040, data, engine_party_board/engine_party_board]
+      - [0x1167E0, rodata, engine_party_board/engine_party_board]
+      - {type: bss, vram: 0x80105550, name: engine_party_board/engine_party_board}
+  - name: debug_menu_minigames
     type: code
     start: 0x116FA0
     vram: 0x801087F0
     bss_size: 0x220
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_00
+    symbol_name_format: $VRAM_debug_menu_minigames
     subsegments:
-      - [0x116FA0, asm, ovl_00/801087F0]
-      - [0x11A1E0, data, ovl_00/ovl_00]
-      - [0x11B0B0, rodata, ovl_00/ovl_00]
-      - {type: bss, vram: 0x8010C950, name: ovl_00/ovl_00}
-  - name: ovl_01
+      - [0x116FA0, asm, debug_menu_minigames/801087F0]
+      - [0x11A1E0, data, debug_menu_minigames/debug_menu_minigames]
+      - [0x11B0B0, rodata, debug_menu_minigames/debug_menu_minigames]
+      - {type: bss, vram: 0x8010C950, name: debug_menu_minigames/debug_menu_minigames}
+  - name: mg_hand_line_and_sinker
     type: code
     start: 0x11B100
     vram: 0x801087F0
     bss_size: 0xC0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_01
+    symbol_name_format: $VRAM_mg_hand_line_and_sinker
     subsegments:
-      - [0x11B100, asm, ovl_01/801087F0]
-      - [0x120D10, asm, ovl_01/8010E400]
-      - [0x121660, data, ovl_01/ovl_01]
-      - [0x121710, rodata, ovl_01/ovl_01]
-      - {type: bss, vram: 0x8010EF30, name: ovl_01/ovl_01}
-  - name: ovl_02
+      - [0x11B100, asm, mg_hand_line_and_sinker/801087F0]
+      - [0x120D10, asm, mg_hand_line_and_sinker/8010E400]
+      - [0x121660, data, mg_hand_line_and_sinker/mg_hand_line_and_sinker]
+      - [0x121710, rodata, mg_hand_line_and_sinker/mg_hand_line_and_sinker]
+      - {type: bss, vram: 0x8010EF30, name: mg_hand_line_and_sinker/mg_hand_line_and_sinker}
+  - name: mg_coconut_conk
     type: code
     start: 0x121840
     vram: 0x801087F0
     bss_size: 0x1A10
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_02
+    symbol_name_format: $VRAM_mg_coconut_conk
     subsegments:
-      - [0x121840, asm, ovl_02/801087F0]
-      - [0x126E00, data, ovl_02/ovl_02]
-      - [0x126F90, rodata, ovl_02/ovl_02]
-      - {type: bss, vram: 0x8010E010, name: ovl_02/ovl_02}
-  - name: ovl_03
+      - [0x121840, asm, mg_coconut_conk/801087F0]
+      - [0x126E00, data, mg_coconut_conk/mg_coconut_conk]
+      - [0x126F90, rodata, mg_coconut_conk/mg_coconut_conk]
+      - {type: bss, vram: 0x8010E010, name: mg_coconut_conk/mg_coconut_conk}
+  - name: mg_spotlight_swim
     type: code
     start: 0x127060
     vram: 0x801087F0
     bss_size: 0x1B80
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_03
+    symbol_name_format: $VRAM_mg_spotlight_swim
     subsegments:
-      - [0x127060, asm, ovl_03/801087F0]
-      - [0x12E380, data, ovl_03/ovl_03]
-      - [0x12E8E0, rodata, ovl_03/ovl_03]
-      - {type: bss, vram: 0x80110140, name: ovl_03/ovl_03}
-  - name: ovl_04
+      - [0x127060, asm, mg_spotlight_swim/801087F0]
+      - [0x12E380, data, mg_spotlight_swim/mg_spotlight_swim]
+      - [0x12E8E0, rodata, mg_spotlight_swim/mg_spotlight_swim]
+      - {type: bss, vram: 0x80110140, name: mg_spotlight_swim/mg_spotlight_swim}
+  - name: mg_boulder_ball
     type: code
     start: 0x12E9B0
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_04
+    symbol_name_format: $VRAM_mg_boulder_ball
     subsegments:
-      - [0x12E9B0, asm, ovl_04/801087F0]
-      - [0x132710, data, ovl_04/ovl_04]
-      - [0x132810, rodata, ovl_04/ovl_04]
-      - {type: bss, vram: 0x8010C6D0, name: ovl_04/ovl_04}
-  - name: ovl_05
+      - [0x12E9B0, asm, mg_boulder_ball/801087F0]
+      - [0x132710, data, mg_boulder_ball/mg_boulder_ball]
+      - [0x132810, rodata, mg_boulder_ball/mg_boulder_ball]
+      - {type: bss, vram: 0x8010C6D0, name: mg_boulder_ball/mg_boulder_ball}
+  - name: mg_crazy_cogs
     type: code
     start: 0x132890
     vram: 0x801087F0
     bss_size: 0x2530
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_05
+    symbol_name_format: $VRAM_mg_crazy_cogs
     subsegments:
-      - [0x132890, asm, ovl_05/801087F0]
-      - [0x138700, data, ovl_05/ovl_05]
-      - [0x138810, rodata, ovl_05/ovl_05]
-      - {type: bss, vram: 0x8010E7E0, name: ovl_05/ovl_05}
-  - name: ovl_06
+      - [0x132890, asm, mg_crazy_cogs/801087F0]
+      - [0x138700, data, mg_crazy_cogs/mg_crazy_cogs]
+      - [0x138810, rodata, mg_crazy_cogs/mg_crazy_cogs]
+      - {type: bss, vram: 0x8010E7E0, name: mg_crazy_cogs/mg_crazy_cogs}
+  - name: mg_hide_and_sneak
     type: code
     start: 0x138880
     vram: 0x801087F0
     bss_size: 0x1A60
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_06
+    symbol_name_format: $VRAM_mg_hide_and_sneak
     subsegments:
-      - [0x138880, asm, ovl_06/801087F0]
-      - [0x13F250, data, ovl_06/ovl_06]
-      - [0x13F490, rodata, ovl_06/ovl_06]
-      - {type: bss, vram: 0x8010F5B0, name: ovl_06/ovl_06}
-  - name: ovl_07
+      - [0x138880, asm, mg_hide_and_sneak/801087F0]
+      - [0x13F250, data, mg_hide_and_sneak/mg_hide_and_sneak]
+      - [0x13F490, rodata, mg_hide_and_sneak/mg_hide_and_sneak]
+      - {type: bss, vram: 0x8010F5B0, name: mg_hide_and_sneak/mg_hide_and_sneak}
+  - name: mg_ridiculous_relay
     type: code
     start: 0x13F640
     vram: 0x801087F0
     bss_size: 0x2B0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_07
+    symbol_name_format: $VRAM_mg_ridiculous_relay
     subsegments:
-      - [0x13F640, asm, ovl_07/801087F0]
-      - [0x14A950, data, ovl_07/ovl_07]
-      - [0x14AB30, rodata, ovl_07/ovl_07]
-      - {type: bss, vram: 0x80114640, name: ovl_07/ovl_07}
-  - name: ovl_08
+      - [0x13F640, asm, mg_ridiculous_relay/801087F0]
+      - [0x14A950, data, mg_ridiculous_relay/mg_ridiculous_relay]
+      - [0x14AB30, rodata, mg_ridiculous_relay/mg_ridiculous_relay]
+      - {type: bss, vram: 0x80114640, name: mg_ridiculous_relay/mg_ridiculous_relay}
+  - name: mg_thwomp_pull
     type: code
     start: 0x14B490
     vram: 0x801087F0
     bss_size: 0x150
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_08
+    symbol_name_format: $VRAM_mg_thwomp_pull
     subsegments:
-      - [0x14B490, asm, ovl_08/801087F0]
-      - [0x154850, data, ovl_08/ovl_08]
-      - [0x154B30, rodata, ovl_08/ovl_08]
-      - {type: bss, vram: 0x801122C0, name: ovl_08/ovl_08}
-  - name: ovl_09
+      - [0x14B490, asm, mg_thwomp_pull/801087F0]
+      - [0x154850, data, mg_thwomp_pull/mg_thwomp_pull]
+      - [0x154B30, rodata, mg_thwomp_pull/mg_thwomp_pull]
+      - {type: bss, vram: 0x801122C0, name: mg_thwomp_pull/mg_thwomp_pull}
+  - name: mg_river_raiders
     type: code
     start: 0x154F60
     vram: 0x801087F0
     bss_size: 0x3420
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_09
+    symbol_name_format: $VRAM_mg_river_raiders
     subsegments:
-      - [0x154F60, asm, ovl_09/801087F0]
-      - [0x15C970, data, ovl_09/ovl_09]
-      - [0x15CEF0, rodata, ovl_09/ovl_09]
-      - {type: bss, vram: 0x80110820, name: ovl_09/ovl_09}
-  - name: ovl_0A
+      - [0x154F60, asm, mg_river_raiders/801087F0]
+      - [0x15C970, data, mg_river_raiders/mg_river_raiders]
+      - [0x15CEF0, rodata, mg_river_raiders/mg_river_raiders]
+      - {type: bss, vram: 0x80110820, name: mg_river_raiders/mg_river_raiders}
+  - name: mg_tidal_toss
     type: code
     start: 0x15CF90
     vram: 0x801087F0
     bss_size: 0x300
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_0A
+    symbol_name_format: $VRAM_mg_tidal_toss
     subsegments:
-      - [0x15CF90, asm, ovl_0A/801087F0]
-      - [0x162060, data, ovl_0A/ovl_0A]
-      - [0x162120, rodata, ovl_0A/ovl_0A]
-      - {type: bss, vram: 0x8010DC30, name: ovl_0A/ovl_0A}
-  - name: ovl_0B
+      - [0x15CF90, asm, mg_tidal_toss/801087F0]
+      - [0x162060, data, mg_tidal_toss/mg_tidal_toss]
+      - [0x162120, rodata, mg_tidal_toss/mg_tidal_toss]
+      - {type: bss, vram: 0x8010DC30, name: mg_tidal_toss/mg_tidal_toss}
+  - name: mg_eatsa_pizza
     type: code
     start: 0x1623D0
     vram: 0x801087F0
     bss_size: 0x180
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_0B
+    symbol_name_format: $VRAM_mg_eatsa_pizza
     subsegments:
-      - [0x1623D0, asm, ovl_0B/801087F0]
-      - [0x165B30, data, ovl_0B/ovl_0B]
-      - [0x165B90, rodata, ovl_0B/ovl_0B]
-      - {type: bss, vram: 0x8010C0B0, name: ovl_0B/ovl_0B}
-  - name: ovl_0C
+      - [0x1623D0, asm, mg_eatsa_pizza/801087F0]
+      - [0x165B30, data, mg_eatsa_pizza/mg_eatsa_pizza]
+      - [0x165B90, rodata, mg_eatsa_pizza/mg_eatsa_pizza]
+      - {type: bss, vram: 0x8010C0B0, name: mg_eatsa_pizza/mg_eatsa_pizza}
+  - name: mg_baby_bowser_broadside
     type: code
     start: 0x165C90
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_0C
+    symbol_name_format: $VRAM_mg_baby_bowser_broadside
     subsegments:
-      - [0x165C90, asm, ovl_0C/801087F0]
-      - [0x16A1C0, asm, ovl_0C/8010CD20]
-      - [0x170050, data, ovl_0C/ovl_0C]
-      - {type: bss, vram: 0x80112E50, name: ovl_0C/ovl_0C}
-  - name: ovl_0D
+      - [0x165C90, asm, mg_baby_bowser_broadside/801087F0]
+      - [0x16A1C0, asm, mg_baby_bowser_broadside/8010CD20]
+      - [0x170050, data, mg_baby_bowser_broadside/mg_baby_bowser_broadside]
+      - {type: bss, vram: 0x80112E50, name: mg_baby_bowser_broadside/mg_baby_bowser_broadside}
+  - name: mg_pump_pump_and_away
     type: code
     start: 0x1702F0
     vram: 0x801087F0
     bss_size: 0x1F50
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_0D
+    symbol_name_format: $VRAM_mg_pump_pump_and_away
     subsegments:
-      - [0x1702F0, asm, ovl_0D/801087F0]
-      - [0x17B7C0, data, ovl_0D/ovl_0D]
-      - [0x17BAC0, rodata, ovl_0D/ovl_0D]
-      - {type: bss, vram: 0x80114530, name: ovl_0D/ovl_0D}
-  - name: ovl_0E
+      - [0x1702F0, asm, mg_pump_pump_and_away/801087F0]
+      - [0x17B7C0, data, mg_pump_pump_and_away/mg_pump_pump_and_away]
+      - [0x17BAC0, rodata, mg_pump_pump_and_away/mg_pump_pump_and_away]
+      - {type: bss, vram: 0x80114530, name: mg_pump_pump_and_away/mg_pump_pump_and_away}
+  - name: mg_hyper_hydrants
     type: code
     start: 0x17C030
     vram: 0x801087F0
     bss_size: 0x100
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_0E
+    symbol_name_format: $VRAM_mg_hyper_hydrants
     subsegments:
-      - [0x17C030, asm, ovl_0E/801087F0]
-      - [0x182470, data, ovl_0E/ovl_0E]
-      - [0x182500, rodata, ovl_0E/ovl_0E]
-      - {type: bss, vram: 0x8010ED90, name: ovl_0E/ovl_0E}
-  - name: ovl_0F
+      - [0x17C030, asm, mg_hyper_hydrants/801087F0]
+      - [0x182470, data, mg_hyper_hydrants/mg_hyper_hydrants]
+      - [0x182500, rodata, mg_hyper_hydrants/mg_hyper_hydrants]
+      - {type: bss, vram: 0x8010ED90, name: mg_hyper_hydrants/mg_hyper_hydrants}
+  - name: mg_picking_panic
     type: code
     start: 0x1825D0
     vram: 0x801087F0
     bss_size: 0x3F0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_0F
+    symbol_name_format: $VRAM_mg_picking_panic
     subsegments:
-      - [0x1825D0, asm, ovl_0F/801087F0]
-      - [0x18B1E0, data, ovl_0F/ovl_0F]
-      - [0x18B3A0, rodata, ovl_0F/ovl_0F]
-      - {type: bss, vram: 0x80111A70, name: ovl_0F/ovl_0F}
-  - name: ovl_10
+      - [0x1825D0, asm, mg_picking_panic/801087F0]
+      - [0x18B1E0, data, mg_picking_panic/mg_picking_panic]
+      - [0x18B3A0, rodata, mg_picking_panic/mg_picking_panic]
+      - {type: bss, vram: 0x80111A70, name: mg_picking_panic/mg_picking_panic}
+  - name: mg_cosmic_coaster
     type: code
     start: 0x18B850
     vram: 0x801087F0
     bss_size: 0x3C0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_10
+    symbol_name_format: $VRAM_mg_cosmic_coaster
     subsegments:
-      - [0x18B850, asm, ovl_10/801087F0]
-      - [0x18F7B0, asm, ovl_10/8010C750]
-      - [0x1919E0, data, ovl_10/ovl_10]
-      - [0x191E60, rodata, ovl_10/ovl_10]
-      - {type: bss, vram: 0x8010EE60, name: ovl_10/ovl_10}
-  - name: ovl_11
+      - [0x18B850, asm, mg_cosmic_coaster/801087F0]
+      - [0x18F7B0, asm, mg_cosmic_coaster/8010C750]
+      - [0x1919E0, data, mg_cosmic_coaster/mg_cosmic_coaster]
+      - [0x191E60, rodata, mg_cosmic_coaster/mg_cosmic_coaster]
+      - {type: bss, vram: 0x8010EE60, name: mg_cosmic_coaster/mg_cosmic_coaster}
+  - name: mg_puddle_paddle
     type: code
     start: 0x191EC0
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_11
+    symbol_name_format: $VRAM_mg_puddle_paddle
     subsegments:
-      - [0x191EC0, asm, ovl_11/801087F0]
-      - [0x19D740, data, ovl_11/ovl_11]
-      - {type: bss, vram: 0x801144A0, name: ovl_11/ovl_11}
-  - name: ovl_12
+      - [0x191EC0, asm, mg_puddle_paddle/801087F0]
+      - [0x19D740, data, mg_puddle_paddle/mg_puddle_paddle]
+      - {type: bss, vram: 0x801144A0, name: mg_puddle_paddle/mg_puddle_paddle}
+  - name: mg_etch_n_catch
     type: code
     start: 0x19DB70
     vram: 0x801087F0
     bss_size: 0x4BC0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_12
+    symbol_name_format: $VRAM_mg_etch_n_catch
     subsegments:
-      - [0x19DB70, asm, ovl_12/801087F0]
-      - [0x1A4870, data, ovl_12/ovl_12]
-      - [0x1A48D0, rodata, ovl_12/ovl_12]
-      - {type: bss, vram: 0x8010F680, name: ovl_12/ovl_12}
-  - name: ovl_13
+      - [0x19DB70, asm, mg_etch_n_catch/801087F0]
+      - [0x1A4870, data, mg_etch_n_catch/mg_etch_n_catch]
+      - [0x1A48D0, rodata, mg_etch_n_catch/mg_etch_n_catch]
+      - {type: bss, vram: 0x8010F680, name: mg_etch_n_catch/mg_etch_n_catch}
+  - name: mg_log_jam
     type: code
     start: 0x1A4A00
     vram: 0x801087F0
     bss_size: 0xE0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_13
+    symbol_name_format: $VRAM_mg_log_jam
     subsegments:
-      - [0x1A4A00, asm, ovl_13/801087F0]
-      - [0x1ACEF0, data, ovl_13/ovl_13]
-      - [0x1AD230, rodata, ovl_13/ovl_13]
-      - {type: bss, vram: 0x801113E0, name: ovl_13/ovl_13}
-  - name: ovl_14
+      - [0x1A4A00, asm, mg_log_jam/801087F0]
+      - [0x1ACEF0, data, mg_log_jam/mg_log_jam]
+      - [0x1AD230, rodata, mg_log_jam/mg_log_jam]
+      - {type: bss, vram: 0x801113E0, name: mg_log_jam/mg_log_jam}
+  - name: mg_slot_synch
     type: code
     start: 0x1AD5F0
     vram: 0x801087F0
     bss_size: 0xE0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_14
+    symbol_name_format: $VRAM_mg_slot_synch
     subsegments:
-      - [0x1AD5F0, asm, ovl_14/801087F0]
-      - [0x1B5440, data, ovl_14/ovl_14]
-      - [0x1B57F0, rodata, ovl_14/ovl_14]
-      - {type: bss, vram: 0x80110D90, name: ovl_14/ovl_14}
-  - name: ovl_15
+      - [0x1AD5F0, asm, mg_slot_synch/801087F0]
+      - [0x1B5440, data, mg_slot_synch/mg_slot_synch]
+      - [0x1B57F0, rodata, mg_slot_synch/mg_slot_synch]
+      - {type: bss, vram: 0x80110D90, name: mg_slot_synch/mg_slot_synch}
+  - name: mg_treadmill_grill
     type: code
     start: 0x1B5B90
     vram: 0x801087F0
     bss_size: 0x190
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_15
+    symbol_name_format: $VRAM_mg_treadmill_grill
     subsegments:
-      - [0x1B5B90, asm, ovl_15/801087F0]
-      - [0x1BB170, data, ovl_15/ovl_15]
-      - [0x1BB460, rodata, ovl_15/ovl_15]
-      - {type: bss, vram: 0x8010E130, name: ovl_15/ovl_15}
-  - name: ovl_16
+      - [0x1B5B90, asm, mg_treadmill_grill/801087F0]
+      - [0x1BB170, data, mg_treadmill_grill/mg_treadmill_grill]
+      - [0x1BB460, rodata, mg_treadmill_grill/mg_treadmill_grill]
+      - {type: bss, vram: 0x8010E130, name: mg_treadmill_grill/mg_treadmill_grill}
+  - name: mg_toadstool_titan
     type: code
     start: 0x1BB4D0
     vram: 0x801087F0
     bss_size: 0x2B0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_16
+    symbol_name_format: $VRAM_mg_toadstool_titan
     subsegments:
-      - [0x1BB4D0, asm, ovl_16/801087F0]
-      - [0x1C48D0, data, ovl_16/ovl_16]
-      - [0x1C4A20, rodata, ovl_16/ovl_16]
-      - {type: bss, vram: 0x80112220, name: ovl_16/ovl_16}
-  - name: ovl_17
+      - [0x1BB4D0, asm, mg_toadstool_titan/801087F0]
+      - [0x1C48D0, data, mg_toadstool_titan/mg_toadstool_titan]
+      - [0x1C4A20, rodata, mg_toadstool_titan/mg_toadstool_titan]
+      - {type: bss, vram: 0x80112220, name: mg_toadstool_titan/mg_toadstool_titan}
+  - name: mg_aces_high
     type: code
     start: 0x1C4F00
     vram: 0x801087F0
     bss_size: 0xE0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_17
+    symbol_name_format: $VRAM_mg_aces_high
     subsegments:
-      - [0x1C4F00, asm, ovl_17/801087F0]
-      - [0x1CD080, asm, ovl_17/80110970]
-      - [0x1CD0A0, data, ovl_17/ovl_17]
-      - [0x1CD240, rodata, ovl_17/ovl_17]
-      - {type: bss, vram: 0x80110CA0, name: ovl_17/ovl_17}
-  - name: ovl_18
+      - [0x1C4F00, asm, mg_aces_high/801087F0]
+      - [0x1CD080, asm, mg_aces_high/80110970]
+      - [0x1CD0A0, data, mg_aces_high/mg_aces_high]
+      - [0x1CD240, rodata, mg_aces_high/mg_aces_high]
+      - {type: bss, vram: 0x80110CA0, name: mg_aces_high/mg_aces_high}
+  - name: mg_bounce_n_trounce
     type: code
     start: 0x1CD3B0
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_18
+    symbol_name_format: $VRAM_mg_bounce_n_trounce
     subsegments:
-      - [0x1CD3B0, asm, ovl_18/801087F0]
-      - [0x1D25A0, asm, ovl_18/8010D9E0]
-      - [0x1D25C0, data, ovl_18/ovl_18]
-      - [0x1D27A0, rodata, ovl_18/ovl_18]
-      - {type: bss, vram: 0x8010DD00, name: ovl_18/ovl_18}
-  - name: ovl_19
+      - [0x1CD3B0, asm, mg_bounce_n_trounce/801087F0]
+      - [0x1D25A0, asm, mg_bounce_n_trounce/8010D9E0]
+      - [0x1D25C0, data, mg_bounce_n_trounce/mg_bounce_n_trounce]
+      - [0x1D27A0, rodata, mg_bounce_n_trounce/mg_bounce_n_trounce]
+      - {type: bss, vram: 0x8010DD00, name: mg_bounce_n_trounce/mg_bounce_n_trounce}
+  - name: mg_ice_rink_risk
     type: code
     start: 0x1D28C0
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_19
+    symbol_name_format: $VRAM_mg_ice_rink_risk
     subsegments:
-      - [0x1D28C0, asm, ovl_19/801087F0]
-      - [0x1D5470, data, ovl_19/ovl_19]
-      - [0x1D55D0, rodata, ovl_19/ovl_19]
-      - {type: bss, vram: 0x8010B520, name: ovl_19/ovl_19}
-  - name: ovl_1A
+      - [0x1D28C0, asm, mg_ice_rink_risk/801087F0]
+      - [0x1D5470, data, mg_ice_rink_risk/mg_ice_rink_risk]
+      - [0x1D55D0, rodata, mg_ice_rink_risk/mg_ice_rink_risk]
+      - {type: bss, vram: 0x8010B520, name: mg_ice_rink_risk/mg_ice_rink_risk}
+  - name: mg_locked_out
     type: code
     start: 0x1D55F0
     vram: 0x801087F0
     bss_size: 0x190
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_1A
+    symbol_name_format: $VRAM_mg_locked_out
     subsegments:
-      - [0x1D55F0, asm, ovl_1A/801087F0]
-      - [0x1D9D60, data, ovl_1A/ovl_1A]
-      - [0x1D9E50, rodata, ovl_1A/ovl_1A]
-      - {type: bss, vram: 0x8010D3D0, name: ovl_1A/ovl_1A}
-  - name: ovl_1B
+      - [0x1D55F0, asm, mg_locked_out/801087F0]
+      - [0x1D9D60, data, mg_locked_out/mg_locked_out]
+      - [0x1D9E50, rodata, mg_locked_out/mg_locked_out]
+      - {type: bss, vram: 0x8010D3D0, name: mg_locked_out/mg_locked_out}
+  - name: mg_chip_shot_challenge
     type: code
     start: 0x1DA1D0
     vram: 0x801087F0
     bss_size: 0xA0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_1B
+    symbol_name_format: $VRAM_mg_chip_shot_challenge
     subsegments:
-      - [0x1DA1D0, asm, ovl_1B/801087F0]
-      - [0x1DF050, data, ovl_1B/ovl_1B]
-      - [0x1DF1F0, rodata, ovl_1B/ovl_1B]
-      - {type: bss, vram: 0x8010D8B0, name: ovl_1B/ovl_1B}
-  - name: ovl_1C
+      - [0x1DA1D0, asm, mg_chip_shot_challenge/801087F0]
+      - [0x1DF050, data, mg_chip_shot_challenge/mg_chip_shot_challenge]
+      - [0x1DF1F0, rodata, mg_chip_shot_challenge/mg_chip_shot_challenge]
+      - {type: bss, vram: 0x8010D8B0, name: mg_chip_shot_challenge/mg_chip_shot_challenge}
+  - name: mg_parasol_plummet
     type: code
     start: 0x1DF290
     vram: 0x801087F0
     bss_size: 0x1C0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_1C
+    symbol_name_format: $VRAM_mg_parasol_plummet
     subsegments:
-      - [0x1DF290, asm, ovl_1C/801087F0]
-      - [0x1E4190, data, ovl_1C/ovl_1C]
-      - [0x1E41E0, rodata, ovl_1C/ovl_1C]
-      - {type: bss, vram: 0x8010D9A0, name: ovl_1C/ovl_1C}
-  - name: ovl_1D
+      - [0x1DF290, asm, mg_parasol_plummet/801087F0]
+      - [0x1E4190, data, mg_parasol_plummet/mg_parasol_plummet]
+      - [0x1E41E0, rodata, mg_parasol_plummet/mg_parasol_plummet]
+      - {type: bss, vram: 0x8010D9A0, name: mg_parasol_plummet/mg_parasol_plummet}
+  - name: mg_messy_memory
     type: code
     start: 0x1E4440
     vram: 0x801087F0
     bss_size: 0x47A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_1D
+    symbol_name_format: $VRAM_mg_messy_memory
     subsegments:
-      - [0x1E4440, asm, ovl_1D/801087F0]
-      - [0x1EFA60, data, ovl_1D/ovl_1D]
-      - [0x1EFF00, rodata, ovl_1D/ovl_1D]
-      - {type: bss, vram: 0x80114450, name: ovl_1D/ovl_1D}
-  - name: ovl_1E
+      - [0x1E4440, asm, mg_messy_memory/801087F0]
+      - [0x1EFA60, data, mg_messy_memory/mg_messy_memory]
+      - [0x1EFF00, rodata, mg_messy_memory/mg_messy_memory]
+      - {type: bss, vram: 0x80114450, name: mg_messy_memory/mg_messy_memory}
+  - name: mg_picture_imperfect
     type: code
     start: 0x1F00A0
     vram: 0x801087F0
     bss_size: 0x1B0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_1E
+    symbol_name_format: $VRAM_mg_picture_imperfect
     subsegments:
-      - [0x1F00A0, asm, ovl_1E/801087F0]
-      - [0x1F46E0, data, ovl_1E/ovl_1E]
-      - [0x1F4760, rodata, ovl_1E/ovl_1E]
-      - {type: bss, vram: 0x8010CF60, name: ovl_1E/ovl_1E}
-  - name: ovl_1F
+      - [0x1F00A0, asm, mg_picture_imperfect/801087F0]
+      - [0x1F46E0, data, mg_picture_imperfect/mg_picture_imperfect]
+      - [0x1F4760, rodata, mg_picture_imperfect/mg_picture_imperfect]
+      - {type: bss, vram: 0x8010CF60, name: mg_picture_imperfect/mg_picture_imperfect}
+  - name: mg_marios_puzzle_party
     type: code
     start: 0x1F4810
     vram: 0x801087F0
     bss_size: 0x6600
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_1F
+    symbol_name_format: $VRAM_mg_marios_puzzle_party
     subsegments:
-      - [0x1F4810, asm, ovl_1F/801087F0]
-      - [0x1FE3E0, asm, ovl_1F/801123C0]
-      - [0x1FEEF0, data, ovl_1F/ovl_1F]
-      - [0x1FF130, rodata, ovl_1F/ovl_1F]
-      - {type: bss, vram: 0x80113130, name: ovl_1F/ovl_1F}
-  - name: ovl_20
+      - [0x1F4810, asm, mg_marios_puzzle_party/801087F0]
+      - [0x1FE3E0, asm, mg_marios_puzzle_party/801123C0]
+      - [0x1FEEF0, data, mg_marios_puzzle_party/mg_marios_puzzle_party]
+      - [0x1FF130, rodata, mg_marios_puzzle_party/mg_marios_puzzle_party]
+      - {type: bss, vram: 0x80113130, name: mg_marios_puzzle_party/mg_marios_puzzle_party}
+  - name: mg_the_beat_goes_on
     type: code
     start: 0x1FF150
     vram: 0x801087F0
     bss_size: 0x140
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_20
+    symbol_name_format: $VRAM_mg_the_beat_goes_on
     subsegments:
-      - [0x1FF150, asm, ovl_20/801087F0]
-      - [0x205A30, data, ovl_20/ovl_20]
-      - [0x205B40, rodata, ovl_20/ovl_20]
-      - {type: bss, vram: 0x8010F2B0, name: ovl_20/ovl_20}
-  - name: ovl_21
+      - [0x1FF150, asm, mg_the_beat_goes_on/801087F0]
+      - [0x205A30, data, mg_the_beat_goes_on/mg_the_beat_goes_on]
+      - [0x205B40, rodata, mg_the_beat_goes_on/mg_the_beat_goes_on]
+      - {type: bss, vram: 0x8010F2B0, name: mg_the_beat_goes_on/mg_the_beat_goes_on}
+  - name: mg_mpiq
     type: code
     start: 0x205C10
     vram: 0x801087F0
     bss_size: 0x680
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_21
+    symbol_name_format: $VRAM_mg_mpiq
     subsegments:
-      - [0x205C10, asm, ovl_21/801087F0]
-      - [0x20C8F0, data, ovl_21/ovl_21]
-      - [0x20C970, rodata, ovl_21/ovl_21]
-      - {type: bss, vram: 0x8010F800, name: ovl_21/ovl_21}
-  - name: ovl_22
+      - [0x205C10, asm, mg_mpiq/801087F0]
+      - [0x20C8F0, data, mg_mpiq/mg_mpiq]
+      - [0x20C970, rodata, mg_mpiq/mg_mpiq]
+      - {type: bss, vram: 0x8010F800, name: mg_mpiq/mg_mpiq}
+  - name: mg_curtain_call
     type: code
     start: 0x20CC20
     vram: 0x801087F0
     bss_size: 0x1A90
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_22
+    symbol_name_format: $VRAM_mg_curtain_call
     subsegments:
-      - [0x20CC20, asm, ovl_22/801087F0]
-      - [0x212340, data, ovl_22/ovl_22]
-      - [0x212610, rodata, ovl_22/ovl_22]
-      - {type: bss, vram: 0x8010E300, name: ovl_22/ovl_22}
-  - name: ovl_23
+      - [0x20CC20, asm, mg_curtain_call/801087F0]
+      - [0x212340, data, mg_curtain_call/mg_curtain_call]
+      - [0x212610, rodata, mg_curtain_call/mg_curtain_call]
+      - {type: bss, vram: 0x8010E300, name: mg_curtain_call/mg_curtain_call}
+  - name: mg_water_whirled
     type: code
     start: 0x212730
     vram: 0x801087F0
     bss_size: 0x730
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_23
+    symbol_name_format: $VRAM_mg_water_whirled
     subsegments:
-      - [0x212730, asm, ovl_23/801087F0]
-      - [0x216EF0, data, ovl_23/ovl_23]
-      - [0x217290, rodata, ovl_23/ovl_23]
-      - {type: bss, vram: 0x8010D3B0, name: ovl_23/ovl_23}
-  - name: ovl_24
+      - [0x212730, asm, mg_water_whirled/801087F0]
+      - [0x216EF0, data, mg_water_whirled/mg_water_whirled]
+      - [0x217290, rodata, mg_water_whirled/mg_water_whirled]
+      - {type: bss, vram: 0x8010D3B0, name: mg_water_whirled/mg_water_whirled}
+  - name: mg_frigid_bridges
     type: code
     start: 0x2172F0
     vram: 0x801087F0
     bss_size: 0x37B0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_24
+    symbol_name_format: $VRAM_mg_frigid_bridges
     subsegments:
-      - [0x2172F0, asm, ovl_24/801087F0]
-      - [0x21D740, asm, ovl_24/8010EC40]
-      - [0x21E870, data, ovl_24/ovl_24]
-      - [0x21EBA0, rodata, ovl_24/ovl_24]
-      - {type: bss, vram: 0x80110190, name: ovl_24/ovl_24}
-  - name: ovl_25
+      - [0x2172F0, asm, mg_frigid_bridges/801087F0]
+      - [0x21D740, asm, mg_frigid_bridges/8010EC40]
+      - [0x21E870, data, mg_frigid_bridges/mg_frigid_bridges]
+      - [0x21EBA0, rodata, mg_frigid_bridges/mg_frigid_bridges]
+      - {type: bss, vram: 0x80110190, name: mg_frigid_bridges/mg_frigid_bridges}
+  - name: mg_awful_tower
     type: code
     start: 0x21EC90
     vram: 0x801087F0
     bss_size: 0x330
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_25
+    symbol_name_format: $VRAM_mg_awful_tower
     subsegments:
-      - [0x21EC90, asm, ovl_25/801087F0]
-      - [0x225E50, data, ovl_25/ovl_25]
-      - [0x226080, rodata, ovl_25/ovl_25]
-      - {type: bss, vram: 0x8010FF20, name: ovl_25/ovl_25}
-  - name: ovl_26
+      - [0x21EC90, asm, mg_awful_tower/801087F0]
+      - [0x225E50, data, mg_awful_tower/mg_awful_tower]
+      - [0x226080, rodata, mg_awful_tower/mg_awful_tower]
+      - {type: bss, vram: 0x8010FF20, name: mg_awful_tower/mg_awful_tower}
+  - name: mg_cheep_cheep_chase
     type: code
     start: 0x2263C0
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_26
+    symbol_name_format: $VRAM_mg_cheep_cheep_chase
     subsegments:
-      - [0x2263C0, asm, ovl_26/801087F0]
-      - [0x22EA30, data, ovl_26/ovl_26]
-      - {type: bss, vram: 0x801111B0, name: ovl_26/ovl_26}
-  - name: ovl_27
+      - [0x2263C0, asm, mg_cheep_cheep_chase/801087F0]
+      - [0x22EA30, data, mg_cheep_cheep_chase/mg_cheep_cheep_chase]
+      - {type: bss, vram: 0x801111B0, name: mg_cheep_cheep_chase/mg_cheep_cheep_chase}
+  - name: mg_pipe_cleaners
     type: code
     start: 0x22ED80
     vram: 0x801087F0
     bss_size: 0xAB0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_27
+    symbol_name_format: $VRAM_mg_pipe_cleaners
     subsegments:
-      - [0x22ED80, asm, ovl_27/801087F0]
-      - [0x2332A0, data, ovl_27/ovl_27]
-      - [0x233590, rodata, ovl_27/ovl_27]
-      - {type: bss, vram: 0x8010D100, name: ovl_27/ovl_27}
-  - name: ovl_28
+      - [0x22ED80, asm, mg_pipe_cleaners/801087F0]
+      - [0x2332A0, data, mg_pipe_cleaners/mg_pipe_cleaners]
+      - [0x233590, rodata, mg_pipe_cleaners/mg_pipe_cleaners]
+      - {type: bss, vram: 0x8010D100, name: mg_pipe_cleaners/mg_pipe_cleaners}
+  - name: mg_snowball_summit
     type: code
     start: 0x233690
     vram: 0x801087F0
     bss_size: 0xA20
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_28
+    symbol_name_format: $VRAM_mg_snowball_summit
     subsegments:
-      - [0x233690, asm, ovl_28/801087F0]
-      - [0x23D240, data, ovl_28/ovl_28]
-      - [0x23D3B0, rodata, ovl_28/ovl_28]
-      - {type: bss, vram: 0x801126D0, name: ovl_28/ovl_28}
-  - name: ovl_29
+      - [0x233690, asm, mg_snowball_summit/801087F0]
+      - [0x23D240, data, mg_snowball_summit/mg_snowball_summit]
+      - [0x23D3B0, rodata, mg_snowball_summit/mg_snowball_summit]
+      - {type: bss, vram: 0x801126D0, name: mg_snowball_summit/mg_snowball_summit}
+  - name: mg_all_fired_up
     type: code
     start: 0x23D570
     vram: 0x801087F0
     bss_size: 0x1A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_29
+    symbol_name_format: $VRAM_mg_all_fired_up
     subsegments:
-      - [0x23D570, asm, ovl_29/801087F0]
-      - [0x241500, data, ovl_29/ovl_29]
-      - [0x241640, rodata, ovl_29/ovl_29]
-      - {type: bss, vram: 0x8010C910, name: ovl_29/ovl_29}
-  - name: ovl_2A
+      - [0x23D570, asm, mg_all_fired_up/801087F0]
+      - [0x241500, data, mg_all_fired_up/mg_all_fired_up]
+      - [0x241640, rodata, mg_all_fired_up/mg_all_fired_up]
+      - {type: bss, vram: 0x8010C910, name: mg_all_fired_up/mg_all_fired_up}
+  - name: mg_stacked_deck
     type: code
     start: 0x241690
     vram: 0x801087F0
     bss_size: 0x1A90
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_2A
+    symbol_name_format: $VRAM_mg_stacked_deck
     subsegments:
-      - [0x241690, asm, ovl_2A/801087F0]
-      - [0x24AF80, data, ovl_2A/ovl_2A]
-      - [0x24B120, rodata, ovl_2A/ovl_2A]
-      - {type: bss, vram: 0x80112540, name: ovl_2A/ovl_2A}
-  - name: ovl_2B
+      - [0x241690, asm, mg_stacked_deck/801087F0]
+      - [0x24AF80, data, mg_stacked_deck/mg_stacked_deck]
+      - [0x24B120, rodata, mg_stacked_deck/mg_stacked_deck]
+      - {type: bss, vram: 0x80112540, name: mg_stacked_deck/mg_stacked_deck}
+  - name: mg_three_door_monty
     type: code
     start: 0x24B3E0
     vram: 0x801087F0
     bss_size: 0x1A30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_2B
+    symbol_name_format: $VRAM_mg_three_door_monty
     subsegments:
-      - [0x24B3E0, asm, ovl_2B/801087F0]
-      - [0x252750, data, ovl_2B/ovl_2B]
-      - [0x252970, rodata, ovl_2B/ovl_2B]
-      - {type: bss, vram: 0x80110080, name: ovl_2B/ovl_2B}
-  - name: ovl_2C
+      - [0x24B3E0, asm, mg_three_door_monty/801087F0]
+      - [0x252750, data, mg_three_door_monty/mg_three_door_monty]
+      - [0x252970, rodata, mg_three_door_monty/mg_three_door_monty]
+      - {type: bss, vram: 0x80110080, name: mg_three_door_monty/mg_three_door_monty}
+  - name: mg_rockin_raceway
     type: code
     start: 0x252C70
     vram: 0x801087F0
     bss_size: 0x1A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_2C
+    symbol_name_format: $VRAM_mg_rockin_raceway
     subsegments:
-      - [0x252C70, asm, ovl_2C/801087F0]
-      - [0x25E1B0, data, ovl_2C/ovl_2C]
-      - [0x25EA30, rodata, ovl_2C/ovl_2C]
-      - {type: bss, vram: 0x80114910, name: ovl_2C/ovl_2C}
-  - name: ovl_2D
+      - [0x252C70, asm, mg_rockin_raceway/801087F0]
+      - [0x25E1B0, data, mg_rockin_raceway/mg_rockin_raceway]
+      - [0x25EA30, rodata, mg_rockin_raceway/mg_rockin_raceway]
+      - {type: bss, vram: 0x80114910, name: mg_rockin_raceway/mg_rockin_raceway}
+  - name: mg_merry_go_chomp
     type: code
     start: 0x25ED90
     vram: 0x801087F0
     bss_size: 0x1AD0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_2D
+    symbol_name_format: $VRAM_mg_merry_go_chomp
     subsegments:
-      - [0x25ED90, asm, ovl_2D/801087F0]
-      - [0x265530, data, ovl_2D/ovl_2D]
-      - [0x2656B0, rodata, ovl_2D/ovl_2D]
-      - {type: bss, vram: 0x8010F260, name: ovl_2D/ovl_2D}
-  - name: ovl_2E
+      - [0x25ED90, asm, mg_merry_go_chomp/801087F0]
+      - [0x265530, data, mg_merry_go_chomp/mg_merry_go_chomp]
+      - [0x2656B0, rodata, mg_merry_go_chomp/mg_merry_go_chomp]
+      - {type: bss, vram: 0x8010F260, name: mg_merry_go_chomp/mg_merry_go_chomp}
+  - name: mg_slap_down
     type: code
     start: 0x265800
     vram: 0x801087F0
     bss_size: 0x1A70
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_2E
+    symbol_name_format: $VRAM_mg_slap_down
     subsegments:
-      - [0x265800, asm, ovl_2E/801087F0]
-      - [0x26A500, data, ovl_2E/ovl_2E]
-      - [0x26A7C0, rodata, ovl_2E/ovl_2E]
-      - {type: bss, vram: 0x8010D860, name: ovl_2E/ovl_2E}
-  - name: ovl_2F
+      - [0x265800, asm, mg_slap_down/801087F0]
+      - [0x26A500, data, mg_slap_down/mg_slap_down]
+      - [0x26A7C0, rodata, mg_slap_down/mg_slap_down]
+      - {type: bss, vram: 0x8010D860, name: mg_slap_down/mg_slap_down}
+  - name: mg_storm_chasers
     type: code
     start: 0x26A870
     vram: 0x801087F0
     bss_size: 0x2E0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_2F
+    symbol_name_format: $VRAM_mg_storm_chasers
     subsegments:
-      - [0x26A870, asm, ovl_2F/801087F0]
-      - [0x271780, data, ovl_2F/ovl_2F]
-      - [0x271A20, rodata, ovl_2F/ovl_2F]
-      - {type: bss, vram: 0x8010FAF0, name: ovl_2F/ovl_2F}
-  - name: ovl_30
+      - [0x26A870, asm, mg_storm_chasers/801087F0]
+      - [0x271780, data, mg_storm_chasers/mg_storm_chasers]
+      - [0x271A20, rodata, mg_storm_chasers/mg_storm_chasers]
+      - {type: bss, vram: 0x8010FAF0, name: mg_storm_chasers/mg_storm_chasers}
+  - name: mg_eye_sore
     type: code
     start: 0x271B70
     vram: 0x801087F0
     bss_size: 0x1D20
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_30
+    symbol_name_format: $VRAM_mg_eye_sore
     subsegments:
-      - [0x271B70, asm, ovl_30/801087F0]
-      - [0x276DE0, data, ovl_30/ovl_30]
-      - [0x276FF0, rodata, ovl_30/ovl_30]
-      - {type: bss, vram: 0x8010DD70, name: ovl_30/ovl_30}
-  - name: ovl_31
+      - [0x271B70, asm, mg_eye_sore/801087F0]
+      - [0x276DE0, data, mg_eye_sore/mg_eye_sore]
+      - [0x276FF0, rodata, mg_eye_sore/mg_eye_sore]
+      - {type: bss, vram: 0x8010DD70, name: mg_eye_sore/mg_eye_sore}
+  - name: mg_vine_with_me
     type: code
     start: 0x2770F0
     vram: 0x801087F0
     bss_size: 0x3110
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_31
+    symbol_name_format: $VRAM_mg_vine_with_me
     subsegments:
-      - [0x2770F0, asm, ovl_31/801087F0]
-      - [0x2832A0, data, ovl_31/ovl_31]
-      - [0x283450, rodata, ovl_31/ovl_31]
-      - {type: bss, vram: 0x801153E0, name: ovl_31/ovl_31}
-  - name: ovl_32
+      - [0x2770F0, asm, mg_vine_with_me/801087F0]
+      - [0x2832A0, data, mg_vine_with_me/mg_vine_with_me]
+      - [0x283450, rodata, mg_vine_with_me/mg_vine_with_me]
+      - {type: bss, vram: 0x801153E0, name: mg_vine_with_me/mg_vine_with_me}
+  - name: mg_popgun_pick_off
     type: code
     start: 0x283CE0
     vram: 0x801087F0
     bss_size: 0x1310
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_32
+    symbol_name_format: $VRAM_mg_popgun_pick_off
     subsegments:
-      - [0x283CE0, asm, ovl_32/801087F0]
-      - [0x28A8D0, data, ovl_32/ovl_32]
-      - [0x28ACB0, rodata, ovl_32/ovl_32]
-      - {type: bss, vram: 0x8010FA20, name: ovl_32/ovl_32}
-  - name: ovl_33
+      - [0x283CE0, asm, mg_popgun_pick_off/801087F0]
+      - [0x28A8D0, data, mg_popgun_pick_off/mg_popgun_pick_off]
+      - [0x28ACB0, rodata, mg_popgun_pick_off/mg_popgun_pick_off]
+      - {type: bss, vram: 0x8010FA20, name: mg_popgun_pick_off/mg_popgun_pick_off}
+  - name: mg_end_of_the_line
     type: code
     start: 0x28AF10
     vram: 0x801087F0
     bss_size: 0xB0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_33
+    symbol_name_format: $VRAM_mg_end_of_the_line
     subsegments:
-      - [0x28AF10, asm, ovl_33/801087F0]
-      - [0x291AF0, asm, ovl_33/8010F3D0]
-      - [0x291B10, data, ovl_33/ovl_33]
-      - [0x291C50, rodata, ovl_33/ovl_33]
-      - {type: bss, vram: 0x8010F580, name: ovl_33/ovl_33}
-  - name: ovl_34
+      - [0x28AF10, asm, mg_end_of_the_line/801087F0]
+      - [0x291AF0, asm, mg_end_of_the_line/8010F3D0]
+      - [0x291B10, data, mg_end_of_the_line/mg_end_of_the_line]
+      - [0x291C50, rodata, mg_end_of_the_line/mg_end_of_the_line]
+      - {type: bss, vram: 0x8010F580, name: mg_end_of_the_line/mg_end_of_the_line}
+  - name: mg_bowser_toss
     type: code
     start: 0x291CA0
     vram: 0x801087F0
     bss_size: 0x90
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_34
+    symbol_name_format: $VRAM_mg_bowser_toss
     subsegments:
-      - [0x291CA0, asm, ovl_34/801087F0]
-      - [0x29B450, data, ovl_34/ovl_34]
-      - [0x29B850, rodata, ovl_34/ovl_34]
-      - {type: bss, vram: 0x801129A0, name: ovl_34/ovl_34}
-  - name: ovl_35
+      - [0x291CA0, asm, mg_bowser_toss/801087F0]
+      - [0x29B450, data, mg_bowser_toss/mg_bowser_toss]
+      - [0x29B850, rodata, mg_bowser_toss/mg_bowser_toss]
+      - {type: bss, vram: 0x801129A0, name: mg_bowser_toss/mg_bowser_toss}
+  - name: mg_baby_bowser_bonkers
     type: code
     start: 0x29BE50
     vram: 0x801087F0
     bss_size: 0x130
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_35
+    symbol_name_format: $VRAM_mg_baby_bowser_bonkers
     subsegments:
-      - [0x29BE50, asm, ovl_35/801087F0]
-      - [0x2A18B0, data, ovl_35/ovl_35]
-      - [0x2A1E20, rodata, ovl_35/ovl_35]
-      - {type: bss, vram: 0x8010EA50, name: ovl_35/ovl_35}
-  - name: ovl_36
+      - [0x29BE50, asm, mg_baby_bowser_bonkers/801087F0]
+      - [0x2A18B0, data, mg_baby_bowser_bonkers/mg_baby_bowser_bonkers]
+      - [0x2A1E20, rodata, mg_baby_bowser_bonkers/mg_baby_bowser_bonkers]
+      - {type: bss, vram: 0x8010EA50, name: mg_baby_bowser_bonkers/mg_baby_bowser_bonkers}
+  - name: mg_motor_rooter
     type: code
     start: 0x2A20B0
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_36
+    symbol_name_format: $VRAM_mg_motor_rooter
     subsegments:
-      - [0x2A20B0, asm, ovl_36/801087F0]
-      - [0x2AA4D0, asm, ovl_36/80110C10]
-      - [0x2ADC60, data, ovl_36/ovl_36]
-      - [0x2AFE50, rodata, ovl_36/ovl_36]
-      - {type: bss, vram: 0x80116610, name: ovl_36/ovl_36}
-  - name: ovl_37
+      - [0x2A20B0, asm, mg_motor_rooter/801087F0]
+      - [0x2AA4D0, asm, mg_motor_rooter/80110C10]
+      - [0x2ADC60, data, mg_motor_rooter/mg_motor_rooter]
+      - [0x2AFE50, rodata, mg_motor_rooter/mg_motor_rooter]
+      - {type: bss, vram: 0x80116610, name: mg_motor_rooter/mg_motor_rooter}
+  - name: mg_silly_screws
     type: code
     start: 0x2AFED0
     vram: 0x801087F0
     bss_size: 0x20
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_37
+    symbol_name_format: $VRAM_mg_silly_screws
     subsegments:
-      - [0x2AFED0, asm, ovl_37/801087F0]
-      - [0x2B57A0, asm, ovl_37/8010E0C0]
-      - [0x2B6350, data, ovl_37/ovl_37]
-      - [0x2B6460, rodata, ovl_37/ovl_37]
-      - {type: bss, vram: 0x8010EDD0, name: ovl_37/ovl_37}
-  - name: ovl_38
+      - [0x2AFED0, asm, mg_silly_screws/801087F0]
+      - [0x2B57A0, asm, mg_silly_screws/8010E0C0]
+      - [0x2B6350, data, mg_silly_screws/mg_silly_screws]
+      - [0x2B6460, rodata, mg_silly_screws/mg_silly_screws]
+      - {type: bss, vram: 0x8010EDD0, name: mg_silly_screws/mg_silly_screws}
+  - name: mg_crowd_cover
     type: code
     start: 0x2B64B0
     vram: 0x801087F0
     bss_size: 0xA70
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_38
+    symbol_name_format: $VRAM_mg_crowd_cover
     subsegments:
-      - [0x2B64B0, asm, ovl_38/801087F0]
-      - [0x2BD1D0, data, ovl_38/ovl_38]
-      - [0x2BD660, rodata, ovl_38/ovl_38]
-      - {type: bss, vram: 0x8010FDD0, name: ovl_38/ovl_38}
-  - name: ovl_39
+      - [0x2B64B0, asm, mg_crowd_cover/801087F0]
+      - [0x2BD1D0, data, mg_crowd_cover/mg_crowd_cover]
+      - [0x2BD660, rodata, mg_crowd_cover/mg_crowd_cover]
+      - {type: bss, vram: 0x8010FDD0, name: mg_crowd_cover/mg_crowd_cover}
+  - name: mg_tick_tock_hop
     type: code
     start: 0x2BDA90
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_39
+    symbol_name_format: $VRAM_mg_tick_tock_hop
     subsegments:
-      - [0x2BDA90, asm, ovl_39/801087F0]
-      - [0x2C1AF0, asm, ovl_39/8010C850]
-      - [0x2C6590, data, ovl_39/ovl_39]
-      - {type: bss, vram: 0x80111530, name: ovl_39/ovl_39}
-  - name: ovl_3A
+      - [0x2BDA90, asm, mg_tick_tock_hop/801087F0]
+      - [0x2C1AF0, asm, mg_tick_tock_hop/8010C850]
+      - [0x2C6590, data, mg_tick_tock_hop/mg_tick_tock_hop]
+      - {type: bss, vram: 0x80111530, name: mg_tick_tock_hop/mg_tick_tock_hop}
+  - name: mg_fowl_play
     type: code
     start: 0x2C67D0
     vram: 0x801087F0
     bss_size: 0x240
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_3A
+    symbol_name_format: $VRAM_mg_fowl_play
     subsegments:
-      - [0x2C67D0, asm, ovl_3A/801087F0]
-      - [0x2CF5D0, data, ovl_3A/ovl_3A]
-      - [0x2CFB10, rodata, ovl_3A/ovl_3A]
-      - {type: bss, vram: 0x80112050, name: ovl_3A/ovl_3A}
-  - name: ovl_3B
+      - [0x2C67D0, asm, mg_fowl_play/801087F0]
+      - [0x2CF5D0, data, mg_fowl_play/mg_fowl_play]
+      - [0x2CFB10, rodata, mg_fowl_play/mg_fowl_play]
+      - {type: bss, vram: 0x80112050, name: mg_fowl_play/mg_fowl_play}
+  - name: mg_winners_wheel
     type: code
     start: 0x2D0030
     vram: 0x801087F0
     bss_size: 0x70
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_3B
+    symbol_name_format: $VRAM_mg_winners_wheel
     subsegments:
-      - [0x2D0030, asm, ovl_3B/801087F0]
-      - [0x2D48F0, data, ovl_3B/ovl_3B]
-      - [0x2D4960, rodata, ovl_3B/ovl_3B]
-      - {type: bss, vram: 0x8010D2B0, name: ovl_3B/ovl_3B}
-  - name: ovl_3C
+      - [0x2D0030, asm, mg_winners_wheel/801087F0]
+      - [0x2D48F0, data, mg_winners_wheel/mg_winners_wheel]
+      - [0x2D4960, rodata, mg_winners_wheel/mg_winners_wheel]
+      - {type: bss, vram: 0x8010D2B0, name: mg_winners_wheel/mg_winners_wheel}
+  - name: mg_hey_batter_batter
     type: code
     start: 0x2D4AF0
     vram: 0x801087F0
     bss_size: 0xA0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_3C
+    symbol_name_format: $VRAM_mg_hey_batter_batter
     subsegments:
-      - [0x2D4AF0, asm, ovl_3C/801087F0]
-      - [0x2D8CB0, data, ovl_3C/ovl_3C]
-      - [0x2D8EF0, rodata, ovl_3C/ovl_3C]
-      - {type: bss, vram: 0x8010CCF0, name: ovl_3C/ovl_3C}
-  - name: ovl_3D
+      - [0x2D4AF0, asm, mg_hey_batter_batter/801087F0]
+      - [0x2D8CB0, data, mg_hey_batter_batter/mg_hey_batter_batter]
+      - [0x2D8EF0, rodata, mg_hey_batter_batter/mg_hey_batter_batter]
+      - {type: bss, vram: 0x8010CCF0, name: mg_hey_batter_batter/mg_hey_batter_batter}
+  - name: mg_bobbing_bow_loons
     type: code
     start: 0x2D8FF0
     vram: 0x801087F0
     bss_size: 0x70
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_3D
+    symbol_name_format: $VRAM_mg_bobbing_bow_loons
     subsegments:
-      - [0x2D8FF0, asm, ovl_3D/801087F0]
-      - [0x2DCD70, data, ovl_3D/ovl_3D]
-      - [0x2DCFD0, rodata, ovl_3D/ovl_3D]
-      - {type: bss, vram: 0x8010C950, name: ovl_3D/ovl_3D}
-  - name: ovl_3E
+      - [0x2D8FF0, asm, mg_bobbing_bow_loons/801087F0]
+      - [0x2DCD70, data, mg_bobbing_bow_loons/mg_bobbing_bow_loons]
+      - [0x2DCFD0, rodata, mg_bobbing_bow_loons/mg_bobbing_bow_loons]
+      - {type: bss, vram: 0x8010C950, name: mg_bobbing_bow_loons/mg_bobbing_bow_loons}
+  - name: mg_dorrie_dip
     type: code
     start: 0x2DD150
     vram: 0x801087F0
     bss_size: 0x80
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_3E
+    symbol_name_format: $VRAM_mg_dorrie_dip
     subsegments:
-      - [0x2DD150, asm, ovl_3E/801087F0]
-      - [0x2E17F0, data, ovl_3E/ovl_3E]
-      - [0x2E1820, rodata, ovl_3E/ovl_3E]
-      - {type: bss, vram: 0x8010D040, name: ovl_3E/ovl_3E}
-  - name: ovl_3F
+      - [0x2DD150, asm, mg_dorrie_dip/801087F0]
+      - [0x2E17F0, data, mg_dorrie_dip/mg_dorrie_dip]
+      - [0x2E1820, rodata, mg_dorrie_dip/mg_dorrie_dip]
+      - {type: bss, vram: 0x8010D040, name: mg_dorrie_dip/mg_dorrie_dip}
+  - name: mg_swinging_with_sharks
     type: code
     start: 0x2E19A0
     vram: 0x801087F0
     bss_size: 0x360
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_3F
+    symbol_name_format: $VRAM_mg_swinging_with_sharks
     subsegments:
-      - [0x2E19A0, asm, ovl_3F/801087F0]
-      - [0x2E6CE0, data, ovl_3F/ovl_3F]
-      - [0x2E7780, rodata, ovl_3F/ovl_3F]
-      - {type: bss, vram: 0x8010E6B0, name: ovl_3F/ovl_3F}
-  - name: ovl_40
+      - [0x2E19A0, asm, mg_swinging_with_sharks/801087F0]
+      - [0x2E6CE0, data, mg_swinging_with_sharks/mg_swinging_with_sharks]
+      - [0x2E7780, rodata, mg_swinging_with_sharks/mg_swinging_with_sharks]
+      - {type: bss, vram: 0x8010E6B0, name: mg_swinging_with_sharks/mg_swinging_with_sharks}
+  - name: mg_swing_n_swipe
     type: code
     start: 0x2E7860
     vram: 0x801087F0
     bss_size: 0x150
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_40
+    symbol_name_format: $VRAM_mg_swing_n_swipe
     subsegments:
-      - [0x2E7860, asm, ovl_40/801087F0]
-      - [0x2EDBF0, data, ovl_40/ovl_40]
-      - [0x2EDDD0, rodata, ovl_40/ovl_40]
-      - {type: bss, vram: 0x8010EEE0, name: ovl_40/ovl_40}
-  - name: ovl_41
+      - [0x2E7860, asm, mg_swing_n_swipe/801087F0]
+      - [0x2EDBF0, data, mg_swing_n_swipe/mg_swing_n_swipe]
+      - [0x2EDDD0, rodata, mg_swing_n_swipe/mg_swing_n_swipe]
+      - {type: bss, vram: 0x8010EEE0, name: mg_swing_n_swipe/mg_swing_n_swipe}
+  - name: mg_stardust_battle
     type: code
     start: 0x2EDF50
     vram: 0x801087F0
     bss_size: 0x2A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_41
+    symbol_name_format: $VRAM_mg_stardust_battle
     subsegments:
-      - [0x2EDF50, asm, ovl_41/801087F0]
-      - [0x2FC260, data, ovl_41/ovl_41]
-      - [0x2FC6D0, rodata, ovl_41/ovl_41]
-      - {type: bss, vram: 0x80117790, name: ovl_41/ovl_41}
-  - name: ovl_42
+      - [0x2EDF50, asm, mg_stardust_battle/801087F0]
+      - [0x2FC260, data, mg_stardust_battle/mg_stardust_battle]
+      - [0x2FC6D0, rodata, mg_stardust_battle/mg_stardust_battle]
+      - {type: bss, vram: 0x80117790, name: mg_stardust_battle/mg_stardust_battle}
+  - name: mg_game_guys_roulette
     type: code
     start: 0x2FCEF0
     vram: 0x801087F0
     bss_size: 0x440
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_42
+    symbol_name_format: $VRAM_mg_game_guys_roulette
     subsegments:
-      - [0x2FCEF0, asm, ovl_42/801087F0]
-      - [0x300270, asm, ovl_42/8010BB70]
-      - [0x301B90, data, ovl_42/ovl_42]
-      - [0x301C80, rodata, ovl_42/ovl_42]
-      - {type: bss, vram: 0x8010D660, name: ovl_42/ovl_42}
-  - name: ovl_43
+      - [0x2FCEF0, asm, mg_game_guys_roulette/801087F0]
+      - [0x300270, asm, mg_game_guys_roulette/8010BB70]
+      - [0x301B90, data, mg_game_guys_roulette/mg_game_guys_roulette]
+      - [0x301C80, rodata, mg_game_guys_roulette/mg_game_guys_roulette]
+      - {type: bss, vram: 0x8010D660, name: mg_game_guys_roulette/mg_game_guys_roulette}
+  - name: mg_game_guys_lucky_7
     type: code
     start: 0x301D60
     vram: 0x801087F0
     bss_size: 0x330
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_43
+    symbol_name_format: $VRAM_mg_game_guys_lucky_7
     subsegments:
-      - [0x301D60, asm, ovl_43/801087F0]
-      - [0x307BF0, asm, ovl_43/8010E680]
-      - [0x309510, data, ovl_43/ovl_43]
-      - [0x309740, rodata, ovl_43/ovl_43]
-      - {type: bss, vram: 0x80110420, name: ovl_43/ovl_43}
-  - name: ovl_44
+      - [0x301D60, asm, mg_game_guys_lucky_7/801087F0]
+      - [0x307BF0, asm, mg_game_guys_lucky_7/8010E680]
+      - [0x309510, data, mg_game_guys_lucky_7/mg_game_guys_lucky_7]
+      - [0x309740, rodata, mg_game_guys_lucky_7/mg_game_guys_lucky_7]
+      - {type: bss, vram: 0x80110420, name: mg_game_guys_lucky_7/mg_game_guys_lucky_7}
+  - name: mg_game_guys_magic_boxes
     type: code
     start: 0x309990
     vram: 0x801087F0
     bss_size: 0x540
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_44
+    symbol_name_format: $VRAM_mg_game_guys_magic_boxes
     subsegments:
-      - [0x309990, asm, ovl_44/801087F0]
-      - [0x30E8B0, asm, ovl_44/8010D710]
-      - [0x3101D0, data, ovl_44/ovl_44]
-      - [0x310290, rodata, ovl_44/ovl_44]
-      - {type: bss, vram: 0x8010F420, name: ovl_44/ovl_44}
-  - name: ovl_45
+      - [0x309990, asm, mg_game_guys_magic_boxes/801087F0]
+      - [0x30E8B0, asm, mg_game_guys_magic_boxes/8010D710]
+      - [0x3101D0, data, mg_game_guys_magic_boxes/mg_game_guys_magic_boxes]
+      - [0x310290, rodata, mg_game_guys_magic_boxes/mg_game_guys_magic_boxes]
+      - {type: bss, vram: 0x8010F420, name: mg_game_guys_magic_boxes/mg_game_guys_magic_boxes}
+  - name: mg_game_guys_sweet_surprise
     type: code
     start: 0x3105C0
     vram: 0x801087F0
     bss_size: 0x2B0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_45
+    symbol_name_format: $VRAM_mg_game_guys_sweet_surprise
     subsegments:
-      - [0x3105C0, asm, ovl_45/801087F0]
-      - [0x315E70, asm, ovl_45/8010E0A0]
-      - [0x317790, data, ovl_45/ovl_45]
-      - [0x317920, rodata, ovl_45/ovl_45]
-      - {type: bss, vram: 0x8010FCA0, name: ovl_45/ovl_45}
-  - name: ovl_46
+      - [0x3105C0, asm, mg_game_guys_sweet_surprise/801087F0]
+      - [0x315E70, asm, mg_game_guys_sweet_surprise/8010E0A0]
+      - [0x317790, data, mg_game_guys_sweet_surprise/mg_game_guys_sweet_surprise]
+      - [0x317920, rodata, mg_game_guys_sweet_surprise/mg_game_guys_sweet_surprise]
+      - {type: bss, vram: 0x8010FCA0, name: mg_game_guys_sweet_surprise/mg_game_guys_sweet_surprise}
+  - name: mg_dizzy_dinghies
     type: code
     start: 0x317A70
     vram: 0x801087F0
     bss_size: 0x1F0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_46
+    symbol_name_format: $VRAM_mg_dizzy_dinghies
     subsegments:
-      - [0x317A70, asm, ovl_46/801087F0]
-      - [0x31B810, data, ovl_46/ovl_46]
-      - [0x31BFA0, rodata, ovl_46/ovl_46]
-      - {type: bss, vram: 0x8010CDB0, name: ovl_46/ovl_46}
-  - name: ovl_47
+      - [0x317A70, asm, mg_dizzy_dinghies/801087F0]
+      - [0x31B810, data, mg_dizzy_dinghies/mg_dizzy_dinghies]
+      - [0x31BFA0, rodata, mg_dizzy_dinghies/mg_dizzy_dinghies]
+      - {type: bss, vram: 0x8010CDB0, name: mg_dizzy_dinghies/mg_dizzy_dinghies}
+  - name: party_board_launcher
     type: code
     start: 0x31C030
     vram: 0x801087F0
     bss_size: 0x0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_47
+    symbol_name_format: $VRAM_party_board_launcher
     subsegments:
-      - [0x31C030, asm, ovl_47/801087F0]
-      - [0x31C060, asm, ovl_47/80108820]
-      - [0x31C170, data, ovl_47/ovl_47]
-  - name: ovl_48
+      - [0x31C030, asm, party_board_launcher/801087F0]
+      - [0x31C060, asm, party_board_launcher/80108820]
+      - [0x31C170, data, party_board_launcher/party_board_launcher]
+  - name: board_chilly_waters
     type: code
     start: 0x31C190
     vram: 0x801087F0
     bss_size: 0x150
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_48
+    symbol_name_format: $VRAM_board_chilly_waters
     subsegments:
-      - [0x31C190, asm, ovl_48/801087F0]
-      - [0x31C1C0, asm, ovl_48/80108820]
-      - [0x31C670, asm, ovl_48/80108CD0]
-      - [0x333A40, data, ovl_48/ovl_48]
-      - [0x336170, rodata, ovl_48/ovl_48]
-      - {type: bss, vram: 0x801228C0, name: ovl_48/ovl_48}
-  - name: ovl_49
+      - [0x31C190, asm, board_chilly_waters/801087F0]
+      - [0x31C1C0, asm, board_chilly_waters/80108820]
+      - [0x31C670, asm, board_chilly_waters/80108CD0]
+      - [0x333A40, data, board_chilly_waters/board_chilly_waters]
+      - [0x336170, rodata, board_chilly_waters/board_chilly_waters]
+      - {type: bss, vram: 0x801228C0, name: board_chilly_waters/board_chilly_waters}
+  - name: board_deep_bloober_sea
     type: code
     start: 0x336260
     vram: 0x801087F0
     bss_size: 0x140
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_49
+    symbol_name_format: $VRAM_board_deep_bloober_sea
     subsegments:
-      - [0x336260, asm, ovl_49/801087F0]
-      - [0x336290, asm, ovl_49/80108820]
-      - [0x34CEF0, data, ovl_49/ovl_49]
-      - [0x34F430, rodata, ovl_49/ovl_49]
-      - {type: bss, vram: 0x80121A20, name: ovl_49/ovl_49}
-  - name: ovl_4A
+      - [0x336260, asm, board_deep_bloober_sea/801087F0]
+      - [0x336290, asm, board_deep_bloober_sea/80108820]
+      - [0x34CEF0, data, board_deep_bloober_sea/board_deep_bloober_sea]
+      - [0x34F430, rodata, board_deep_bloober_sea/board_deep_bloober_sea]
+      - {type: bss, vram: 0x80121A20, name: board_deep_bloober_sea/board_deep_bloober_sea}
+  - name: board_spiny_desert
     type: code
     start: 0x34F490
     vram: 0x801087F0
     bss_size: 0x150
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_4A
+    symbol_name_format: $VRAM_board_spiny_desert
     subsegments:
-      - [0x34F490, asm, ovl_4A/801087F0]
-      - [0x34F4C0, asm, ovl_4A/80108820]
-      - [0x365BD0, data, ovl_4A/ovl_4A]
-      - [0x368400, rodata, ovl_4A/ovl_4A]
-      - {type: bss, vram: 0x80121910, name: ovl_4A/ovl_4A}
-  - name: ovl_4B
+      - [0x34F490, asm, board_spiny_desert/801087F0]
+      - [0x34F4C0, asm, board_spiny_desert/80108820]
+      - [0x365BD0, data, board_spiny_desert/board_spiny_desert]
+      - [0x368400, rodata, board_spiny_desert/board_spiny_desert]
+      - {type: bss, vram: 0x80121910, name: board_spiny_desert/board_spiny_desert}
+  - name: board_woody_woods
     type: code
     start: 0x3685B0
     vram: 0x801087F0
     bss_size: 0x130
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_4B
+    symbol_name_format: $VRAM_board_woody_woods
     subsegments:
-      - [0x3685B0, asm, ovl_4B/801087F0]
-      - [0x3685E0, asm, ovl_4B/80108820]
-      - [0x37E320, data, ovl_4B/ovl_4B]
-      - [0x380A90, rodata, ovl_4B/ovl_4B]
-      - {type: bss, vram: 0x80120E40, name: ovl_4B/ovl_4B}
-  - name: ovl_4C
+      - [0x3685B0, asm, board_woody_woods/801087F0]
+      - [0x3685E0, asm, board_woody_woods/80108820]
+      - [0x37E320, data, board_woody_woods/board_woody_woods]
+      - [0x380A90, rodata, board_woody_woods/board_woody_woods]
+      - {type: bss, vram: 0x80120E40, name: board_woody_woods/board_woody_woods}
+  - name: board_creepy_cavern
     type: code
     start: 0x380C00
     vram: 0x801087F0
     bss_size: 0x160
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_4C
+    symbol_name_format: $VRAM_board_creepy_cavern
     subsegments:
-      - [0x380C00, asm, ovl_4C/801087F0]
-      - [0x380C30, asm, ovl_4C/80108820]
-      - [0x398270, data, ovl_4C/ovl_4C]
-      - [0x39B930, rodata, ovl_4C/ovl_4C]
-      - {type: bss, vram: 0x80123590, name: ovl_4C/ovl_4C}
-  - name: ovl_4D
+      - [0x380C00, asm, board_creepy_cavern/801087F0]
+      - [0x380C30, asm, board_creepy_cavern/80108820]
+      - [0x398270, data, board_creepy_cavern/board_creepy_cavern]
+      - [0x39B930, rodata, board_creepy_cavern/board_creepy_cavern]
+      - {type: bss, vram: 0x80123590, name: board_creepy_cavern/board_creepy_cavern}
+  - name: board_waluigis_island
     type: code
     start: 0x39B9A0
     vram: 0x801087F0
     bss_size: 0x140
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_4D
+    symbol_name_format: $VRAM_board_waluigis_island
     subsegments:
-      - [0x39B9A0, asm, ovl_4D/801087F0]
-      - [0x39B9D0, asm, ovl_4D/80108820]
-      - [0x3B1550, data, ovl_4D/ovl_4D]
-      - [0x3B4220, rodata, ovl_4D/ovl_4D]
-      - {type: bss, vram: 0x801210C0, name: ovl_4D/ovl_4D}
-  - name: ovl_4E
+      - [0x39B9A0, asm, board_waluigis_island/801087F0]
+      - [0x39B9D0, asm, board_waluigis_island/80108820]
+      - [0x3B1550, data, board_waluigis_island/board_waluigis_island]
+      - [0x3B4220, rodata, board_waluigis_island/board_waluigis_island]
+      - {type: bss, vram: 0x801210C0, name: board_waluigis_island/board_waluigis_island}
+  - name: party_board_tutorial
     type: code
     start: 0x3B4270
     vram: 0x801087F0
     bss_size: 0x80
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_4E
+    symbol_name_format: $VRAM_party_board_tutorial
     subsegments:
-      - [0x3B4270, asm, ovl_4E/801087F0]
-      - [0x3B42A0, asm, ovl_4E/80108820]
-      - [0x3BA0A0, data, ovl_4E/ovl_4E]
-      - [0x3BA210, rodata, ovl_4E/ovl_4E]
-      - {type: bss, vram: 0x8010E870, name: ovl_4E/ovl_4E}
-  - name: ovl_4F
+      - [0x3B4270, asm, party_board_tutorial/801087F0]
+      - [0x3B42A0, asm, party_board_tutorial/80108820]
+      - [0x3BA0A0, data, party_board_tutorial/party_board_tutorial]
+      - [0x3BA210, rodata, party_board_tutorial/party_board_tutorial]
+      - {type: bss, vram: 0x8010E870, name: party_board_tutorial/party_board_tutorial}
+  - name: party_board_results
     type: code
     start: 0x3BA2F0
     vram: 0x801087F0
     bss_size: 0xE0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_4F
+    symbol_name_format: $VRAM_party_board_results
     subsegments:
-      - [0x3BA2F0, asm, ovl_4F/801087F0]
-      - [0x3C0680, asm, ovl_4F/8010EB80]
-      - [0x3C2D30, data, ovl_4F/ovl_4F]
-      - {type: bss, vram: 0x80111940, name: ovl_4F/ovl_4F}
-  - name: ovl_50
+      - [0x3BA2F0, asm, party_board_results/801087F0]
+      - [0x3C0680, asm, party_board_results/8010EB80]
+      - [0x3C2D30, data, party_board_results/party_board_results]
+      - {type: bss, vram: 0x80111940, name: party_board_results/party_board_results}
+  - name: party_bowser_event
     type: code
     start: 0x3C3440
     vram: 0x801087F0
     bss_size: 0x80
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_50
+    symbol_name_format: $VRAM_party_bowser_event
     subsegments:
-      - [0x3C3440, asm, ovl_50/801087F0]
-      - [0x3C6DF0, data, ovl_50/ovl_50]
-      - [0x3C6F20, rodata, ovl_50/ovl_50]
-      - {type: bss, vram: 0x8010C340, name: ovl_50/ovl_50}
-  - name: ovl_51
+      - [0x3C3440, asm, party_bowser_event/801087F0]
+      - [0x3C6DF0, data, party_bowser_event/party_bowser_event]
+      - [0x3C6F20, rodata, party_bowser_event/party_bowser_event]
+      - {type: bss, vram: 0x8010C340, name: party_bowser_event/party_bowser_event}
+  - name: party_last_five_turns
     type: code
     start: 0x3C6F90
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_51
+    symbol_name_format: $VRAM_party_last_five_turns
     subsegments:
-      - [0x3C6F90, asm, ovl_51/801087F0]
-      - [0x3C8A70, data, ovl_51/ovl_51]
-      - {type: bss, vram: 0x8010A3A0, name: ovl_51/ovl_51}
-  - name: ovl_52
+      - [0x3C6F90, asm, party_last_five_turns/801087F0]
+      - [0x3C8A70, data, party_last_five_turns/party_last_five_turns]
+      - {type: bss, vram: 0x8010A3A0, name: party_last_five_turns/party_last_five_turns}
+  - name: party_mushroom_genie
     type: code
     start: 0x3C8B40
     vram: 0x801087F0
     bss_size: 0xF0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_52
+    symbol_name_format: $VRAM_party_mushroom_genie
     subsegments:
-      - [0x3C8B40, asm, ovl_52/801087F0]
-      - [0x3CB270, data, ovl_52/ovl_52]
-      - {type: bss, vram: 0x8010B130, name: ovl_52/ovl_52}
-  - name: ovl_53
+      - [0x3C8B40, asm, party_mushroom_genie/801087F0]
+      - [0x3CB270, data, party_mushroom_genie/party_mushroom_genie]
+      - {type: bss, vram: 0x8010B130, name: party_mushroom_genie/party_mushroom_genie}
+  - name: party_board_opening
     type: code
     start: 0x3CB480
     vram: 0x801087F0
     bss_size: 0x20
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_53
+    symbol_name_format: $VRAM_party_board_opening
     subsegments:
-      - [0x3CB480, asm, ovl_53/801087F0]
-      - [0x3CE850, data, ovl_53/ovl_53]
-      - {type: bss, vram: 0x8010BEB0, name: ovl_53/ovl_53}
-  - name: ovl_54
+      - [0x3CB480, asm, party_board_opening/801087F0]
+      - [0x3CE850, data, party_board_opening/party_board_opening]
+      - {type: bss, vram: 0x8010BEB0, name: party_board_opening/party_board_opening}
+  - name: party_tutorial_opening
     type: code
     start: 0x3CEB40
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_54
+    symbol_name_format: $VRAM_party_tutorial_opening
     subsegments:
-      - [0x3CEB40, asm, ovl_54/801087F0]
-      - [0x3D0760, data, ovl_54/ovl_54]
-      - {type: bss, vram: 0x8010A5B0, name: ovl_54/ovl_54}
-  - name: ovl_55
+      - [0x3CEB40, asm, party_tutorial_opening/801087F0]
+      - [0x3D0760, data, party_tutorial_opening/party_tutorial_opening]
+      - {type: bss, vram: 0x8010A5B0, name: party_tutorial_opening/party_tutorial_opening}
+  - name: party_results_table
     type: code
     start: 0x3D0900
     vram: 0x801087F0
     bss_size: 0xB0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_55
+    symbol_name_format: $VRAM_party_results_table
     subsegments:
-      - [0x3D0900, asm, ovl_55/801087F0]
-      - [0x3D4710, data, ovl_55/ovl_55]
-      - [0x3D4790, rodata, ovl_55/ovl_55]
-      - {type: bss, vram: 0x8010C7F0, name: ovl_55/ovl_55}
-  - name: ovl_56
+      - [0x3D0900, asm, party_results_table/801087F0]
+      - [0x3D4710, data, party_results_table/party_results_table]
+      - [0x3D4790, rodata, party_results_table/party_results_table]
+      - {type: bss, vram: 0x8010C7F0, name: party_results_table/party_results_table}
+  - name: debug_animation_test
     type: code
     start: 0x3D4900
     vram: 0x801087F0
     bss_size: 0x190
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_56
+    symbol_name_format: $VRAM_debug_animation_test
     subsegments:
-      - [0x3D4900, asm, ovl_56/801087F0]
-      - [0x3D5DE0, data, ovl_56/ovl_56]
-      - {type: bss, vram: 0x8010A7A0, name: ovl_56/ovl_56}
-  - name: ovl_57
+      - [0x3D4900, asm, debug_animation_test/801087F0]
+      - [0x3D5DE0, data, debug_animation_test/debug_animation_test]
+      - {type: bss, vram: 0x8010A7A0, name: debug_animation_test/debug_animation_test}
+  - name: debug_animation_test_alt
     type: code
     start: 0x3D68B0
     vram: 0x801087F0
     bss_size: 0x1A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_57
+    symbol_name_format: $VRAM_debug_animation_test_alt
     subsegments:
-      - [0x3D68B0, asm, ovl_57/801087F0]
-      - [0x3D7CC0, data, ovl_57/ovl_57]
-      - {type: bss, vram: 0x80109D10, name: ovl_57/ovl_57}
-  - name: ovl_58
+      - [0x3D68B0, asm, debug_animation_test_alt/801087F0]
+      - [0x3D7CC0, data, debug_animation_test_alt/debug_animation_test_alt]
+      - {type: bss, vram: 0x80109D10, name: debug_animation_test_alt/debug_animation_test_alt}
+  - name: boot_logos
     type: code
     start: 0x3D7DD0
     vram: 0x801087F0
     bss_size: 0x10
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_58
+    symbol_name_format: $VRAM_boot_logos
     subsegments:
-      - [0x3D7DD0, asm, ovl_58/801087F0]
-      - [0x3D7E00, asm, ovl_58/80108820]
-      - [0x3D8310, data, ovl_58/ovl_58]
-      - {type: bss, vram: 0x80108D60, name: ovl_58/ovl_58}
-  - name: ovl_59
+      - [0x3D7DD0, asm, boot_logos/801087F0]
+      - [0x3D7E00, asm, boot_logos/80108820]
+      - [0x3D8310, data, boot_logos/boot_logos]
+      - {type: bss, vram: 0x80108D60, name: boot_logos/boot_logos}
+  - name: debug_save_setup
     type: code
     start: 0x3D8340
     vram: 0x801087F0
     bss_size: 0x30
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_59
+    symbol_name_format: $VRAM_debug_save_setup
     subsegments:
-      - [0x3D8340, asm, ovl_59/801087F0]
-      - [0x3D9300, data, ovl_59/ovl_59]
-      - [0x3D9550, rodata, ovl_59/ovl_59]
-      - {type: bss, vram: 0x80109A60, name: ovl_59/ovl_59}
-  - name: ovl_5A
+      - [0x3D8340, asm, debug_save_setup/801087F0]
+      - [0x3D9300, data, debug_save_setup/debug_save_setup]
+      - [0x3D9550, rodata, debug_save_setup/debug_save_setup]
+      - {type: bss, vram: 0x80109A60, name: debug_save_setup/debug_save_setup}
+  - name: duel_board_launcher
     type: code
     start: 0x3D95B0
     vram: 0x801087F0
     bss_size: 0x0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_5A
+    symbol_name_format: $VRAM_duel_board_launcher
     subsegments:
-      - [0x3D95B0, asm, ovl_5A/801087F0]
-      - [0x3D95E0, asm, ovl_5A/80108820]
-      - [0x3D96F0, data, ovl_5A/ovl_5A]
-  - name: ovl_5B
+      - [0x3D95B0, asm, duel_board_launcher/801087F0]
+      - [0x3D95E0, asm, duel_board_launcher/80108820]
+      - [0x3D96F0, data, duel_board_launcher/duel_board_launcher]
+  - name: duel_gate_guy
     type: code
     start: 0x3D9710
     vram: 0x801087F0
     bss_size: 0x50
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_5B
+    symbol_name_format: $VRAM_duel_gate_guy
     subsegments:
-      - [0x3D9710, asm, ovl_5B/801087F0]
-      - [0x3D9740, asm, ovl_5B/80108820]
-      - [0x3EC450, data, ovl_5B/ovl_5B]
-      - [0x3ED160, rodata, ovl_5B/ovl_5B]
-      - {type: bss, vram: 0x8011C2C0, name: ovl_5B/ovl_5B}
-  - name: ovl_5C
+      - [0x3D9710, asm, duel_gate_guy/801087F0]
+      - [0x3D9740, asm, duel_gate_guy/80108820]
+      - [0x3EC450, data, duel_gate_guy/duel_gate_guy]
+      - [0x3ED160, rodata, duel_gate_guy/duel_gate_guy]
+      - {type: bss, vram: 0x8011C2C0, name: duel_gate_guy/duel_gate_guy}
+  - name: duel_arrowhead
     type: code
     start: 0x3ED1E0
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_5C
+    symbol_name_format: $VRAM_duel_arrowhead
     subsegments:
-      - [0x3ED1E0, asm, ovl_5C/801087F0]
-      - [0x3ED210, asm, ovl_5C/80108820]
-      - [0x3FDDB0, data, ovl_5C/ovl_5C]
-      - {type: bss, vram: 0x8011A450, name: ovl_5C/ovl_5C}
-  - name: ovl_5D
+      - [0x3ED1E0, asm, duel_arrowhead/801087F0]
+      - [0x3ED210, asm, duel_arrowhead/80108820]
+      - [0x3FDDB0, data, duel_arrowhead/duel_arrowhead]
+      - {type: bss, vram: 0x8011A450, name: duel_arrowhead/duel_arrowhead}
+  - name: duel_pipesqueak
     type: code
     start: 0x3FEE40
     vram: 0x801087F0
     bss_size: 0x50
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_5D
+    symbol_name_format: $VRAM_duel_pipesqueak
     subsegments:
-      - [0x3FEE40, asm, ovl_5D/801087F0]
-      - [0x3FEE70, asm, ovl_5D/80108820]
-      - [0x4108A0, data, ovl_5D/ovl_5D]
-      - {type: bss, vram: 0x8011AF10, name: ovl_5D/ovl_5D}
-  - name: ovl_5E
+      - [0x3FEE40, asm, duel_pipesqueak/801087F0]
+      - [0x3FEE70, asm, duel_pipesqueak/80108820]
+      - [0x4108A0, data, duel_pipesqueak/duel_pipesqueak]
+      - {type: bss, vram: 0x8011AF10, name: duel_pipesqueak/duel_pipesqueak}
+  - name: duel_blowhard
     type: code
     start: 0x411560
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_5E
+    symbol_name_format: $VRAM_duel_blowhard
     subsegments:
-      - [0x411560, asm, ovl_5E/801087F0]
-      - [0x411590, asm, ovl_5E/80108820]
-      - [0x425830, data, ovl_5E/ovl_5E]
-      - [0x427020, rodata, ovl_5E/ovl_5E]
-      - {type: bss, vram: 0x8011E330, name: ovl_5E/ovl_5E}
-  - name: ovl_5F
+      - [0x411560, asm, duel_blowhard/801087F0]
+      - [0x411590, asm, duel_blowhard/80108820]
+      - [0x425830, data, duel_blowhard/duel_blowhard]
+      - [0x427020, rodata, duel_blowhard/duel_blowhard]
+      - {type: bss, vram: 0x8011E330, name: duel_blowhard/duel_blowhard}
+  - name: duel_mr_mover
     type: code
     start: 0x4270A0
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_5F
+    symbol_name_format: $VRAM_duel_mr_mover
     subsegments:
-      - [0x4270A0, asm, ovl_5F/801087F0]
-      - [0x4270D0, asm, ovl_5F/80108820]
-      - [0x436D80, data, ovl_5F/ovl_5F]
-      - [0x437A50, rodata, ovl_5F/ovl_5F]
-      - {type: bss, vram: 0x801191F0, name: ovl_5F/ovl_5F}
-  - name: ovl_60
+      - [0x4270A0, asm, duel_mr_mover/801087F0]
+      - [0x4270D0, asm, duel_mr_mover/80108820]
+      - [0x436D80, data, duel_mr_mover/duel_mr_mover]
+      - [0x437A50, rodata, duel_mr_mover/duel_mr_mover]
+      - {type: bss, vram: 0x801191F0, name: duel_mr_mover/duel_mr_mover}
+  - name: duel_backtrack
     type: code
     start: 0x437AA0
     vram: 0x801087F0
     bss_size: 0x50
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_60
+    symbol_name_format: $VRAM_duel_backtrack
     subsegments:
-      - [0x437AA0, asm, ovl_60/801087F0]
-      - [0x437AD0, asm, ovl_60/80108820]
-      - [0x446580, data, ovl_60/ovl_60]
-      - {type: bss, vram: 0x80117B80, name: ovl_60/ovl_60}
-  - name: ovl_61
+      - [0x437AA0, asm, duel_backtrack/801087F0]
+      - [0x437AD0, asm, duel_backtrack/80108820]
+      - [0x446580, data, duel_backtrack/duel_backtrack]
+      - {type: bss, vram: 0x80117B80, name: duel_backtrack/duel_backtrack}
+  - name: duel_board_tutorial
     type: code
     start: 0x446E30
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_61
+    symbol_name_format: $VRAM_duel_board_tutorial
     subsegments:
-      - [0x446E30, asm, ovl_61/801087F0]
-      - [0x446E60, asm, ovl_61/80108820]
-      - [0x455E40, data, ovl_61/ovl_61]
-      - [0x456000, rodata, ovl_61/ovl_61]
-      - {type: bss, vram: 0x80117B00, name: ovl_61/ovl_61}
-  - name: ovl_62
+      - [0x446E30, asm, duel_board_tutorial/801087F0]
+      - [0x446E60, asm, duel_board_tutorial/80108820]
+      - [0x455E40, data, duel_board_tutorial/duel_board_tutorial]
+      - [0x456000, rodata, duel_board_tutorial/duel_board_tutorial]
+      - {type: bss, vram: 0x80117B00, name: duel_board_tutorial/duel_board_tutorial}
+  - name: duel_board_results
     type: code
     start: 0x456140
     vram: 0x801087F0
     bss_size: 0xF0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_62
+    symbol_name_format: $VRAM_duel_board_results
     subsegments:
-      - [0x456140, asm, ovl_62/801087F0]
-      - [0x45B380, asm, ovl_62/8010DA30]
-      - [0x45DA30, data, ovl_62/ovl_62]
-      - {type: bss, vram: 0x801106B0, name: ovl_62/ovl_62}
-  - name: ovl_63
+      - [0x456140, asm, duel_board_results/801087F0]
+      - [0x45B380, asm, duel_board_results/8010DA30]
+      - [0x45DA30, data, duel_board_results/duel_board_results]
+      - {type: bss, vram: 0x801106B0, name: duel_board_results/duel_board_results}
+  - name: duel_results_table
     type: code
     start: 0x45E000
     vram: 0x801087F0
     bss_size: 0x90
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_63
+    symbol_name_format: $VRAM_duel_results_table
     subsegments:
-      - [0x45E000, asm, ovl_63/801087F0]
-      - [0x461290, data, ovl_63/ovl_63]
-      - [0x461300, rodata, ovl_63/ovl_63]
-      - {type: bss, vram: 0x8010BC00, name: ovl_63/ovl_63}
-  - name: ovl_64
+      - [0x45E000, asm, duel_results_table/801087F0]
+      - [0x461290, data, duel_results_table/duel_results_table]
+      - [0x461300, rodata, duel_results_table/duel_results_table]
+      - {type: bss, vram: 0x8010BC00, name: duel_results_table/duel_results_table}
+  - name: duel_board_opening
     type: code
     start: 0x461410
     vram: 0x801087F0
     bss_size: 0x20
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_64
+    symbol_name_format: $VRAM_duel_board_opening
     subsegments:
-      - [0x461410, asm, ovl_64/801087F0]
-      - [0x464C70, data, ovl_64/ovl_64]
-      - {type: bss, vram: 0x8010C3C0, name: ovl_64/ovl_64}
-  - name: ovl_65
+      - [0x461410, asm, duel_board_opening/801087F0]
+      - [0x464C70, data, duel_board_opening/duel_board_opening]
+      - {type: bss, vram: 0x8010C3C0, name: duel_board_opening/duel_board_opening}
+  - name: duel_tutorial_opening
     type: code
     start: 0x464FE0
     vram: 0x801087F0
     bss_size: 0x40
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_65
+    symbol_name_format: $VRAM_duel_tutorial_opening
     subsegments:
-      - [0x464FE0, asm, ovl_65/801087F0]
-      - [0x467F70, data, ovl_65/ovl_65]
-      - {type: bss, vram: 0x8010BA60, name: ovl_65/ovl_65}
-  - name: ovl_66
+      - [0x464FE0, asm, duel_tutorial_opening/801087F0]
+      - [0x467F70, data, duel_tutorial_opening/duel_tutorial_opening]
+      - {type: bss, vram: 0x8010BA60, name: duel_tutorial_opening/duel_tutorial_opening}
+  - name: debug_player_viewer
     type: code
     start: 0x468250
     vram: 0x801087F0
     bss_size: 0x200
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_66
+    symbol_name_format: $VRAM_debug_player_viewer
     subsegments:
-      - [0x468250, asm, ovl_66/801087F0]
-      - [0x468280, asm, ovl_66/80108820]
-      - [0x468F90, data, ovl_66/ovl_66]
-      - {type: bss, vram: 0x80109710, name: ovl_66/ovl_66}
-  - name: ovl_67
+      - [0x468250, asm, debug_player_viewer/801087F0]
+      - [0x468280, asm, debug_player_viewer/80108820]
+      - [0x468F90, data, debug_player_viewer/debug_player_viewer]
+      - {type: bss, vram: 0x80109710, name: debug_player_viewer/debug_player_viewer}
+  - name: save_corrupted_notice
     type: code
     start: 0x469170
     vram: 0x801087F0
     bss_size: 0x10
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_67
+    symbol_name_format: $VRAM_save_corrupted_notice
     subsegments:
-      - [0x469170, asm, ovl_67/801087F0]
-      - [0x4691A0, asm, ovl_67/80108820]
-      - [0x469710, data, ovl_67/ovl_67]
-      - {type: bss, vram: 0x80108DB0, name: ovl_67/ovl_67}
-  - name: ovl_68
+      - [0x469170, asm, save_corrupted_notice/801087F0]
+      - [0x4691A0, asm, save_corrupted_notice/80108820]
+      - [0x469710, data, save_corrupted_notice/save_corrupted_notice]
+      - {type: bss, vram: 0x80108DB0, name: save_corrupted_notice/save_corrupted_notice}
+  - name: minigame_stage_select
     type: code
     start: 0x469730
     vram: 0x801087F0
     bss_size: 0x110
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_68
+    symbol_name_format: $VRAM_minigame_stage_select
     subsegments:
-      - [0x469730, asm, ovl_68/801087F0]
-      - [0x469760, asm, ovl_68/80108820]
-      - [0x46C7F0, asm, ovl_68/8010B8B0]
-      - [0x46D810, data, ovl_68/ovl_68]
-      - {type: bss, vram: 0x8010C970, name: ovl_68/ovl_68}
-  - name: ovl_69
+      - [0x469730, asm, minigame_stage_select/801087F0]
+      - [0x469760, asm, minigame_stage_select/80108820]
+      - [0x46C7F0, asm, minigame_stage_select/8010B8B0]
+      - [0x46D810, data, minigame_stage_select/minigame_stage_select]
+      - {type: bss, vram: 0x8010C970, name: minigame_stage_select/minigame_stage_select}
+  - name: minigame_room
     type: code
     start: 0x46D8B0
     vram: 0x801087F0
     bss_size: 0x1260
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_69
+    symbol_name_format: $VRAM_minigame_room
     subsegments:
-      - [0x46D8B0, asm, ovl_69/801087F0]
-      - [0x473DD0, asm, ovl_69/8010ED10]
-      - [0x47A110, asm, ovl_69/80115050]
-      - [0x47E520, asm, ovl_69/80119460]
-      - [0x47EA30, asm, ovl_69/80119970]
-      - [0x480DC0, data, ovl_69/ovl_69]
-      - [0x4823E0, rodata, ovl_69/ovl_69]
-      - {type: bss, vram: 0x8011D550, name: ovl_69/ovl_69}
-  - name: ovl_6A
+      - [0x46D8B0, asm, minigame_room/801087F0]
+      - [0x473DD0, asm, minigame_room/8010ED10]
+      - [0x47A110, asm, minigame_room/80115050]
+      - [0x47E520, asm, minigame_room/80119460]
+      - [0x47EA30, asm, minigame_room/80119970]
+      - [0x480DC0, data, minigame_room/minigame_room]
+      - [0x4823E0, rodata, minigame_room/minigame_room]
+      - {type: bss, vram: 0x8011D550, name: minigame_room/minigame_room}
+  - name: chance_time
     type: code
     start: 0x482610
     vram: 0x801087F0
     bss_size: 0x280
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_6A
+    symbol_name_format: $VRAM_chance_time
     subsegments:
-      - [0x482610, asm, ovl_6A/801087F0]
-      - [0x482F90, asm, ovl_6A/80109170]
-      - [0x483F70, asm, ovl_6A/8010A150]
-      - [0x488BF0, asm, ovl_6A/8010EDD0]
-      - [0x48C750, data, ovl_6A/ovl_6A]
-      - [0x48C890, rodata, ovl_6A/ovl_6A]
-      - {type: bss, vram: 0x80112CB0, name: ovl_6A/ovl_6A}
-  - name: ovl_6B
+      - [0x482610, asm, chance_time/801087F0]
+      - [0x482F90, asm, chance_time/80109170]
+      - [0x483F70, asm, chance_time/8010A150]
+      - [0x488BF0, asm, chance_time/8010EDD0]
+      - [0x48C750, data, chance_time/chance_time]
+      - [0x48C890, rodata, chance_time/chance_time]
+      - {type: bss, vram: 0x80112CB0, name: chance_time/chance_time}
+  - name: story_scenes_1
     type: code
     start: 0x48CAD0
     vram: 0x801087F0
     bss_size: 0x410
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_6B
+    symbol_name_format: $VRAM_story_scenes_1
     subsegments:
-      - [0x48CAD0, asm, ovl_6B/801087F0]
-      - [0x48E5F0, asm, ovl_6B/8010A310]
-      - [0x492EF0, asm, ovl_6B/8010EC10]
-      - [0x497630, asm, ovl_6B/80113350]
-      - [0x49BBB0, data, ovl_6B/ovl_6B]
-      - [0x49BD80, rodata, ovl_6B/ovl_6B]
-      - {type: bss, vram: 0x80118700, name: ovl_6B/ovl_6B}
-  - name: ovl_6C
+      - [0x48CAD0, asm, story_scenes_1/801087F0]
+      - [0x48E5F0, asm, story_scenes_1/8010A310]
+      - [0x492EF0, asm, story_scenes_1/8010EC10]
+      - [0x497630, asm, story_scenes_1/80113350]
+      - [0x49BBB0, data, story_scenes_1/story_scenes_1]
+      - [0x49BD80, rodata, story_scenes_1/story_scenes_1]
+      - {type: bss, vram: 0x80118700, name: story_scenes_1/story_scenes_1}
+  - name: story_scenes_2
     type: code
     start: 0x49C9E0
     vram: 0x801087F0
     bss_size: 0x450
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_6C
+    symbol_name_format: $VRAM_story_scenes_2
     subsegments:
-      - [0x49C9E0, asm, ovl_6C/801087F0]
-      - [0x49EBD0, asm, ovl_6C/8010A9E0]
-      - [0x4A81E0, asm, ovl_6C/80113FF0]
-      - [0x4ACEA0, asm, ovl_6C/80118CB0]
-      - [0x4B1B20, asm, ovl_6C/8011D930]
-      - [0x4B2960, data, ovl_6C/ovl_6C]
-      - [0x4B2E40, rodata, ovl_6C/ovl_6C]
-      - {type: bss, vram: 0x8011F490, name: ovl_6C/ovl_6C}
-  - name: ovl_6D
+      - [0x49C9E0, asm, story_scenes_2/801087F0]
+      - [0x49EBD0, asm, story_scenes_2/8010A9E0]
+      - [0x4A81E0, asm, story_scenes_2/80113FF0]
+      - [0x4ACEA0, asm, story_scenes_2/80118CB0]
+      - [0x4B1B20, asm, story_scenes_2/8011D930]
+      - [0x4B2960, data, story_scenes_2/story_scenes_2]
+      - [0x4B2E40, rodata, story_scenes_2/story_scenes_2]
+      - {type: bss, vram: 0x8011F490, name: story_scenes_2/story_scenes_2}
+  - name: story_scenes_3
     type: code
     start: 0x4B3680
     vram: 0x801087F0
     bss_size: 0x240
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_6D
+    symbol_name_format: $VRAM_story_scenes_3
     subsegments:
-      - [0x4B3680, asm, ovl_6D/801087F0]
-      - [0x4B5A60, asm, ovl_6D/8010ABD0]
-      - [0x4BA6D0, asm, ovl_6D/8010F840]
-      - [0x4C2F40, data, ovl_6D/ovl_6D]
-      - {type: bss, vram: 0x801189E0, name: ovl_6D/ovl_6D}
-  - name: ovl_6E
+      - [0x4B3680, asm, story_scenes_3/801087F0]
+      - [0x4B5A60, asm, story_scenes_3/8010ABD0]
+      - [0x4BA6D0, asm, story_scenes_3/8010F840]
+      - [0x4C2F40, data, story_scenes_3/story_scenes_3]
+      - {type: bss, vram: 0x801189E0, name: story_scenes_3/story_scenes_3}
+  - name: story_scenes_4
     type: code
     start: 0x4C3870
     vram: 0x801087F0
     bss_size: 0x2A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_6E
+    symbol_name_format: $VRAM_story_scenes_4
     subsegments:
-      - [0x4C3870, asm, ovl_6E/801087F0]
-      - [0x4C5480, asm, ovl_6E/8010A400]
-      - [0x4C8CF0, asm, ovl_6E/8010DC70]
-      - [0x4CF990, data, ovl_6E/ovl_6E]
-      - [0x4CFAF0, rodata, ovl_6E/ovl_6E]
-      - {type: bss, vram: 0x80114F70, name: ovl_6E/ovl_6E}
-  - name: ovl_6F
+      - [0x4C3870, asm, story_scenes_4/801087F0]
+      - [0x4C5480, asm, story_scenes_4/8010A400]
+      - [0x4C8CF0, asm, story_scenes_4/8010DC70]
+      - [0x4CF990, data, story_scenes_4/story_scenes_4]
+      - [0x4CFAF0, rodata, story_scenes_4/story_scenes_4]
+      - {type: bss, vram: 0x80114F70, name: story_scenes_4/story_scenes_4}
+  - name: story_scenes_5
     type: code
     start: 0x4CFFF0
     vram: 0x801087F0
     bss_size: 0x520
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_6F
+    symbol_name_format: $VRAM_story_scenes_5
     subsegments:
-      - [0x4CFFF0, asm, ovl_6F/801087F0]
-      - [0x4D9B20, asm, ovl_6F/80112320]
-      - [0x4DED80, data, ovl_6F/ovl_6F]
-      - [0x4DEF00, rodata, ovl_6F/ovl_6F]
-      - {type: bss, vram: 0x80118000, name: ovl_6F/ovl_6F}
-  - name: ovl_70
+      - [0x4CFFF0, asm, story_scenes_5/801087F0]
+      - [0x4D9B20, asm, story_scenes_5/80112320]
+      - [0x4DED80, data, story_scenes_5/story_scenes_5]
+      - [0x4DEF00, rodata, story_scenes_5/story_scenes_5]
+      - {type: bss, vram: 0x80118000, name: story_scenes_5/story_scenes_5}
+  - name: minigame_instructions
     type: code
     start: 0x4DF800
     vram: 0x801087F0
     bss_size: 0x1F0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_70
+    symbol_name_format: $VRAM_minigame_instructions
     subsegments:
-      - [0x4DF800, asm, ovl_70/801087F0]
-      - [0x4E12D0, asm, ovl_70/8010A2C0]
-      - [0x4E21B0, asm, ovl_70/8010B1A0]
-      - [0x4E2950, asm, ovl_70/8010B940]
-      - [0x4E3310, asm, ovl_70/8010C300]
-      - [0x4E38F0, asm, ovl_70/8010C8E0]
-      - [0x4E4030, asm, ovl_70/8010D020]
-      - [0x4E57F0, asm, ovl_70/8010E7E0]
-      - [0x4E7260, data, ovl_70/ovl_70]
-      - [0x4E7420, rodata, ovl_70/ovl_70]
-      - {type: bss, vram: 0x80110A50, name: ovl_70/ovl_70}
-  - name: ovl_71
+      - [0x4DF800, asm, minigame_instructions/801087F0]
+      - [0x4E12D0, asm, minigame_instructions/8010A2C0]
+      - [0x4E21B0, asm, minigame_instructions/8010B1A0]
+      - [0x4E2950, asm, minigame_instructions/8010B940]
+      - [0x4E3310, asm, minigame_instructions/8010C300]
+      - [0x4E38F0, asm, minigame_instructions/8010C8E0]
+      - [0x4E4030, asm, minigame_instructions/8010D020]
+      - [0x4E57F0, asm, minigame_instructions/8010E7E0]
+      - [0x4E7260, data, minigame_instructions/minigame_instructions]
+      - [0x4E7420, rodata, minigame_instructions/minigame_instructions]
+      - {type: bss, vram: 0x80110A50, name: minigame_instructions/minigame_instructions}
+  - name: minigame_results_battle_royal
     type: code
     start: 0x4E7A60
     vram: 0x801087F0
     bss_size: 0x2F0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_71
+    symbol_name_format: $VRAM_minigame_results_battle_royal
     subsegments:
-      - [0x4E7A60, asm, ovl_71/801087F0]
-      - [0x4E9C00, asm, ovl_71/8010A990]
-      - [0x4E9DC0, asm, ovl_71/8010AB50]
-      - [0x4EC0C0, asm, ovl_71/8010CE50]
-      - [0x4EC9F0, asm, ovl_71/8010D780]
-      - [0x4ECBB0, data, ovl_71/ovl_71]
-      - [0x4ECD80, rodata, ovl_71/ovl_71]
-      - {type: bss, vram: 0x8010DBE0, name: ovl_71/ovl_71}
-  - name: ovl_72
+      - [0x4E7A60, asm, minigame_results_battle_royal/801087F0]
+      - [0x4E9C00, asm, minigame_results_battle_royal/8010A990]
+      - [0x4E9DC0, asm, minigame_results_battle_royal/8010AB50]
+      - [0x4EC0C0, asm, minigame_results_battle_royal/8010CE50]
+      - [0x4EC9F0, asm, minigame_results_battle_royal/8010D780]
+      - [0x4ECBB0, data, minigame_results_battle_royal/minigame_results_battle_royal]
+      - [0x4ECD80, rodata, minigame_results_battle_royal/minigame_results_battle_royal]
+      - {type: bss, vram: 0x8010DBE0, name: minigame_results_battle_royal/minigame_results_battle_royal}
+  - name: minigame_results_game_guy
     type: code
     start: 0x4ECE50
     vram: 0x801087F0
     bss_size: 0x8A0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_72
+    symbol_name_format: $VRAM_minigame_results_game_guy
     subsegments:
-      - [0x4ECE50, asm, ovl_72/801087F0]
-      - [0x4EDA80, asm, ovl_72/80109420]
-      - [0x4EE950, asm, ovl_72/8010A2F0]
-      - [0x4F0D70, data, ovl_72/ovl_72]
-      - [0x4F0E10, rodata, ovl_72/ovl_72]
-      - {type: bss, vram: 0x8010C830, name: ovl_72/ovl_72}
-  - name: ovl_73
+      - [0x4ECE50, asm, minigame_results_game_guy/801087F0]
+      - [0x4EDA80, asm, minigame_results_game_guy/80109420]
+      - [0x4EE950, asm, minigame_results_game_guy/8010A2F0]
+      - [0x4F0D70, data, minigame_results_game_guy/minigame_results_game_guy]
+      - [0x4F0E10, rodata, minigame_results_game_guy/minigame_results_game_guy]
+      - {type: bss, vram: 0x8010C830, name: minigame_results_game_guy/minigame_results_game_guy}
+  - name: minigame_results_duel
     type: code
     start: 0x4F0E90
     vram: 0x801087F0
     bss_size: 0x420
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_73
+    symbol_name_format: $VRAM_minigame_results_duel
     subsegments:
-      - [0x4F0E90, asm, ovl_73/801087F0]
-      - [0x4F1E20, asm, ovl_73/80109780]
-      - [0x4F4360, data, ovl_73/ovl_73]
-      - [0x4F4390, rodata, ovl_73/ovl_73]
-      - {type: bss, vram: 0x8010BD80, name: ovl_73/ovl_73}
-  - name: ovl_74
+      - [0x4F0E90, asm, minigame_results_duel/801087F0]
+      - [0x4F1E20, asm, minigame_results_duel/80109780]
+      - [0x4F4360, data, minigame_results_duel/minigame_results_duel]
+      - [0x4F4390, rodata, minigame_results_duel/minigame_results_duel]
+      - {type: bss, vram: 0x8010BD80, name: minigame_results_duel/minigame_results_duel}
+  - name: minigame_results_item
     type: code
     start: 0x4F4420
     vram: 0x801087F0
     bss_size: 0x570
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_74
+    symbol_name_format: $VRAM_minigame_results_item
     subsegments:
-      - [0x4F4420, asm, ovl_74/801087F0]
-      - [0x4F5620, asm, ovl_74/801099F0]
-      - [0x4F6790, asm, ovl_74/8010AB60]
-      - [0x4F7350, data, ovl_74/ovl_74]
-      - [0x4F7370, rodata, ovl_74/ovl_74]
-      - {type: bss, vram: 0x8010B880, name: ovl_74/ovl_74}
-  - name: ovl_75
+      - [0x4F4420, asm, minigame_results_item/801087F0]
+      - [0x4F5620, asm, minigame_results_item/801099F0]
+      - [0x4F6790, asm, minigame_results_item/8010AB60]
+      - [0x4F7350, data, minigame_results_item/minigame_results_item]
+      - [0x4F7370, rodata, minigame_results_item/minigame_results_item]
+      - {type: bss, vram: 0x8010B880, name: minigame_results_item/minigame_results_item}
+  - name: story_dispatcher
     type: code
     start: 0x4F74B0
     vram: 0x801087F0
     bss_size: 0x0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_75
+    symbol_name_format: $VRAM_story_dispatcher
     subsegments:
-      - [0x4F74B0, asm, ovl_75/801087F0]
-      - [0x4F7650, rodata, ovl_75/ovl_75]
-  - name: ovl_76
+      - [0x4F74B0, asm, story_dispatcher/801087F0]
+      - [0x4F7650, rodata, story_dispatcher/story_dispatcher]
+  - name: debug_message_check
     type: code
     start: 0x4F7690
     vram: 0x801087F0
     bss_size: 0x1D0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_76
+    symbol_name_format: $VRAM_debug_message_check
     subsegments:
-      - [0x4F7690, asm, ovl_76/801087F0]
-      - [0x4F81F0, data, ovl_76/ovl_76]
-      - {type: bss, vram: 0x80109C90, name: ovl_76/ovl_76}
-  - name: ovl_77
+      - [0x4F7690, asm, debug_message_check/801087F0]
+      - [0x4F81F0, data, debug_message_check/debug_message_check]
+      - {type: bss, vram: 0x80109C90, name: debug_message_check/debug_message_check}
+  - name: castle_grounds
     type: code
     start: 0x4F8B30
     vram: 0x801087F0
     bss_size: 0x16E0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_77
+    symbol_name_format: $VRAM_castle_grounds
     subsegments:
-      - [0x4F8B30, asm, ovl_77/801087F0]
-      - [0x4F8B60, asm, ovl_77/80108820]
-      - [0x4F8DE0, asm, ovl_77/80108AA0]
-      - [0x502400, data, ovl_77/ovl_77]
-      - [0x502570, rodata, ovl_77/ovl_77]
-      - {type: bss, vram: 0x80112560, name: ovl_77/ovl_77}
-  - name: ovl_78
+      - [0x4F8B30, asm, castle_grounds/801087F0]
+      - [0x4F8B60, asm, castle_grounds/80108820]
+      - [0x4F8DE0, asm, castle_grounds/80108AA0]
+      - [0x502400, data, castle_grounds/castle_grounds]
+      - [0x502570, rodata, castle_grounds/castle_grounds]
+      - {type: bss, vram: 0x80112560, name: castle_grounds/castle_grounds}
+  - name: game_setup
     type: code
     start: 0x5028A0
     vram: 0x801087F0
     bss_size: 0x1D0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_78
+    symbol_name_format: $VRAM_game_setup
     subsegments:
-      - [0x5028A0, asm, ovl_78/801087F0]
-      - [0x507BC0, asm, ovl_78/8010DB10]
-      - [0x5099F0, asm, ovl_78/8010F940]
-      - [0x509F60, asm, ovl_78/8010FEB0]
-      - [0x50C3E0, asm, ovl_78/80112330]
-      - [0x514810, asm, ovl_78/8011A760]
-      - [0x516310, data, ovl_78/ovl_78]
-      - [0x517480, rodata, ovl_78/ovl_78]
-      - {type: bss, vram: 0x8011D6D0, name: ovl_78/ovl_78}
-  - name: ovl_79
+      - [0x5028A0, asm, game_setup/801087F0]
+      - [0x507BC0, asm, game_setup/8010DB10]
+      - [0x5099F0, asm, game_setup/8010F940]
+      - [0x509F60, asm, game_setup/8010FEB0]
+      - [0x50C3E0, asm, game_setup/80112330]
+      - [0x514810, asm, game_setup/8011A760]
+      - [0x516310, data, game_setup/game_setup]
+      - [0x517480, rodata, game_setup/game_setup]
+      - {type: bss, vram: 0x8011D6D0, name: game_setup/game_setup}
+  - name: file_select
     type: code
     start: 0x517780
     vram: 0x801087F0
     bss_size: 0x1850
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_79
+    symbol_name_format: $VRAM_file_select
     subsegments:
-      - [0x517780, asm, ovl_79/801087F0]
-      - [0x5177B0, asm, ovl_79/80108820]
-      - [0x5179D0, asm, ovl_79/80108A40]
-      - [0x524580, data, ovl_79/ovl_79]
-      - [0x5247D0, rodata, ovl_79/ovl_79]
-      - {type: bss, vram: 0x80115CE0, name: ovl_79/ovl_79}
-  - name: ovl_7A
+      - [0x517780, asm, file_select/801087F0]
+      - [0x5177B0, asm, file_select/80108820]
+      - [0x5179D0, asm, file_select/80108A40]
+      - [0x524580, data, file_select/file_select]
+      - [0x5247D0, rodata, file_select/file_select]
+      - {type: bss, vram: 0x80115CE0, name: file_select/file_select}
+  - name: title_and_opening
     type: code
     start: 0x524C70
     vram: 0x801087F0
     bss_size: 0x28C0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_7A
+    symbol_name_format: $VRAM_title_and_opening
     subsegments:
-      - [0x524C70, asm, ovl_7A/801087F0]
-      - [0x524CA0, asm, ovl_7A/80108820]
-      - [0x524F50, asm, ovl_7A/80108AD0]
-      - [0x5254C0, asm, ovl_7A/80109040]
-      - [0x533E20, data, ovl_7A/ovl_7A]
-      - [0x533F40, rodata, ovl_7A/ovl_7A]
-      - {type: bss, vram: 0x80117CF0, name: ovl_7A/ovl_7A}
-  - name: ovl_7B
+      - [0x524C70, asm, title_and_opening/801087F0]
+      - [0x524CA0, asm, title_and_opening/80108820]
+      - [0x524F50, asm, title_and_opening/80108AD0]
+      - [0x5254C0, asm, title_and_opening/80109040]
+      - [0x533E20, data, title_and_opening/title_and_opening]
+      - [0x533F40, rodata, title_and_opening/title_and_opening]
+      - {type: bss, vram: 0x80117CF0, name: title_and_opening/title_and_opening}
+  - name: peachs_castle
     type: code
     start: 0x534170
     vram: 0x801087F0
     bss_size: 0x1510
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_7B
+    symbol_name_format: $VRAM_peachs_castle
     subsegments:
-      - [0x534170, asm, ovl_7B/801087F0]
-      - [0x5341A0, asm, ovl_7B/80108820]
-      - [0x536720, asm, ovl_7B/8010ADA0]
-      - [0x53E940, asm, ovl_7B/80112FC0]
-      - [0x541C80, data, ovl_7B/ovl_7B]
-      - [0x542220, rodata, ovl_7B/ovl_7B]
-      - {type: bss, vram: 0x80117540, name: ovl_7B/ovl_7B}
-  - name: ovl_7C
+      - [0x534170, asm, peachs_castle/801087F0]
+      - [0x5341A0, asm, peachs_castle/80108820]
+      - [0x536720, asm, peachs_castle/8010ADA0]
+      - [0x53E940, asm, peachs_castle/80112FC0]
+      - [0x541C80, data, peachs_castle/peachs_castle]
+      - [0x542220, rodata, peachs_castle/peachs_castle]
+      - {type: bss, vram: 0x80117540, name: peachs_castle/peachs_castle}
+  - name: staff_credits
     type: code
     start: 0x542EC0
     vram: 0x801087F0
     bss_size: 0xE0
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_7C
+    symbol_name_format: $VRAM_staff_credits
     subsegments:
-      - [0x542EC0, asm, ovl_7C/801087F0]
-      - [0x544340, asm, ovl_7C/80109C70]
-      - [0x544C60, asm, ovl_7C/8010A590]
-      - [0x545B10, asm, ovl_7C/8010B440]
-      - [0x549340, asm, ovl_7C/8010EC70]
-      - [0x54DA50, data, ovl_7C/ovl_7C]
-      - [0x54E710, rodata, ovl_7C/ovl_7C]
-      - {type: bss, vram: 0x801142E0, name: ovl_7C/ovl_7C}
-  - name: ovl_7D
+      - [0x542EC0, asm, staff_credits/801087F0]
+      - [0x544340, asm, staff_credits/80109C70]
+      - [0x544C60, asm, staff_credits/8010A590]
+      - [0x545B10, asm, staff_credits/8010B440]
+      - [0x549340, asm, staff_credits/8010EC70]
+      - [0x54DA50, data, staff_credits/staff_credits]
+      - [0x54E710, rodata, staff_credits/staff_credits]
+      - {type: bss, vram: 0x801142E0, name: staff_credits/staff_credits}
+  - name: story_rating
     type: code
     start: 0x54E9B0
     vram: 0x801087F0
     bss_size: 0x60
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_7D
+    symbol_name_format: $VRAM_story_rating
     subsegments:
-      - [0x54E9B0, asm, ovl_7D/801087F0]
-      - [0x550000, asm, ovl_7D/80109E40]
-      - [0x553920, data, ovl_7D/ovl_7D]
-      - [0x553BD0, rodata, ovl_7D/ovl_7D]
-      - {type: bss, vram: 0x8010DA30, name: ovl_7D/ovl_7D}
-  - name: ovl_7F
+      - [0x54E9B0, asm, story_rating/801087F0]
+      - [0x550000, asm, story_rating/80109E40]
+      - [0x553920, data, story_rating/story_rating]
+      - [0x553BD0, rodata, story_rating/story_rating]
+      - {type: bss, vram: 0x8010DA30, name: story_rating/story_rating}
+  - name: debug_menu_full
     type: code
     start: 0x553BF0
     vram: 0x801087F0
     bss_size: 0x220
     subalign: null
     exclusive_ram_id: scene
-    symbol_name_format: $VRAM_ovl_7F
+    symbol_name_format: $VRAM_debug_menu_full
     subsegments:
-      - [0x553BF0, asm, ovl_7F/801087F0]
-      - [0x556EE0, data, ovl_7F/ovl_7F]
-      - [0x558260, rodata, ovl_7F/ovl_7F]
-      - {type: bss, vram: 0x8010CEC0, name: ovl_7F/ovl_7F}
+      - [0x553BF0, asm, debug_menu_full/801087F0]
+      - [0x556EE0, data, debug_menu_full/debug_menu_full]
+      - [0x558260, rodata, debug_menu_full/debug_menu_full]
+      - {type: bss, vram: 0x8010CEC0, name: debug_menu_full/debug_menu_full}
   - {name: pad_code, type: bin, start: 0x5582C0}
   - {name: mainfs, type: bin, start: 0x558AC0}
   - {name: strings_jp, type: bin, start: 0x120A4F0}

@@ -106,17 +106,17 @@ us_index,eu_index,jp_index,proto_index,name,description,evidence
 104,104,104,104,minigame_stage_select,Stage and point-target selection before some mini-games,string bank 0x46; tidied debug list entry 271
 105,105,105,105,minigame_room,Mini-Game Room,string banks 0x56-0x58; eu debug list entry MGROOM
 106,107,106,106,chance_time,Chance Time,debug list CHANCE; string bank 0x1B; overlay 128 at 0x800FE400
-107,108,107,107,ovl_6B,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29"
-108,109,108,108,ovl_6C,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29"
-109,110,109,109,ovl_6D,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29"
-110,111,110,110,ovl_6E,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29; reached from 117"
-111,112,111,111,ovl_6F,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29; reached from 117"
+107,108,107,107,story_scenes_1,"Story mode cutscenes, pack 1 (3 sub-scenes)",started by the 15-step jump table in 117; string bank 0x5A: Wit Star Stamp and others
+108,109,108,108,story_scenes_2,"Story mode cutscenes, pack 2 (5 sub-scenes)","started by the 15-step jump table in 117; string bank 0x5A: Wit and Kindness Star Stamps and others, leads to duels"
+109,110,109,109,story_scenes_3,"Story mode cutscenes, pack 3 (2 sub-scenes)","started by the 15-step jump table in 117; string bank 0x5A: Beauty Star Stamp, Courage duel, and others"
+110,111,110,110,story_scenes_4,"Story mode cutscenes, pack 4 (2 sub-scenes)",started by the 15-step jump table in 117; string bank 0x5A: Mischief Star Stamp and the last opponent reveal
+111,112,111,111,story_scenes_5,"Story mode cutscenes, pack 5 (2 sub-scenes)",started by the 15-step jump table in 117; string bank 0x5A: Love Star Stamp and others
 112,113,112,112,minigame_instructions,"Mini-game explanation screen, also picks the results scene","debug list INST; entered from 0, 104 and 130"
 113,114,113,113,minigame_results_battle_royal,"Mini-game results, Battle Royal",debug list RESULT; scene picked by 112; loads MainFS dir 24
 114,115,114,114,minigame_results_game_guy,Game Guy mini-game results,debug list RESULT2; scene picked by 112; loads MainFS dir 25
 115,116,115,115,minigame_results_duel,"Mini-game results, duel",debug list RESULT3; scene picked by 112
 116,117,116,116,minigame_results_item,Results for another mini-game type (probably item mini-games),scene picked by 112 jump table; loads MainFS dir 27; the type is an inference
-117,118,117,117,story_dispatcher,Story mode step dispatcher,"goes to 110, 111 and 122"
+117,118,117,117,story_dispatcher,Story mode step dispatcher,15-step jump table to 107-111 and 122
 118,119,118,118,debug_message_check,Message viewer,debug list MESS
 119,120,119,119,castle_grounds,Castle Grounds hub,"string bank 0x31; goes to 65, 90 and 120"
 120,121,120,120,game_setup,"Player, character and map setup","string banks 0x15, 0x1A, 0x24, 0x29"

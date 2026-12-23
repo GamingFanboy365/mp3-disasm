@@ -22,11 +22,10 @@ Each entry is nine big-endian words:
 | Version | Table (ROM) | Entries | Lower slot | Upper slot |
 |---|---|---|---|---|
 | USA | 0x96EF4 | 131 | 0x800D6B70 | 0x801059A0 |
-| Europe | 0x96D54 | 132 | n/r | 0x80105870 |
+| Europe | 0x96D54 | 132 | 0x800D69F0 | 0x80105870 |
 | Japan | 0x91EE4 | 131 | 0x800CB580 | 0x800FA100 |
 | Prototype (USA) | 0x97A34 | 131 | 0x800D99C0 | 0x801087F0 |
 
-(n/r: not recorded here; the value is in the table itself.)
 
 There are two load slots. The last three entries are shared engines that go in the
 lower slot. Everything else goes in the upper slot, just above them, so a scene and
@@ -65,10 +64,11 @@ position.
 
 ## List
 
-The Japan and prototype indices equal the USA index. Names beginning `ovl_` are
-unidentified: that is USA 107 to 111, which are story mode scenes whose individual
-roles are not known yet. The names of 116, 73 and 75 rest on weaker evidence than
-the rest, noted in the CSV.
+The Japan and prototype indices equal the USA index. Every overlay has a name, but
+the evidence is not equally strong. The names of 73 and 75 come from the order of the
+board name strings, and the mini-game type handled by 116 is an inference. Overlays 107 to
+111 are known to be packs of story cutscenes, but which stage each sub-scene belongs
+to has not been worked out.
 
 Mini-game names come from the English name strings in the USA ROM, which are in the
 same order as the overlays.
@@ -182,11 +182,11 @@ same order as the overlays.
 | 104 | 104 | `minigame_stage_select` | Stage and point-target selection before some mini-games |
 | 105 | 105 | `minigame_room` | Mini-Game Room |
 | 106 | 107 | `chance_time` | Chance Time |
-| 107 | 108 | `ovl_6B` | Unidentified story mode scene |
-| 108 | 109 | `ovl_6C` | Unidentified story mode scene |
-| 109 | 110 | `ovl_6D` | Unidentified story mode scene |
-| 110 | 111 | `ovl_6E` | Unidentified story mode scene |
-| 111 | 112 | `ovl_6F` | Unidentified story mode scene |
+| 107 | 108 | `story_scenes_1` | Story mode cutscenes, pack 1 (3 sub-scenes) |
+| 108 | 109 | `story_scenes_2` | Story mode cutscenes, pack 2 (5 sub-scenes) |
+| 109 | 110 | `story_scenes_3` | Story mode cutscenes, pack 3 (2 sub-scenes) |
+| 110 | 111 | `story_scenes_4` | Story mode cutscenes, pack 4 (2 sub-scenes) |
+| 111 | 112 | `story_scenes_5` | Story mode cutscenes, pack 5 (2 sub-scenes) |
 | 112 | 113 | `minigame_instructions` | Mini-game explanation screen, also picks the results scene |
 | 113 | 114 | `minigame_results_battle_royal` | Mini-game results, Battle Royal |
 | 114 | 115 | `minigame_results_game_guy` | Game Guy mini-game results |
