@@ -20,6 +20,7 @@ options:
   undefined_syms_auto_path: build/proto/undefined_syms_auto.txt
   symbol_addrs_path:
     - config/proto/symbol_addrs.txt
+    - config/proto/symbol_addrs.overlays.txt
   generated_asm_macros_directory: include
   section_order: [".text", ".data", ".rodata", ".bss"]
   auto_link_sections: []

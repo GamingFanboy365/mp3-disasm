@@ -26,6 +26,35 @@ checked.
 - **Character locks.** The setup screen refuses characters 3 and 7 unless save
   flags `0x2E` and `0x2F` are set, but creating a save always sets both.
 
+### Unreferenced functions in the main segment
+
+In the USA version 205 functions below `0x80071B00` have no call, no pointer and
+no address built in code, in the main segment or any overlay. Many are library
+leftovers. The notable ones, also described in
+[main-segment.md](main-segment.md):
+
+| Address | What it does |
+|---|---|
+| `0x80009F64`-`0x8000A228` | stream reader for MainFS files: open, close, read, seek |
+| `0x8000C538` | writes any range of the EEPROM |
+| `0x80035974` | resizes a block in the temporary heap |
+| `0x80047F50` | creates a child object process |
+| `0x8004DCFC`, `0x8004DFE4` | remove and replace debug text |
+| `0x8004F23C`, `0x8004F26C` | allocate and free on a process heap |
+| `0x800528EC` | removes sprite group members |
+| `0x80055DBC` | another sprite data loader |
+| `0x80052A90`, `0x80062A30` | not identified |
+
+### Scrambled 64DD code
+
+`0x80071C8C`-`0x80072020` is stored scrambled in the ROM: two bytes of each
+instruction are offset by a key taken from the block's own address. The routine
+that would restore it, `0x80071B50`, is never called. Its address appears once,
+in a table of 113 function pointers at `0x80096120` that nothing refers to. The
+restored code sets the reset type to 2 and writes a country code to the start of
+RAM, which fits handing control to a 64DD disk. The split shows it restored,
+and the build scrambles it again.
+
 ## Scenes
 
 The overlay numbers are those of the USA version; add one from 106 on for

@@ -16,8 +16,8 @@ in this repository; the tools produce all of it from your ROM.
 | | USA | Europe | Japan | USA prototype |
 |---|---|---|---|---|
 | **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
-| **Code disassembled** | `███████████████████░` 99.36%<br>5,223,296 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,852 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,316 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,184 / 5,259,632 bytes |
-| **Functions named** | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,747 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,753 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,654 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,753 |
+| **Code disassembled** | `███████████████████░` 99.36%<br>5,223,300 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,856 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,320 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,188 / 5,259,632 bytes |
+| **Functions named** | `█░░░░░░░░░░░░░░░░░░░` 9.02%<br>1,060 / 11,748 | `█░░░░░░░░░░░░░░░░░░░` 8.88%<br>1,044 / 11,753 | `█░░░░░░░░░░░░░░░░░░░` 8.69%<br>1,013 / 11,654 | `█░░░░░░░░░░░░░░░░░░░` 8.97%<br>1,054 / 11,753 |
 | **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
 | **MainFS files viewable** | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 | `████████████░░░░░░░░` 63.58%<br>3,037 / 4,777 | `████████████░░░░░░░░` 63.45%<br>3,021 / 4,761 | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 |
 <!-- progress:end -->
@@ -82,6 +82,7 @@ own and has `--help`:
 ## Documentation
 
 - [ROM map](docs/rom-map.md) and [compression](docs/compression.md)
+- [Main segment](docs/main-segment.md): boot, scene loop, services, libraries
 - [Overlays](docs/overlays.md): what each of the 130 code overlays is
 - [Unused content](docs/unused.md)
 - [Version differences](docs/version-differences.md), prototype included
@@ -99,7 +100,8 @@ asm/ assets/ build/ generated from your ROM, never committed
 
 Names are maintained in `config/us/symbol_addrs.txt`. Run
 `tools/port_symbols.py` to carry them to the other versions; it pairs functions
-by instruction stream, so do not edit the other versions' files by hand.
+by instruction stream, so do not edit the other versions' files by hand. Overlay names come from
+`config/overlays.csv`; apply them with `tools/setup.py --regen ROM`.
 
 ## Licence
 

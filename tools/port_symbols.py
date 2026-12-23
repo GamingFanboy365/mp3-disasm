@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Carry symbol names from the USA build over to the other versions.
 
-Functions are paired by their relocation-masked instruction stream, first by
-unique content and then by their order between unique pairs. Data symbols
+Functions are paired by their relocation-masked instruction stream and
+their order in ROM. Calls inside paired functions then settle the callees: they
+correct a pair of look-alikes and reach functions whose code changed. Data symbols
 follow from paired functions: the same instruction refers to the same object.
 A data symbol is only written when every reference agrees.
 """
@@ -50,21 +51,24 @@ def main():
         fb = [f for f in functions(dst.version) if f.segment == "main"]
         wb = [func_words(dst.data, f) for f in fb]
         pairs = list(pair([masked(w) for w in wa], [masked(w) for w in wb]))
-        lines, data = [], defaultdict(Counter)
-        starts = {f.vram for f in fa}
-        funcs = 0
-        done = set()
+        target = {fa[i].vram: fb[j].vram for i, j in pairs}
+        calls, data = defaultdict(Counter), defaultdict(Counter)
         for i, j in pairs:
-            if fa[i].vram in syms:
-                name, note = syms[fa[i].vram]
-                lines.append((fb[j].vram, name, note))
-                done.add(fa[i].vram)
-                funcs += 1
             ra, rb = references(wa[i]), references(wb[j])
             if len(ra) == len(rb):
                 for (x, k, p), (y, l, q) in zip(ra, rb):
-                    if x == y and k == l == "lo":
-                        data[p][q] += 1
+                    if x == y and k == l:
+                        (calls if k == "jal" else data)[p][q] += 1
+        starts = {f.vram for f in fa}
+        for p, votes in calls.items():
+            if p in starts and len(votes) == 1:
+                target[p] = next(iter(votes))
+        lines, done = [], set()
+        for p, q in target.items():
+            if p in syms:
+                lines.append((q,) + syms[p])
+                done.add(p)
+        funcs = len(lines)
         objs = 0
         for addr, (name, note) in syms.items():
             if addr in done or addr in starts or addr not in data:
@@ -81,7 +85,7 @@ def main():
                 text.append("%s = 0x%08X;%s" % (n, a, " // " + note if note else ""))
         out.write_text("\n".join(text) + "\n")
         print("%s: %d/%d functions paired, %d function and %d data names ported" % (
-            dst.version, len(pairs), len(fb), funcs, objs))
+            dst.version, len(target), len(fb), funcs, objs))
 
 
 if __name__ == "__main__":
