@@ -84,7 +84,7 @@ own and has `--help`:
 - [ROM map](docs/rom-map.md) and [compression](docs/compression.md)
 - [Main segment](docs/main-segment.md): boot, scene loop, services, libraries
 - [Overlays](docs/overlays.md): what each of the 130 code overlays is
-- [Unused content](docs/unused.md)
+- [Unused content](docs/unused.md) and [unused graphics and models](docs/unused-assets.md)
 - [Version differences](docs/version-differences.md), prototype included
 - Formats: [backgrounds](docs/formats/hvq.md), [text](docs/formats/text.md),
   [audio](docs/formats/audio.md)

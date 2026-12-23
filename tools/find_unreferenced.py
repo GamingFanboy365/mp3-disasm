@@ -13,7 +13,9 @@ then each file is put in one of three classes:
             at most --span files, so `base + index` could reach it
   none      nothing names it or an id shortly before it
 
-"none" means "worth a look", not "proven unused": ids can also be computed.
+"near" and "none" mean "worth a look", not "proven unused". Ids that a helper
+builds from separate directory and file arguments, a table index or a loop
+counter are not seen. docs/unused-assets.md lists what survived a manual check.
 """
 import argparse
 import json

@@ -6,8 +6,8 @@ again against the ROMs.
 
 "Nothing refers to it" is the result of a static search: no call, pointer or
 literal was found. A reference computed at run time could be missed, and
-nothing here was tested in an emulator. Sprites and models are still being
-checked.
+nothing here was tested in an emulator. Sprites and models have their own
+page: [unused-assets.md](unused-assets.md).
 
 ## Code
 
