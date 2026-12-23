@@ -1,0 +1,78 @@
+{
+ "us": {
+  "matching": true,
+  "code": [
+   5223296,
+   5256720
+  ],
+  "functions": [
+   0,
+   11747
+  ],
+  "overlays": [
+   0,
+   130
+  ],
+  "assets": [
+   3027,
+   4767
+  ]
+ },
+ "eu": {
+  "matching": true,
+  "code": [
+   5236852,
+   5270336
+  ],
+  "functions": [
+   0,
+   11753
+  ],
+  "overlays": [
+   0,
+   131
+  ],
+  "assets": [
+   3037,
+   4777
+  ]
+ },
+ "jp": {
+  "matching": true,
+  "code": [
+   5200316,
+   5233520
+  ],
+  "functions": [
+   0,
+   11654
+  ],
+  "overlays": [
+   0,
+   130
+  ],
+  "assets": [
+   3021,
+   4761
+  ]
+ },
+ "proto": {
+  "matching": true,
+  "code": [
+   5226184,
+   5259632
+  ],
+  "functions": [
+   0,
+   11753
+  ],
+  "overlays": [
+   0,
+   130
+  ],
+  "assets": [
+   3027,
+   4767
+  ]
+ }
+}

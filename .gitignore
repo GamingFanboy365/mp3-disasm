@@ -1,0 +1,12 @@
+baserom*
+*.z64
+*.v64
+*.n64
+build/
+asm/
+assets/
+.venv/
+__pycache__/
+*.pyc
+.splache
+include/

@@ -1,0 +1,133 @@
+us_index,eu_index,jp_index,proto_index,name,description,evidence
+0,0,0,0,debug_menu_minigames,"Debug menu, tidied mini-game list",80-record scene table in its data
+1,1,1,1,mg_hand_line_and_sinker,"Mini-game: Hand, Line and Sinker","debug list entry ""201:PUKUPUKU FISHING""; name order of string bank 0x47"
+2,2,2,2,mg_coconut_conk,Mini-game: Coconut Conk,"debug list entry ""202:HIYAHIYA YASHINOMI""; name order of string bank 0x47"
+3,3,3,3,mg_spotlight_swim,Mini-game: Spotlight Swim,"debug list entry ""203:TERASHITE SEARCH LIGHT""; name order of string bank 0x47"
+4,4,4,4,mg_boulder_ball,Mini-game: Boulder Ball,"debug list entry ""204:GOROGORO IWAKOROGASHI""; name order of string bank 0x47"
+5,5,5,5,mg_crazy_cogs,Mini-game: Crazy Cogs,"debug list entry ""205:BOMHEI KOUKATAI""; name order of string bank 0x47"
+6,6,6,6,mg_hide_and_sneak,Mini-game: Hide and Sneak,"debug list entry ""206:DOKO?DOKO? KAKURENBO""; name order of string bank 0x47"
+7,7,7,7,mg_ridiculous_relay,Mini-game: Ridiculous Relay,"debug list entry ""207:DOTABATA RELAY""; name order of string bank 0x47"
+8,8,8,8,mg_thwomp_pull,Mini-game: Thwomp Pull,"debug list entry ""208:ISOGE WANWAN""; name order of string bank 0x47"
+9,9,9,9,mg_river_raiders,Mini-game: River Raiders,"debug list entry ""209:SUIJYOU SKI""; name order of string bank 0x47"
+10,10,10,10,mg_tidal_toss,Mini-game: Tidal Toss,"debug list entry ""210:WAVE*WAVE""; name order of string bank 0x47"
+11,11,11,11,mg_eatsa_pizza,Mini-game: Eatsa Pizza,"debug list entry ""211:MOGOMOGU PIZZA HOUSE""; name order of string bank 0x47"
+12,12,12,12,mg_baby_bowser_broadside,Mini-game: Baby Bowser Broadside,"debug list entry ""212:ATECHAE! MINI KOOPA""; name order of string bank 0x47"
+13,13,13,13,mg_pump_pump_and_away,"Mini-game: Pump, Pump and Away","debug list entry ""213:GO!GO! ROCKET""; name order of string bank 0x47"
+14,14,14,14,mg_hyper_hydrants,Mini-game: Hyper Hydrants,"debug list entry ""214:BOBBLE HINO YOUJIN!""; name order of string bank 0x47"
+15,15,15,15,mg_picking_panic,Mini-game: Picking Panic,"debug list entry ""215:BURABURA BURANKO""; name order of string bank 0x47"
+16,16,16,16,mg_cosmic_coaster,Mini-game: Cosmic Coaster,"debug list entry ""216:TRUCK KIKI IPPATSU""; name order of string bank 0x47"
+17,17,17,17,mg_puddle_paddle,Mini-game: Puddle Paddle,"debug list entry ""217:PIT RACE""; name order of string bank 0x47"
+18,18,18,18,mg_etch_n_catch,Mini-game: Etch 'n' Catch,"debug list entry ""218:KAKONDE KUREYON""; name order of string bank 0x47"
+19,19,19,19,mg_log_jam,Mini-game: Log Jam,"debug list entry ""219:MAKIWARI""; name order of string bank 0x47"
+20,20,20,20,mg_slot_synch,Mini-game: Slot Synch,"debug list entry ""220:NUIGURUMI FACTORY""; name order of string bank 0x47"
+21,21,21,21,mg_treadmill_grill,Mini-game: Treadmill Grill,"debug list entry ""221:BELCON DANGEROUS""; name order of string bank 0x47"
+22,22,22,22,mg_toadstool_titan,Mini-game: Toadstool Titan,"debug list entry ""222:POWER KINOKO GO!GO!""; name order of string bank 0x47"
+23,23,23,23,mg_aces_high,Mini-game: Aces High,"debug list entry ""223:TIKITIKI AIR FIGHT!""; name order of string bank 0x47"
+24,24,24,24,mg_bounce_n_trounce,Mini-game: Bounce 'n' Trounce,"debug list entry ""224:PYONPYON BATTLE!""; name order of string bank 0x47"
+25,25,25,25,mg_ice_rink_risk,Mini-game: Ice Rink Risk,"debug list entry ""225:NOKONOKO ISLAND""; name order of string bank 0x47"
+26,26,26,26,mg_locked_out,Mini-game: Locked Out,"debug list entry ""226:NIGEKOME SHELTER""; name order of string bank 0x47"
+27,27,27,27,mg_chip_shot_challenge,Mini-game: Chip Shot Challenge,"debug list entry ""227:PITTARI! PATTER""; name order of string bank 0x47"
+28,28,28,28,mg_parasol_plummet,Mini-game: Parasol Plummet,"debug list entry ""228:OKKOTI PARASOL""; name order of string bank 0x47"
+29,29,29,29,mg_messy_memory,Mini-game: Messy Memory,"debug list entry ""229:MATIGAI WO SAGSE!""; name order of string bank 0x47"
+30,30,30,30,mg_picture_imperfect,Mini-game: Picture Imperfect,"debug list entry ""230:OWASETE MONTAGE""; name order of string bank 0x47"
+31,31,31,31,mg_marios_puzzle_party,Mini-game: Mario's Puzzle Party,"debug list entry ""231:DOSSUN PUZZLE""; name order of string bank 0x47"
+32,32,32,32,mg_the_beat_goes_on,Mini-game: The Beat Goes On,"debug list entry ""232:TATAITE DRUM""; name order of string bank 0x47"
+33,33,33,33,mg_mpiq,Mini-game: M.P.I.Q.,"debug list entry ""233:QUIZ PARTY""; name order of string bank 0x47"
+34,34,34,34,mg_curtain_call,Mini-game: Curtain Call,"debug list entry ""234:ATEKKO CHARACTER""; name order of string bank 0x47"
+35,35,35,35,mg_water_whirled,Mini-game: Water Whirled,"debug list entry ""235:MOTORBOAT RACE""; name order of string bank 0x47"
+36,36,36,36,mg_frigid_bridges,Mini-game: Frigid Bridges,"debug list entry ""236:KUNEKUNE ROAD RACE""; name order of string bank 0x47"
+37,37,37,37,mg_awful_tower,Mini-game: Awful Tower,"debug list entry ""237:AOZORA BLOCK RACE""; name order of string bank 0x47"
+38,38,38,38,mg_cheep_cheep_chase,Mini-game: Cheep Cheep Chase,"debug list entry ""238:BATAASHI RACE""; name order of string bank 0x47"
+39,39,39,39,mg_pipe_cleaners,Mini-game: Pipe Cleaners,"debug list entry ""239:TATAKE! MINI KOOPA""; name order of string bank 0x47"
+40,40,40,40,mg_snowball_summit,Mini-game: Snowball Summit,"debug list entry ""240:YUKIDAMA GOROGORO!""; name order of string bank 0x47"
+41,41,41,41,mg_all_fired_up,Mini-game: All Fired Up,"debug list entry ""241:KAWASHITE BOBBLE""; name order of string bank 0x47"
+42,42,42,42,mg_stacked_deck,Mini-game: Stacked Deck,"debug list entry ""242:CAPSULE MINI KOOPA""; name order of string bank 0x47"
+43,43,43,43,mg_three_door_monty,Mini-game: Three Door Monty,"debug list entry ""243:HAYAOSHI HOUSE""; name order of string bank 0x47"
+44,44,44,44,mg_rockin_raceway,Mini-game: Rockin' Raceway,"debug list entry ""244:MOKUBA RACE""; name order of string bank 0x47"
+45,45,45,45,mg_merry_go_chomp,Mini-game: Merry-Go-Chomp,"debug list entry ""245:DANGEROUS ROULETTE""; name order of string bank 0x47"
+46,46,46,46,mg_slap_down,Mini-game: Slap Down,"debug list entry ""246:MEKUTTE HAYAOSHI!""; name order of string bank 0x47"
+47,47,47,47,mg_storm_chasers,Mini-game: Storm Chasers,"debug list entry ""247:AMEHURI FLOWER""; name order of string bank 0x47"
+48,48,48,48,mg_eye_sore,Mini-game: Eye Sore,"debug list entry ""248:AIKUN MAWASHI""; name order of string bank 0x47"
+49,49,49,49,mg_vine_with_me,Mini-game: Vine With Me,"debug list entry ""249:TARZAN RACE""; name order of string bank 0x47"
+50,50,50,50,mg_popgun_pick_off,Mini-game: Popgun Pick-Off,"debug list entry ""250:HIRAITA GATE NI PON!""; name order of string bank 0x47"
+51,51,51,51,mg_end_of_the_line,Mini-game: End of the Line,"debug list entry ""251:BOUSOU!? SHUPPO-""; name order of string bank 0x47"
+52,52,52,52,mg_bowser_toss,Mini-game: Bowser Toss,"debug list entry ""252:TONDEKE KOOPA HAMMER""; name order of string bank 0x47"
+53,53,53,53,mg_baby_bowser_bonkers,Mini-game: Baby Bowser Bonkers,"debug list entry ""253:ITAZURA MINI KOOPA""; name order of string bank 0x47"
+54,54,54,54,mg_motor_rooter,Mini-game: Motor Rooter,"debug list entry ""254:TUBE COASTER""; name order of string bank 0x47"
+55,55,55,55,mg_silly_screws,Mini-game: Silly Screws,"debug list entry ""255:BOLT DASH""; name order of string bank 0x47"
+56,56,56,56,mg_crowd_cover,Mini-game: Crowd Cover,"debug list entry ""256:KONO E HA NAANI?""; name order of string bank 0x47"
+57,57,57,57,mg_tick_tock_hop,Mini-game: Tick Tock Hop,"debug list entry ""257:JUMP DE CLOCK""; name order of string bank 0x47"
+58,58,58,58,mg_fowl_play,Mini-game: Fowl Play,"debug list entry ""258:KIGURUMI KOOPA""; name order of string bank 0x47"
+59,59,59,59,mg_winners_wheel,Mini-game: Winner's Wheel,"debug list entry ""259:NERAE! ITEM!!""; name order of string bank 0x47"
+60,60,60,60,mg_hey_batter_batter,"Mini-game: Hey, Batter, Batter!","debug list entry ""260:ITEM HITTER""; name order of string bank 0x47"
+61,61,61,61,mg_bobbing_bow_loons,Mini-game: Bobbing Bow-loons,"debug list entry ""261:NERATTE BALOON""; name order of string bank 0x47"
+62,62,62,62,mg_dorrie_dip,Mini-game: Dorrie Dip,"debug list entry ""262:DOSSHI DE CATCH!""; name order of string bank 0x47"
+63,63,63,63,mg_swinging_with_sharks,Mini-game: Swinging with Sharks,"debug list entry ""263:BURABURA BURANKO""; name order of string bank 0x47"
+64,64,64,64,mg_swing_n_swipe,Mini-game: Swing 'n' Swipe,"debug list entry ""264:ITEM THROWIN""; name order of string bank 0x47"
+65,65,65,65,mg_stardust_battle,Mini-game: Stardust Battle,"debug list entry ""266:STARDUST BATTLE""; name order of string bank 0x47"
+66,66,66,66,mg_game_guys_roulette,Mini-game: Game Guy's Roulette,"debug list entry ""267:HEIHO ROULETTE""; name order of string bank 0x47"
+67,67,67,67,mg_game_guys_lucky_7,Mini-game: Game Guy's Lucky 7,"debug list entry ""268:OTITARA DAMEYO""; name order of string bank 0x47"
+68,68,68,68,mg_game_guys_magic_boxes,Mini-game: Game Guy's Magic Boxes,"debug list entry ""269:KINOPIO?KOOPA?""; name order of string bank 0x47"
+69,69,69,69,mg_game_guys_sweet_surprise,Mini-game: Game Guy's Sweet Surprise,"debug list entry ""270:WANWAN BATTLE""; name order of string bank 0x47"
+70,70,70,70,mg_dizzy_dinghies,Mini-game: Dizzy Dinghies,"debug list entry ""271:MOTORBOAT TRIAL""; name order of string bank 0x47"
+71,71,71,71,party_board_launcher,"Battle Royal board dispatcher: enters the board, returns, pops the scene stack",calls overlay 128; re-enters scene 71 with event 1
+72,72,72,72,board_chilly_waters,Battle Royal board: Chilly Waters,"board table in overlay 128 data (0x80101B40), entry 0; its own message bank"
+73,73,73,73,board_deep_bloober_sea,Battle Royal board: Deep Bloober Sea,"board table in overlay 128 data (0x80101B40), entry 1; ordering of the board name strings"
+74,74,74,74,board_spiny_desert,Battle Royal board: Spiny Desert,"board table in overlay 128 data (0x80101B40), entry 2; its own message bank"
+75,75,75,75,board_woody_woods,Battle Royal board: Woody Woods,"board table in overlay 128 data (0x80101B40), entry 3; ordering of the board name strings"
+76,76,76,76,board_creepy_cavern,Battle Royal board: Creepy Cavern,"board table in overlay 128 data (0x80101B40), entry 4; its own message bank"
+77,77,77,77,board_waluigis_island,Battle Royal board: Waluigi's Island,"board table in overlay 128 data (0x80101B40), entry 5; its own message bank"
+78,78,78,78,party_board_tutorial,Battle Royal rule map,"board table in overlay 128 data (0x80101B40), entry 6; string bank 0x16"
+79,79,79,79,party_board_results,Battle Royal end of game: bonus stars and winner,queued by overlay 128; string bank 0x14; goes to 85
+80,80,80,80,party_bowser_event,Bowser space event,string bank 0x42; calls overlay 128
+81,81,81,81,party_last_five_turns,Last Five Turns event,queued by overlay 128; string bank 0x43; jp debug list entry LAST5TURN
+82,82,82,82,party_mushroom_genie,Mushroom Genie item event,overlay 128 at 0x800FC9F8; string bank 0x3A
+83,83,83,83,party_board_opening,Battle Royal opening on a normal board,overlay 128 at 0x800F8718 picks 83 or 84; string bank 0x18
+84,84,84,84,party_tutorial_opening,Battle Royal opening on the rule map,overlay 128 at 0x800F8710; string bank 0x16
+85,85,85,85,party_results_table,Battle Royal final results table,reached from 79; loads MainFS dir 19 results art
+86,86,86,86,debug_animation_test,Character animation viewer,debug list MCHAR; MOTIONNO/ROTATE/ZOOM strings
+87,87,87,87,debug_animation_test_alt,"Second, smaller animation viewer (0.87 similar to 86)",same strings as 86
+88,88,88,88,boot_logos,"Nintendo, Hudson and N64 logo sequence",started by main at boot; loads MainFS dir 17; goes to 122
+89,89,89,89,debug_save_setup,"Debug scene that sets story, mini-game and unlock save data",STORY NO. / ENABLE strings and flag writes
+90,90,90,90,duel_board_launcher,"Duel board dispatcher, code identical to 71 after masking",calls overlay 129; re-enters scene 90 with event 1
+91,91,91,91,duel_gate_guy,Duel board: Gate Guy,"board table in overlay 129 data (0x80101A54), entry 0; name order of string bank 0x27"
+92,92,92,92,duel_arrowhead,Duel board: Arrowhead,"board table in overlay 129 data (0x80101A54), entry 1; name order of string bank 0x27"
+93,93,93,93,duel_pipesqueak,Duel board: Pipesqueak,"board table in overlay 129 data (0x80101A54), entry 2; name order of string bank 0x27"
+94,94,94,94,duel_blowhard,Duel board: Blowhard,"board table in overlay 129 data (0x80101A54), entry 3; name order of string bank 0x27"
+95,95,95,95,duel_mr_mover,Duel board: Mr. Mover,"board table in overlay 129 data (0x80101A54), entry 4; name order of string bank 0x27"
+96,96,96,96,duel_backtrack,Duel board: Backtrack,"board table in overlay 129 data (0x80101A54), entry 5; name order of string bank 0x27"
+97,97,97,97,duel_board_tutorial,Duel rule map,"board table in overlay 129 data (0x80101A54), entry 6; string bank 0x25"
+98,98,98,98,duel_board_results,Duel end of game,queued by overlay 129; goes to 99
+99,99,99,99,duel_results_table,Duel final results table,reached from 98; loads MainFS dir 19 results art
+100,100,100,100,duel_board_opening,Duel opening on a normal board,"board table in overlay 129 data (0x80101A54), entries 7-12; string bank 0x27"
+101,101,101,101,duel_tutorial_opening,Duel opening on the rule map,"board table in overlay 129 data (0x80101A54), entry 13; string bank 0x25"
+102,102,102,102,debug_player_viewer,Text dump of the four player records,PLAYER%d / BCOIN / PRZ strings; no caller in retail
+103,103,103,103,save_corrupted_notice,Message shown at boot when save data was erased,main at boot; loads MainFS dir 32 message images
+104,104,104,104,minigame_stage_select,Stage and point-target selection before some mini-games,string bank 0x46; tidied debug list entry 271
+105,105,105,105,minigame_room,Mini-Game Room,string banks 0x56-0x58; eu debug list entry MGROOM
+106,107,106,106,chance_time,Chance Time,debug list CHANCE; string bank 0x1B; overlay 128 at 0x800FE400
+107,108,107,107,ovl_6B,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29"
+108,109,108,108,ovl_6C,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29"
+109,110,109,109,ovl_6D,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29"
+110,111,110,110,ovl_6E,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29; reached from 117"
+111,112,111,111,ovl_6F,Unidentified story mode scene,"string banks 0x5A/0x5B, MainFS dir 29; reached from 117"
+112,113,112,112,minigame_instructions,"Mini-game explanation screen, also picks the results scene","debug list INST; entered from 0, 104 and 130"
+113,114,113,113,minigame_results_battle_royal,"Mini-game results, Battle Royal",debug list RESULT; scene picked by 112; loads MainFS dir 24
+114,115,114,114,minigame_results_game_guy,Game Guy mini-game results,debug list RESULT2; scene picked by 112; loads MainFS dir 25
+115,116,115,115,minigame_results_duel,"Mini-game results, duel",debug list RESULT3; scene picked by 112
+116,117,116,116,minigame_results_item,Results for another mini-game type (probably item mini-games),scene picked by 112 jump table; loads MainFS dir 27; the type is an inference
+117,118,117,117,story_dispatcher,Story mode step dispatcher,"goes to 110, 111 and 122"
+118,119,118,118,debug_message_check,Message viewer,debug list MESS
+119,120,119,119,castle_grounds,Castle Grounds hub,"string bank 0x31; goes to 65, 90 and 120"
+120,121,120,120,game_setup,"Player, character and map setup","string banks 0x15, 0x1A, 0x24, 0x29"
+121,122,121,121,file_select,Save file selection,string bank 0x2A; goes to 119 and 120
+122,123,122,122,title_and_opening,Title screen and opening story,string bank 0x4D; goes to 88 and 121
+123,124,123,123,peachs_castle,"Inside Peach's Castle: sound room, records, options",string banks 0x4E and 0x50
+124,125,124,124,staff_credits,Staff credits,MARIO PARTY 3 STAFF string; eu debug list STAFF
+125,126,125,125,story_rating,Story mode rating after a win,string bank 0x61; goes to 117
+126,127,126,126,empty_sample,Table slot with no content,start equals end; debug list SAMPLE points here
+127,128,127,127,debug_menu_full,"Debug menu, full rough list",100-record scene table in its data
+128,129,128,128,engine_party_board,Battle Royal board engine (shared code),loads in the lower slot; called by 71-85 and 106
+129,130,129,129,engine_duel_board,Duel board engine (shared code),loads in the lower slot; called by 90-101
+130,131,130,130,engine_minigame,Mini-game support code (shared code),loads in the lower slot; called by mini-games; phase name strings
+,106,,,language_select,Language selection screen (Europe only),eu debug list MLANGSEL; no structural match elsewhere; reached by eu main at boot

@@ -1,0 +1,107 @@
+# Mario Party 3 disassembly
+
+A matching disassembly of **Mario Party 3** (Nintendo 64). It covers the USA,
+Europe and Japan releases and the circulating USA prototype. Every version is
+split into labelled assembly that rebuilds a byte-identical ROM.
+
+This is a *disassembly*, not a decompilation: the output is MIPS assembly with
+symbols and documentation, and there is no C.
+
+You must supply your own ROM. No game code, graphics, sound or text is stored
+in this repository; the tools produce all of it from your ROM.
+
+## Progress
+
+<!-- progress:begin -->
+| | USA | Europe | Japan | USA prototype |
+|---|---|---|---|---|
+| **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
+| **Code disassembled** | `███████████████████░` 99.36%<br>5,223,296 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,852 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,316 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,184 / 5,259,632 bytes |
+| **Functions named** | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,747 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,753 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,654 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 11,753 |
+| **Overlays identified** | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 130 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 131 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 130 | `░░░░░░░░░░░░░░░░░░░░` 0.00%<br>0 / 130 |
+| **MainFS files viewable** | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 | `████████████░░░░░░░░` 63.58%<br>3,037 / 4,777 | `████████████░░░░░░░░` 63.45%<br>3,021 / 4,761 | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 |
+<!-- progress:end -->
+
+What each row measures is described at the top of
+[`tools/progress.py`](tools/progress.py). In short:
+
+- **Code disassembled** counts bytes emitted as labelled instructions. The rest
+  is RSP microcode, which is still included as raw words.
+- **Functions named** counts functions that have a real name instead of
+  `func_XXXXXXXX`. This is the number that shows how much is *understood*.
+- **MainFS files viewable** counts files the tools turn into something you can
+  look at.
+
+Refresh the table with `make progress`.
+
+## Supported ROMs
+
+Any byte order (`.z64`, `.v64`, `.n64`) works; the version is detected.
+
+| Version | Directory | Internal code | SHA-1 (big-endian) |
+|---|---|---|---|
+| USA | `us` | NMVE | `6beb80ff822b96bcf85dcdb512e8b2b7969d8259` |
+| Europe (En, Fr, De, Es) | `eu` | NMVP | `9e1ddfe872c6d43ae51010a9e8a6fe2d2e634b50` |
+| Japan | `jp` | NMVJ | `43cf5eb8bd68ef57ba1c9b4cae7bd18f1826e543` |
+| USA prototype (first 32 MiB) | `proto` | NMVE | `a542af04c88033f43300b91d437488500568cab2` |
+
+The prototype circulates as a 64 MiB dump. Its upper half belongs to an
+unrelated game and is ignored.
+
+## Building
+
+Requires Python 3.9+, `make` and MIPS binutils
+(`apt install binutils-mips-linux-gnu`).
+
+```sh
+make setup BASEROM=/path/to/rom.z64   # split, assemble, link, compare SHA-1
+make VERSION=us                       # rebuild after editing asm/us
+```
+
+`asm/<version>/` holds the disassembly, one directory per overlay, and
+`build/<version>/mp3_<version>.z64` the rebuilt ROM.
+
+## Extracting assets
+
+```sh
+make assets BASEROM=/path/to/rom.z64
+```
+
+Everything lands in `build/<version>/assets/`. Each extractor also runs on its
+own and has `--help`:
+
+| Script | Output |
+|---|---|
+| `tools/extract_files.py` | every MainFS file, decompressed, plus a manifest |
+| `tools/extract_sprites.py` | sprites and metasprites: PNG sheets, animated GIFs, JSON |
+| `tools/extract_models.py` | 3D models: PNG previews, OBJ/MTL, textures, contact sheets |
+| `tools/extract_backgrounds.py` | board and minigame backgrounds and screenshots as PNG |
+| `tools/extract_text.py` | all message banks, round-trippable |
+| `tools/extract_audio.py` | songs as MIDI, samples as WAV |
+
+## Documentation
+
+- [ROM map](docs/rom-map.md) and [compression](docs/compression.md)
+- Formats: [backgrounds](docs/formats/hvq.md), [text](docs/formats/text.md),
+  [audio](docs/formats/audio.md)
+
+## Layout
+
+```
+config/<version>/   splat configuration and symbol names
+docs/               documentation
+tools/              build, extraction and analysis scripts
+asm/ assets/ build/ generated from your ROM, never committed
+```
+
+Names are maintained in `config/us/symbol_addrs.txt`. Run
+`tools/port_symbols.py` to carry them to the other versions; it pairs functions
+by instruction stream, so do not edit the other versions' files by hand.
+
+## Licence
+
+The scripts, configuration, symbol names and documentation written for this
+project are dedicated to the public domain under [CC0 1.0](LICENSE). That
+cannot and does not extend to the game itself: Mario Party 3, and anything the
+tools extract or rebuild from a ROM, belongs to its respective copyright
+holders. This project is not affiliated with or endorsed by them.
