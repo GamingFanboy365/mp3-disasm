@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STEPS = [["extract_files.py"], ["extract_sprites.py"], ["extract_models.py", "--contact"],
-         ["extract_backgrounds.py"], ["extract_text.py"], ["extract_audio.py"]]
+         ["extract_backgrounds.py"], ["extract_misc.py"], ["extract_motions.py"], ["extract_text.py"], ["extract_audio.py"]]
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:

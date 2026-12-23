@@ -19,7 +19,7 @@ in this repository; the tools produce all of it from your ROM.
 | **Code disassembled** | `███████████████████░` 99.36%<br>5,223,300 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,856 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,320 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,188 / 5,259,632 bytes |
 | **Functions named** | `█░░░░░░░░░░░░░░░░░░░` 9.02%<br>1,060 / 11,748 | `█░░░░░░░░░░░░░░░░░░░` 8.88%<br>1,044 / 11,753 | `█░░░░░░░░░░░░░░░░░░░` 8.69%<br>1,013 / 11,654 | `█░░░░░░░░░░░░░░░░░░░` 8.97%<br>1,054 / 11,753 |
 | **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
-| **MainFS files viewable** | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 | `████████████░░░░░░░░` 63.58%<br>3,037 / 4,777 | `████████████░░░░░░░░` 63.45%<br>3,021 / 4,761 | `████████████░░░░░░░░` 63.50%<br>3,027 / 4,767 |
+| **MainFS files decoded** | `████████████████████` 100.00%<br>4,767 / 4,767 | `████████████████████` 100.00%<br>4,777 / 4,777 | `████████████████████` 100.00%<br>4,761 / 4,761 | `████████████████████` 100.00%<br>4,767 / 4,767 |
 <!-- progress:end -->
 
 What each row measures is described at the top of
@@ -29,8 +29,8 @@ What each row measures is described at the top of
   is RSP microcode, which is still included as raw words.
 - **Functions named** counts functions that have a real name instead of
   `func_XXXXXXXX`. This is the number that shows how much is *understood*.
-- **MainFS files viewable** counts files the tools turn into something you can
-  look at.
+- **MainFS files decoded** counts files whose format the tools read and convert.
+  It covers the game's main file archive, not code, text or audio.
 
 Refresh the table with `make progress`.
 
@@ -75,7 +75,9 @@ own and has `--help`:
 | `tools/extract_files.py` | every MainFS file, decompressed, plus a manifest |
 | `tools/extract_sprites.py` | sprites and metasprites: PNG sheets, animated GIFs, JSON |
 | `tools/extract_models.py` | 3D models: PNG previews, OBJ/MTL, textures, contact sheets |
+| `tools/extract_motions.py` | animations as JSON; `--previews` renders them as animated GIFs (minutes) |
 | `tools/extract_backgrounds.py` | board and minigame backgrounds and screenshots as PNG |
+| `tools/extract_misc.py` | board layouts as JSON and maps, loose textures, fonts |
 | `tools/extract_text.py` | all message banks, round-trippable |
 | `tools/extract_audio.py` | songs as MIDI, samples as WAV |
 
@@ -86,8 +88,10 @@ own and has `--help`:
 - [Overlays](docs/overlays.md): what each of the 130 code overlays is
 - [Unused content](docs/unused.md) and [unused graphics and models](docs/unused-assets.md)
 - [Version differences](docs/version-differences.md), prototype included
-- Formats: [backgrounds](docs/formats/hvq.md), [text](docs/formats/text.md),
-  [audio](docs/formats/audio.md)
+- Formats: [sprites](docs/formats/sprite.md), [models](docs/formats/hmf.md),
+  [motions](docs/formats/motion.md), [backgrounds](docs/formats/hvq.md),
+  [text](docs/formats/text.md), [audio](docs/formats/audio.md),
+  [board layouts, textures and fonts](docs/formats/misc.md)
 
 ## Layout
 

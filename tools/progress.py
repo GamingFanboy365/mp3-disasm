@@ -7,7 +7,7 @@ What is counted (and what is not):
               RSP microcode is still included as raw words and counts against it
   functions   functions with a real name instead of func_XXXXXXXX
   overlays    non-empty overlays whose purpose is known
-  assets      MainFS files the tools turn into viewable output (images, models)
+  assets      MainFS files the tools decode: images, models, motions, layouts, fonts
 This is a disassembly: nothing here measures decompiled C.
 """
 import argparse
@@ -20,7 +20,7 @@ from mp3.rom import VERSIONS, Rom
 
 ORDER = ["us", "eu", "jp", "proto"]
 BEGIN, END = "<!-- progress:begin -->", "<!-- progress:end -->"
-VIEWABLE = ("model", "sprite", "hvq")
+VIEWABLE = ("model", "sprite", "hvq", "codebook", "motion", "skinned_motion", "texture", "board", "font")
 
 
 def measure(v):
@@ -60,7 +60,7 @@ def table(stats):
            "| **Rebuilds byte-identical** | " + " | ".join(
                "✅ yes" if stats[v]["matching"] else "❌ no" for v in vs) + " |"]
     for key, label in (("code", "Code disassembled"), ("functions", "Functions named"),
-                       ("overlays", "Overlays identified"), ("assets", "MainFS files viewable")):
+                       ("overlays", "Overlays identified"), ("assets", "MainFS files decoded")):
         cells = []
         for v in vs:
             if key not in stats[v]:

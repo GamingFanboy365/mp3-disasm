@@ -47,7 +47,7 @@ class Sprite:
 
 
 def is_sprite(b):
-    if len(b) < 0x2C or b[:4] != b"\0\0\0\x20":
+    if len(b) < 0x2C or b[:4] not in (b"\0\0\0\x20", b"\0\0\0\x1b"):
         return False
     ft, an, im, pl, nf = struct.unpack_from(">4IH", b)
     return an == ft + 12 * nf and an <= im <= pl <= len(b) and b[0x19] in (4, 8, 16, 32)

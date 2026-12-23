@@ -1,0 +1,54 @@
+# Loose textures, board layouts and fonts
+
+Implementation: [`tools/mp3/misc.py`](../../tools/mp3/misc.py). Extract with
+`tools/extract_misc.py`. Ids are MainFS `directory/file` in the USA version.
+
+## Loose textures
+
+19/533 to 19/554 and 19/584 to 19/594 are 32-bit colour:
+
+| Offset | Field |
+|---|---|
+| `0x00` | u32 4 |
+| `0x04` | u32 bits per texel, 32 |
+| `0x08` | u32 width, u32 height |
+| `0x10` | RGBA8888 texels |
+
+19/555 to 19/569 are 32x32 with a palette:
+
+| Offset | Field |
+|---|---|
+| `0x00` | u32 5 |
+| `0x04` | u32 number of colours |
+| `0x08` | u32 width, u32 height |
+| `0x10` | RGBA5551 palette, padded to 8 bytes, then one index byte per texel |
+
+They are board spaces and small character icons. Many space pictures hold only
+one half, presumably mirrored when drawn.
+
+## Board layouts
+
+19/570 to 19/583, fourteen files. The first six have 138 to 154 spaces and the
+other eight 21 to 48.
+
+| Offset | Field |
+|---|---|
+| `0x00` | u16 number of spaces |
+| `0x02` | u16 number of chains |
+| `0x04` | u16 8, offset of the first space |
+| `0x06` | u16 offset of the chain table |
+| `0x08` | spaces: u16 flags, u16 type, f32 x, y, z |
+| table | u16 offset of each chain, counted from the table |
+| then | chains: u16 length, u16 space ids |
+
+A chain is a run of spaces in walking order; code of the board decides how
+chains join at junctions. The flags are zero in all but three spaces of 19/581.
+Which file belongs to which board, and what each type number means, is not
+documented yet. In the extracted maps the circles carry the type number.
+
+## Fonts
+
+0/43 (Japanese) and 0/44 (other languages); see [text.md](text.md) for the
+characters. Three u32 offsets (palettes, icons, glyphs), then RGBA5551 palettes,
+10x12 icons with 8 bits per pixel, and 10x12 glyphs with 4 bits per pixel, 60
+bytes each, starting at character `0x30`.

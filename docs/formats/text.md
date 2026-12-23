@@ -55,7 +55,7 @@ computed pointer would not show up.
 
 ## Characters
 
-Fonts are MainFS 0/43 (Japanese) and 0/44 (everything else): a 16-byte header
+Fonts are MainFS 0/43 (Japanese) and 0/44 (everything else): a 12-byte header
 of offsets, RGBA16 palettes, 10x12 8-bit icons, then 10x12 4-bit glyphs, 60
 bytes each, starting at character 30. The tables in `text.py` were read from
 those glyphs. 0/43 is the same in all four ROMs; the Japanese ROM has a
