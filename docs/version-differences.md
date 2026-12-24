@@ -1,7 +1,7 @@
 # Version differences
 
 Addresses are RAM addresses. Everything here was read from the ROMs and their
-disassembly; nothing on this page was tested on hardware or in an emulator.
+disassembly. A few points were also run: see [emulator-tests.md](emulator-tests.md).
 
 ## Data
 

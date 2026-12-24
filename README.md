@@ -91,6 +91,7 @@ own and has `--help`:
 - [Overlays](docs/overlays.md): what each of the 130 code overlays is
 - [Unused content](docs/unused.md) and [unused graphics and models](docs/unused-assets.md)
 - [Version differences](docs/version-differences.md), prototype included
+- [Emulator tests](docs/emulator-tests.md) of the debug menus, unused code and bugs
 - Formats: [sprites](docs/formats/sprite.md), [models](docs/formats/hmf.md),
   [motions](docs/formats/motion.md), [backgrounds](docs/formats/hvq.md),
   [text](docs/formats/text.md), [audio](docs/formats/audio.md),

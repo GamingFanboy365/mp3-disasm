@@ -227,8 +227,8 @@ search does not follow would be missed.
 Europe matches USA here (add one to indices from 106), and so does Japan, except
 that Japan's tidied menu leaves the message viewer entry blank.
 
-Selecting `SAMPLE` in the full debug menu asks for the empty slot, so that entry has
-no code to run.
+Selecting `SAMPLE` in the full debug menu asks for the empty slot. Nothing is loaded, so
+the menu, which is still in memory, starts again.
 
 ## The debug menus
 
@@ -242,6 +242,10 @@ pointer to the label, and four flag bytes. Scene 1000 marks a blank entry.
 
 The full lists of USA and the prototype are the same. Japan adds `LAST5TURN`
 (scene 81). Europe adds `STAFF`, `MLANGSEL`, `MGROOM` and `MESS`.
+
+The menu does not set the scene flags that choose a shared engine, so the mini-game
+engine stays loaded. `RESULT3`, `CHANCE` and `RESULT` need a board engine and crash; see
+[emulator-tests.md](emulator-tests.md).
 
 ## Story scenes
 
@@ -276,7 +280,7 @@ If the player is the usual rival, Luigi takes the part with messages
 
 The main segment normally starts scene 88 (logos), or 103 if the save data had to be
 erased. Europe has an extra path to its language screen, 106. The prototype also
-checks the controller first:
+checks the controller first, unless the save data had to be erased:
 
 | Held at boot (prototype) | Scene |
 |---|---|

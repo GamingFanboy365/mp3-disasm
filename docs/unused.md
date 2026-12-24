@@ -5,9 +5,9 @@ had been documented by the community before; each one listed here was checked
 again against the ROMs.
 
 "Nothing refers to it" is the result of a static search: no call, pointer or
-literal was found. A reference computed at run time could be missed, and
-nothing here was tested in an emulator. Sprites and models have their own
-page: [unused-assets.md](unused-assets.md).
+literal was found. A reference computed at run time could be missed. The menus,
+hidden scenes and bugs below were also run: see [emulator-tests.md](emulator-tests.md).
+Sprites and models have their own page: [unused-assets.md](unused-assets.md).
 
 ## Code
 
@@ -19,6 +19,7 @@ page: [unused-assets.md](unused-assets.md).
 
 - **Developer pause menu.** Items `CANCEL RESET LIGHT INFO MUSSTP SE STP`.
   Nothing refers to it in any version; the game uses a different pause menu.
+  Every item works when the function is called.
 - **Memory box.** Shows the counts `OVL`, `OBJ` and `PRC` and heap use. Only the
   unused pause menu can turn it on.
 - **TV safe frame.** Four one-pixel lines, x 24 to 296 and y 16 to 224. Also
@@ -74,7 +75,7 @@ of the location. "No caller" means no call or pointer in the disassembly.
 | `mg_mpiq` | `0x8010C504`, `0x8010C558` | print `ENDLESS`. The flag at `0x8010C9F8` is read in eight places and only ever set to 0, which looks like a disabled endless quiz |
 | `mg_tidal_toss` | `0x80108F08` | second version of the player setup; no caller |
 | `mg_dizzy_dinghies` | `0x80106494` | camera move after the goal; no caller |
-| all six duel maps | `0x80110C3C` in `duel_gate_guy` | Japanese debug menu for giving any of the twelve partners to either player. It opens on turn 1 only if player 1 has no partner at all, which normal play does not seem to allow |
+| all six duel maps | `0x80110C3C` in `duel_gate_guy` | Japanese debug menu for giving any of the twelve partners to either player. It opens on turn 1 only if player 1 has no partner at all, which normal play does not seem to allow. When forced, it opens an empty window and the game is stuck |
 | `file_select` | `0x8010BE30`, `0x8010C25C` | updates for an 18-column keyboard that only the Japanese version calls |
 | `story_rating` | `0x801083A4` | fills the story record with test values and opens the viewer |
 | `debug_player_viewer` | `0x80105BB4` | page for the four player records; never started |
@@ -126,7 +127,7 @@ Europe. See [overlays.md](overlays.md) for the evidence.
 | 89 | save setup, sets unlock flags | no caller found in the USA release; boot shortcut in the prototype |
 | 102 | story record viewer | no caller found in the USA release; boot shortcut in the prototype |
 | 118 | message viewer | debug menus |
-| 126 | empty slot, labelled `SAMPLE` in the full debug menu | debug menu |
+| 126 | empty slot, labelled `SAMPLE` in the full debug menu; reruns the scene before it | debug menu |
 
 The tidied menu has 80 entries and the full one 100.
 
@@ -160,13 +161,16 @@ Whether each of the other songs and effects is played has not been traced.
 
 ## Code that does not do what it seems meant to
 
-Read from the USA code, not tested in a running game.
+Found in the USA code and confirmed in an emulator
+([how](emulator-tests.md#suspected-bugs)).
 
 - **Board play counter** (`0x80035D1C`): limited to 999 but stored in one byte,
-  so it would wrap to 0 after 255.
+  so it wraps to 0 after 255.
 - **LOST banner** (`0x8003E4A4`): reads the character from another field than the
-  one `banner_create` fills, so it would always say MARIO.
+  one `banner_create` fills, so it always says MARIO. The mini-game engine opens it
+  for result kind 8; no mini-game was found that asks for that kind.
 - **Sound reload** (`0x8004B2C0`): the check always answers no, so the reload in
   the scene loop never runs.
-- **Rotation matrix** (`0x80018978`): one element has the wrong sign. It is only
-  used for models with another rotation order, and there are none.
+- **Rotation matrix** (`0x80018978`): one of the two terms in the first element has
+  the wrong sign, which distorts the result when all three angles are used. It is
+  only used for models with another rotation order, and there are none.
