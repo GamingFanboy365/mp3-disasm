@@ -3,8 +3,8 @@
 
 What is counted (and what is not):
   matching    the rebuilt ROM has the original SHA-1
-  code        bytes of executable code emitted as labelled instructions; the
-              RSP microcode is still included as raw words and counts against it
+  code        bytes of executable code, RSP microcode and alignment padding
+              included, that the assembly holds as instructions, not raw data
   functions   functions with a real name instead of func_XXXXXXXX
   overlays    non-empty overlays whose purpose is known
   assets      MainFS files the tools decode: images, models, motions, layouts, fonts
@@ -20,7 +20,13 @@ from mp3.rom import VERSIONS, Rom
 
 ORDER = ["us", "eu", "jp", "proto"]
 BEGIN, END = "<!-- progress:begin -->", "<!-- progress:end -->"
+INSTRUCTION = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]{8} [0-9A-F]{8} \*/\s+[a-z]", re.M)
 VIEWABLE = ("model", "sprite", "hvq", "codebook", "motion", "skinned_motion", "texture", "board", "font")
+
+
+def code_bytes(v, cfg):
+    files = re.findall(r", h?asm, (\S+)\]", cfg)
+    return 4 * sum(len(INSTRUCTION.findall((ROOT / "asm" / v / (f + ".s")).read_text())) for f in files)
 
 
 def measure(v):
@@ -38,7 +44,7 @@ def measure(v):
     names = re.findall(r"^  - name: (\S+)\n    type: code", cfg, re.M)[1:]
     known = sum(not re.fullmatch(r"ovl_[0-9A-F]{2}", n) for n in names)
     res = dict(matching=ok,
-               code=[sum(f.size for f in funcs), text],
+               code=[code_bytes(v, cfg), text],
                functions=[sum(f.named for f in funcs), len(funcs)],
                overlays=[known, len(names)])
     man = build / "assets/files/manifest.json"

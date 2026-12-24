@@ -16,7 +16,7 @@ in this repository; the tools produce all of it from your ROM.
 | | USA | Europe | Japan | USA prototype |
 |---|---|---|---|---|
 | **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
-| **Code disassembled** | `███████████████████░` 99.36%<br>5,223,300 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,856 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,320 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,188 / 5,259,632 bytes |
+| **Code disassembled** | `████████████████████` 100.00%<br>5,256,720 / 5,256,720 bytes | `████████████████████` 100.00%<br>5,270,336 / 5,270,336 bytes | `████████████████████` 100.00%<br>5,233,520 / 5,233,520 bytes | `████████████████████` 100.00%<br>5,259,632 / 5,259,632 bytes |
 | **Functions named** | `████████████████████` 100.00%<br>11,749 / 11,749 | `████████████████████` 100.00%<br>11,754 / 11,754 | `████████████████████` 100.00%<br>11,654 / 11,654 | `████████████████████` 100.00%<br>11,754 / 11,754 |
 | **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
 | **MainFS files decoded** | `████████████████████` 100.00%<br>4,767 / 4,767 | `████████████████████` 100.00%<br>4,777 / 4,777 | `████████████████████` 100.00%<br>4,761 / 4,761 | `████████████████████` 100.00%<br>4,767 / 4,767 |
@@ -25,8 +25,9 @@ in this repository; the tools produce all of it from your ROM.
 What each row measures is described at the top of
 [`tools/progress.py`](tools/progress.py). In short:
 
-- **Code disassembled** counts bytes emitted as labelled instructions. The rest
-  is RSP microcode, which is still included as raw words.
+- **Code disassembled** counts the bytes of code that the assembly holds as
+  instructions instead of raw data. It includes the RSP microcode and the padding
+  between functions, but not data that has only been split and labelled.
 - **Functions named** counts functions that have a descriptive name instead of
   `func_XXXXXXXX`. The names are ours, and those marked `inferred` rest on weaker
   evidence. Some only say that a function is empty or unused (`unused_empty`,
@@ -88,6 +89,7 @@ own and has `--help`:
 
 - [ROM map](docs/rom-map.md) and [compression](docs/compression.md)
 - [Main segment](docs/main-segment.md): boot, scene loop, services, libraries
+- [RSP microcode](docs/rsp.md): the graphics and audio programs
 - [Overlays](docs/overlays.md): what each of the 130 code overlays is
 - [Unused content](docs/unused.md) and [unused graphics and models](docs/unused-assets.md)
 - [Version differences](docs/version-differences.md), prototype included

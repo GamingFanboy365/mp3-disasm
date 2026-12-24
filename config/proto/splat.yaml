@@ -347,7 +347,7 @@ segments:
       - [0x90310, asm, main/8008F710]
       - [0x90370, asm, main/8008F770]
       - [0x90660, asm, main/8008FA60]
-      - [0x90820, textbin, main/rsp_text]
+      - [0x90830, hasm, main/rsp]
       - [0x97860, data, main/main]
       - [0xA7A50, rodata, main/main]
       - {type: bss, vram: 0x800A9770, name: main/main}

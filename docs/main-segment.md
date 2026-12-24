@@ -8,8 +8,8 @@ carry their SDK names, the rest are ours.
 
 | | ROM | RAM |
 |---|---|---|
-| CPU code | `0x1000`-`0x8FCE0` | `0x80000400`-`0x8008F0E0` |
-| RSP microcode | `0x8FCE0`-`0x96D20` | `0x8008F0E0`-`0x80096120` |
+| CPU code | `0x1000`-`0x8FCF0` | `0x80000400`-`0x8008F0F0` |
+| [RSP microcode](rsp.md) | `0x8FCF0`-`0x96D20` | `0x8008F0F0`-`0x80096120` |
 | Data | `0x96D20`-`0xA96F0` | `0x80096120`-`0x800A8AF0` |
 | BSS | - | `0x800A8AF0`-`0x800D6B70` |
 

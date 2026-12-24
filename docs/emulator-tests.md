@@ -84,17 +84,36 @@ Forced scene, releases only.
 | Developer pause menu | called every frame during a mini-game | works; see below |
 | Memory box | flag `0x800A1760` set | works |
 | Duel map partner menu | player 1 left without a partner | opens, but stays empty |
-| TV safe frame | | not tested |
-| `ENDLESS` flag of `mg_mpiq` | | not tested |
+| TV safe frame | `dbg_font_set_backdrop` called; also through the pause menu | works |
+| `ENDLESS` flag of `mg_mpiq` | prototype, instruction that clears the flag changed to set it | works; see below |
+| `ENDLESS` label of `mg_mpiq` | prototype, its creating function called | works; blinks at the top right |
 
 In the pause menu, `CANCEL` closes it, `RESET` returns to the logos, `LIGHT` opens a
 light editor with direction and colour, `INFO` turns the memory box on, and
 `MUSSTP` and `SE STP` clear the music and sound effect switches.
 
+The safe frame is a thin rectangle in any colour. The pause menu opens it in dark
+blue. C-left, C-down and C-right turned its red, green and blue up to full, and C-up
+made the colour pulse.
+
 The partner menu opens on turn 1 if the partner-dealing scene is skipped. Its window
 stays empty and ignores the buttons, so the game is stuck. The USA release, Japan and
 the prototype all behave like this. The text is in memory in the USA release; why it
 is not drawn was not found. With a partner present the same map plays normally.
+
+### Endless quiz
+
+With the flag set, M.P.I.Q. never ends:
+
+- Questions come in a fixed order instead of at random. The first is number 58; after
+  63 it goes on with 0. A second lap starting at 0 was not reached.
+- A right answer shows the circle, but gives no point and does not raise the platform.
+  A wrong one still squashes the player.
+- After ten questions the next ten are prepared and a counter goes up by ten. 39
+  questions in a row were answered before the test was stopped.
+- Questions that normally need saved records are asked too.
+
+It looks like a way for the developers to check every question.
 
 ## Suspected bugs
 

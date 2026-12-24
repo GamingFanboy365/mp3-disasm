@@ -28,7 +28,8 @@ def sh(*cmd):
 def make_object(obj):
     src = ROOT / re.sub(r"^build/\w+/obj/", "", obj)[:-2]
     dst = ROOT / obj
-    if dst.exists() and dst.stat().st_mtime > src.stat().st_mtime:
+    inputs = [src, ROOT / "tools/rsp.inc"] if src.name == "rsp.s" else [src]
+    if dst.exists() and dst.stat().st_mtime > max(p.stat().st_mtime for p in inputs):
         return 0
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.suffix == ".s":

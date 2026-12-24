@@ -10,14 +10,12 @@ import csv
 import struct
 from pathlib import Path
 
+import rsp
 from mp3 import bootblock
 from mp3.rom import MAIN_DELTA, Rom
 
 ROOT = Path(__file__).resolve().parent.parent
 JR_RA = 0x03E00008
-# End of the RSP microcode relative to its last "jr $ra"; the microcode is
-# byte-identical in every version.
-RSP_TAIL = 0xB4C
 
 
 def words(d, a, b):
@@ -71,26 +69,11 @@ def overlay_names(version):
     return names
 
 
-def cpu_text_end(d, limit):
-    """End of CPU code in main: the page after the last function any jal in
-    main reaches."""
-    w = words(d, 0x1000, limit)
-    top = max((x & 0x3FFFFFF) << 2 | 0x80000000 for x in words(d, 0x1000, 0x8A000)
-              if x >> 26 == 3 and (x & 0x3FFFFFF) << 2 | 0x80000000 < limit + MAIN_DELTA)
-    o = top - MAIN_DELTA
-    while w[(o - 0x1000) // 4] != JR_RA:
-        o += 4
-    return o + 8 + 15 & ~15
-
-
 def layout(rom):
     d = rom.data
     main_end = rom.main_end
-    text_end = cpu_text_end(d, main_end)
-    o = rom.info["ovl_table"]
-    while struct.unpack_from(">I", d, o)[0] != JR_RA:
-        o -= 4
-    data = o + RSP_TAIL
+    text_end = rsp.find(d)
+    data = text_end + rsp.SIZE
     jt = [x for x in jump_tables(d, 0x1000, text_end, MAIN_DELTA) if data <= x < main_end]
     return dict(text_end=text_end, data=data, rodata=min(jt) & ~15, end=main_end)
 
@@ -151,7 +134,7 @@ segments:
     for c in cuts:
         name = "main/entry" if c == 0x1000 else "main/%08X" % (c + MAIN_DELTA)
         add("      - [0x%X, asm, %s]" % (c, name))
-    add("      - [0x%X, textbin, main/rsp_text]" % lay["text_end"])
+    add("      - [0x%X, hasm, main/rsp]" % lay["text_end"])
     add("      - [0x%X, data, main/main]" % lay["data"])
     add("      - [0x%X, rodata, main/main]" % lay["rodata"])
     add("      - {type: bss, vram: 0x%08X, name: main/main}" % bss)
@@ -202,6 +185,7 @@ if __name__ == "__main__":
     build = ROOT / "build" / rom.version
     build.mkdir(parents=True, exist_ok=True)
     (build / "plain.z64").write_bytes(bootblock.unscramble(rom.data, bootblock.find(rom.data)))
+    rsp.write(rom.version, rom.data)
     if not args.rom_only:
         cfg = ROOT / "config" / rom.version
         cfg.mkdir(parents=True, exist_ok=True)

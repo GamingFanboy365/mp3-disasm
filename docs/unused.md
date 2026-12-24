@@ -23,7 +23,10 @@ Sprites and models have their own page: [unused-assets.md](unused-assets.md).
 - **Memory box.** Shows the counts `OVL`, `OBJ` and `PRC` and heap use. Only the
   unused pause menu can turn it on.
 - **TV safe frame.** Four one-pixel lines, x 24 to 296 and y 16 to 224. Also
-  only enabled by the unused pause menu.
+  only enabled by the unused pause menu, where the C buttons change its colour.
+- **Sprite microcode.** S2DEX2, an RSP program of `0x18C0` bytes for sprites and
+  backgrounds, is in the table of graphics programs, but nothing was found that asks
+  for it. See [rsp.md](rsp.md).
 - **Character locks.** The setup screen refuses characters 3 and 7 unless save
   flags `0x2E` and `0x2F` are set, but creating a save always sets both.
 
@@ -72,7 +75,7 @@ of the location. "No caller" means no call or pointer in the disassembly.
 | `engine_minigame` | `0x800E04C8` | live editor for camera and movement constants |
 | `chance_time` | `0x801086DC`, `0x801086F0` | start a cut scene in which the two host Toads raise trumpets; no caller |
 | `mg_cheep_cheep_chase` | `0x8010A938`, `0x8010AF70` | second control scheme with alternating A and B. The switch, `0x8010E010`, is 0 in the ROM and nothing writes it |
-| `mg_mpiq` | `0x8010C504`, `0x8010C558` | print `ENDLESS`. The flag at `0x8010C9F8` is read in eight places and only ever set to 0, which looks like a disabled endless quiz |
+| `mg_mpiq` | `0x8010C504`, `0x8010C558` | print `ENDLESS`. The flag at `0x8010C9F8` is read in eight places and only ever set to 0. Setting it gives a [working endless quiz](emulator-tests.md#endless-quiz) |
 | `mg_tidal_toss` | `0x80108F08` | second version of the player setup; no caller |
 | `mg_dizzy_dinghies` | `0x80106494` | camera move after the goal; no caller |
 | all six duel maps | `0x80110C3C` in `duel_gate_guy` | Japanese debug menu for giving any of the twelve partners to either player. It opens on turn 1 only if player 1 has no partner at all, which normal play does not seem to allow. When forced, it opens an empty window and the game is stuck |

@@ -348,7 +348,7 @@ segments:
       - [0x8F630, asm, main/8008EA30]
       - [0x8F690, asm, main/8008EA90]
       - [0x8F980, asm, main/8008ED80]
-      - [0x8FB40, textbin, main/rsp_text]
+      - [0x8FB50, hasm, main/rsp]
       - [0x96B80, data, main/main]
       - [0xA6D90, rodata, main/main]
       - {type: bss, vram: 0x800A8970, name: main/main}
