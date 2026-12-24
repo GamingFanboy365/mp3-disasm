@@ -121,6 +121,7 @@ neighbours that are already paired (`tools/mp3/match.py`).
 | `config/us/names/<overlay>.csv` | functions of one overlay | `tools/name_overlays.py ROM_US ROM...` |
 | `config/<version>/names/main.csv` | main segment functions the USA version lacks | `tools/port_symbols.py ROM_US ROM...` |
 | `config/<version>/names/<overlay>.csv` | overlay functions the USA version lacks | `tools/name_overlays.py ROM_US ROM...` |
+| `tools/mp3/rsp_names.py` | routines of the RSP microcode, all versions | `tools/setup.py --regen ROM` |
 | `config/overlays.csv` | overlays themselves | `tools/setup.py --regen ROM`, then `name_overlays.py` |
 
 Finish with `tools/setup.py --regen ROM` to split and verify again. The tools

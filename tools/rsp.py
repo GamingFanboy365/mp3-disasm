@@ -12,13 +12,13 @@ import sys
 from pathlib import Path
 
 from mp3.rom import MAIN_DELTA, Rom
+from mp3.rsp_names import CROSS, NAMES
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRST = struct.pack(">2I", 0x09000419, 0x20010FC0)
 SIZE = 0x7030
 SHA1 = "e7210e05ed20172e7a2e588cf7561848162a87c2"
 
-LOADER = {0x1FB4: "load_overlay", 0x1FC8: "dma_wait", 0x1FD8: "dma_start"}
 # Command handlers, from the jump table in the data of each program.
 F3DEX2 = {
     0x11C0: "G_DMA_IO", 0x1028: "G_TEXTURE", 0x104C: "G_POPMTX", 0x11D8: "G_GEOMETRYMODE",
@@ -167,7 +167,16 @@ class Program:
         self.segments, self.handlers = segments, handlers
         self.size = sum(s[3] for s in segments)
         self.base = segments[0][2] & ~0xFFF
-        self.labels = {}  # (segment name, address) -> label
+        # (segment name, address) -> label
+        self.labels = {(seg, a | self.base & 0xFF000000): "%s_%s_%s" % (short, seg, name)
+                       for seg, names in NAMES[short].items() for a, name in names.items() if name}
+        assert len(set(self.labels.values())) == len(self.labels)
+        self.commands = {}  # the same for command handlers
+        for a, name in handlers.items():
+            a |= self.base & 0xFF000000
+            key = self.find("main" if len(segments) > 1 else "text", a), a
+            self.commands[key] = "%s_cmd_%s" % (short, name)
+            self.labels.setdefault(key, self.commands[key])
 
     def find(self, own, address):
         """Segment an address means when code of segment `own` uses it."""
@@ -188,8 +197,7 @@ class Program:
             return None
         key = (seg, address)
         if key not in self.labels:
-            name = LOADER.get(address) if len(self.segments) > 1 else None
-            self.labels[key] = "%s_%s_%s" % (self.short, seg, name or "%04X" % (address & 0xFFFF))
+            self.labels[key] = "%s_%s_%04X" % (self.short, seg, address & 0xFFFF)
         return self.labels[key]
 
 
@@ -202,9 +210,6 @@ def listing(code, rom_start):
         p = Program(*spec)
         assert p.start == end
         end += p.size
-        for address, name in p.handlers.items():
-            seg = p.find("main" if len(p.segments) > 1 else "text", address | p.base & 0xFF000000)
-            p.labels[seg, address | p.base & 0xFF000000] = "%s_cmd_%s" % (p.short, name)
         rows = []
         for seg, off, imem, size in p.segments:
             for i in range(0, size, 4):
@@ -215,24 +220,30 @@ def listing(code, rom_start):
                 if goal is not None:
                     if w >> 26 in (2, 3):
                         goal |= p.base & 0xFF000000
-                    target = p.label(seg, goal)
+                    there = CROSS.get((p.short, seg, pc), seg)
+                    target = p.label(there, goal)
                     assert target or w >> 26 not in (2, 3), hex(goal)
-                    if w >> 26 not in (2, 3) and (target is None or p.find(seg, goal) != seg and
-                                                 {seg, p.find(seg, goal)} != {"start", "main"}):
+                    if w >> 26 not in (2, 3) and (target is None or p.find(there, goal) != seg and
+                                                 {seg, p.find(there, goal)} != {"start", "main"}):
                         # the target is in another segment, or data-dependent: keep the distance
                         note, target = target, ". + 4 + (%s << 2)" % hexs(signed(w & 0xFFFF, 16))
                 elif w >> 26 in (8, 9) and w >> 16 & 0x3FF in (31, 0x3FF & 31):
-                    note = p.label(seg, w & 0xFFFF | p.base & 0xFF000000) if w & 0xF000 == 0x1000 else None
+                    # a return address; the clipping code sets bit 15 of it as a flag
+                    if seg == "ovl0" and w & 0xFFFF == 0x1084:
+                        note = "in the program just loaded, after its first instruction"
+                    elif w & 0x7000 == 0x1000:
+                        note = p.label(seg, w & 0x7FFF | p.base & 0xFF000000)
                 rows.append((seg, pc, o, w, target, note))
         out += ["", "# %s" % p.text, ".global %s" % p.symbol, "%s:" % p.symbol]
+        assert set(p.labels) <= {row[:2] for row in rows}
         last = None
         for seg, pc, o, w, target, note in rows:
             full = "%s_%s" % (p.short, seg)
             if seg != last:
                 out += ["", "rsp_segment %s, 0x%08X" % (full, pc)]
                 last = seg
-            if (seg, pc) in p.labels:
-                out.append("rsp_label %s, %s" % (p.labels[seg, pc], full))
+            for label in dict.fromkeys(d[seg, pc] for d in (p.commands, p.labels) if (seg, pc) in d):
+                out.append("rsp_label %s, %s" % (label, full))
             name, args = decode(w, target)
             line = "    /* %X %08X %08X */  %-6s %s" % (rom_start + o, rom_start + o + MAIN_DELTA, w, name, args)
             out.append(line.rstrip() + (" # %s" % note if note else ""))

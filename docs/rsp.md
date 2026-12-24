@@ -63,16 +63,51 @@ bytes), so it swaps parts of itself in and out:
 | `ovl2` | `0x12D8` | F3DEX2 only: replaces part of `main` |
 | `ovl3` | `0x16C8` | S2DEX2 only: replaces part of `main` |
 
-- Labels are `<program>_<segment>_<address>`, with the address in instruction
-  memory. `<program>_cmd_<name>` is the handler of a display list or audio command,
-  taken from the jump table in the program's data. A handler shared by several
-  commands carries the name of one of them, or `sync`, `rdp` or `set_image`.
-- `f3dex2_main_load_overlay`, `_dma_start` and `_dma_wait` are named by what they do.
-  The other routines inside the programs have no descriptive names yet.
+- `<program>_cmd_<name>` is the handler of a display list or audio command, taken
+  from the jump table in the program's data. A handler shared by several commands
+  carries the name of one of them, or `sync`, `rdp` or `set_image`.
+- `<program>_<segment>_<name>` is a routine or loop inside the program. The names are
+  our own descriptions, from reading the code; `tools/mp3/rsp_names.py` holds them.
+  The same work has the same name in every graphics program.
+- 21 labels keep their address in instruction memory instead, such as
+  `s2dex2_main_1278`. They only skip a few instructions, or their purpose is unclear.
 - GNU `as` does not know the vector instructions. `tools/rsp.inc` defines them and
   explains the notation.
 - `bne $6, $0, . + 4 + (0x5 << 2) # label` is a branch into another segment. The label
   is the code expected there at that moment.
 
 The audio program is the n_audio variant with 16 command slots. Slots 7, 8 and 14
-have no handler.
+have no handler. The program also holds a
+filter with eight coefficient vectors, whose output feeds back into the next samples
+(`aspmain_text_recursive_filter`, `0x04001658`), but no slot points to it.
+
+## How the programs work
+
+**Command loop.** `load_display_list` copies `0xA8` bytes of the display list at a
+time and `next_command` jumps through the table. Handlers return to `next_command`,
+or to `flush_then_next_command` after writing RDP commands. `flush` sends those to a
+ring buffer in main memory and waits while it is full.
+
+**Leaving.** `ovl0_leave` is loaded at the end of a task, when the CPU asks the task to
+yield, and to start another program. In the last case it returns into the new
+program, which has just overwritten it.
+
+**Vertices.** `vertices_transform` and `vertices_project` handle two vertices per round.
+`vertices_update_mvp` first multiplies the matrices, if one has changed.
+
+**Lighting and clipping.** In F3DEX2 they share the memory at `0x12D8`, so a model
+with lighting that also needs clipping makes the program swap them again and again.
+`load_lighting` and `load_clipping` do the swap. F3DLX2.Rej cannot clip, which
+leaves room to keep its lighting loaded.
+
+**Triangles.** `clip_triangle` cuts a triangle at one plane after another and draws what
+is left as a fan. `triangle_draw` drops hidden triangles and computes the edges, then
+`triangle_gradients` the change of colour, texture and depth across it. F3DLX2.Rej
+prepares two triangles at once.
+
+**Lines.** L3DEX2 draws a triangle as three lines (`triangle_outline`). `line_draw` treats
+lines wider than they are high separately (`line_wide`), and horizontal ones again.
+
+**Backgrounds.** S2DEX2 draws a background in strips that fit texture memory. The
+`_seam` routines handle the strip where the image wraps around. The scaled version
+(`bg_1cyc`) is in `ovl3`; the `reload_for_` routines bring back the code it replaced.

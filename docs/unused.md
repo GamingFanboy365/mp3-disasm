@@ -27,6 +27,8 @@ Sprites and models have their own page: [unused-assets.md](unused-assets.md).
 - **Sprite microcode.** S2DEX2, an RSP program of `0x18C0` bytes for sprites and
   backgrounds, is in the table of graphics programs, but nothing was found that asks
   for it. See [rsp.md](rsp.md).
+- **Audio filter.** The audio microcode holds a recursive filter that no audio command
+  reaches. See [rsp.md](rsp.md).
 - **Character locks.** The setup screen refuses characters 3 and 7 unless save
   flags `0x2E` and `0x2F` are set, but creating a save always sets both.
 
