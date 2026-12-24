@@ -118,5 +118,8 @@ u16 count, u8 lengths[count], then the names without terminators.
 ## Preview limits
 
 Previews are orthographic with one fixed light. They ignore cameras, fog,
-combiner modes and the specular colour. Models that consist only of lines (25/2)
-have no preview.
+combiner modes and the specular colour. Lines are drawn one pixel wide.
+
+Three models cannot be seen at rest: 0/128 and 11/42 are transparent and 23/54, a
+shadow in the shape of a star, is squashed flat. Their own `MTN1` motion brings
+them in, so the preview shows the frame in which most of the model is visible.

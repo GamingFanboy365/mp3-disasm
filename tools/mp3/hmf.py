@@ -236,6 +236,26 @@ def instances(m):
     yield from walk(m.root, np.eye(4), frozenset())
 
 
+def lines(m):
+    """Line faces as a list of dicts in world space. Only four models have any."""
+    out = []
+    for node, mat in instances(m):
+        for f in m.faces[node.face_start:node.face_start + node.face_count]:
+            if f.kind != FACE_LINE or max(f.verts) >= len(m.vertices):
+                continue
+            col = np.full((2, 4), 255.0)
+            if any(c >= 0 for c in f.colours):
+                for k, c in enumerate(f.colours):
+                    if 0 <= c < len(m.colours):
+                        col[k] = m.colours[c]
+            elif 0 <= f.material < len(m.materials):
+                col[:] = m.colours[m.materials[f.material][1]]
+            elif len(m.colours) == 1:
+                col[:] = m.colours[0]
+            out.append(dict(p=m.vertices[list(f.verts)] @ mat[:3, :3].T + mat[:3, 3], col=col))
+    return out
+
+
 def triangles(m):
     """Flatten the scene. Returns a list of per-triangle dicts in world space."""
     out = []

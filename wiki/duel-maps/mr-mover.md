@@ -26,6 +26,7 @@ Each player also has a start space. The other points draw no space.
 ## What is special
 
 - **Belts.** A different belt model is loaded according to the turn number. `turn_begin_event` (`0x8011544C`)
+- **Direction.** The belts run one way on one turn and the other way on the next.
 
 Rules, spaces and Happenings are the same as on the other maps: see [duel rules](../gameplay/duel-rules.md).
 

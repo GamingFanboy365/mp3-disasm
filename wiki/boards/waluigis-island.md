@@ -23,7 +23,7 @@ An island full of traps. It is the last party board of Story Mode. One of the si
 | Bowser | 4 |
 | Game Guy | 2 |
 
-Counted in the layout file. 40 more points draw no space: forks, gates, shops, stars and event objects. 2 are arrows that force a way. 12 have type 8, which belong to the area of changing spaces, going by their number and place in the file; this is a guess. What each space does is on the [spaces](../gameplay/spaces.md) page.
+Counted in the layout file. 52 more points draw no space: forks, gates, shops, stars and event objects. 2 are arrows that force a way. 12 have type 8, which means the same as type 3; here it marks the main forks. What each space does is on the [spaces](../gameplay/spaces.md) page.
 
 ## Events
 
@@ -32,7 +32,7 @@ Counted in the layout file. 40 more points draw no space: forks, gates, shops, s
 - **Pipes.** Jump into one of three pipes; one of two roads after it holds a trap. `pipe_event` (`0x8011A30C`)
 - **Pipe trap.** One time in two it opens and drops you into a pipe. `pipe_trap_event` (`0x8010A860`)
 - **Bridges.** A Happening raises one bridge to the island and lowers the other. `bridge_event` (`0x80119E00`)
-- **Changing spaces.** The spaces of one area all show the same type, which changes and is never the same twice in a row. `random_spaces_choose_type` (`0x8011A2A0`)
+- **Changing spaces.** Nine spaces on the island with one of the banks all show the same type and change every turn, never twice to the same: Blue, Red and Item have two chances in ten each, and Bowser, Battle, Game Guy and Chance one in ten each. `random_spaces_choose_type` (`0x8011A2A0`)
 
 The board also has an [item shop](../gameplay/item-shop.md), a [Koopa Bank](../gameplay/koopa-bank.md), [Boo](../gameplay/boo.md) and gates that need a [Skeleton Key](../items/skeleton-key.md). The star has eight possible places and never comes back to the one it has just left.
 

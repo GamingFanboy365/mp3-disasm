@@ -16,6 +16,10 @@ Swaps places with another player, picked at random. Also ends a curse or a rever
 - Item Space, when Toad gives items
 - Item Space, when Baby Bowser gives items
 
+## Computer players
+
+The favourite of [Yoshi](../characters/yoshi.md): with enough coins, the computer buys it 50 times in 100 when its turn on the list comes.
+
 ## In the code
 
 | Part | Function (USA) |

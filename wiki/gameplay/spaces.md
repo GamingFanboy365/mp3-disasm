@@ -12,7 +12,7 @@
 | Bowser | 12 | A [Bowser event](bowser-events.md) |
 | Game Guy | 15 | Bet all your coins in one of [his mini-games](game-guy.md) |
 
-Type 3 draws nothing (forks, shops, gates), 13 is an arrow and 14 the star.
+Type 3 draws nothing (forks, shops, gates), 13 is an arrow and 14 the star. Type 8 is a second kind of invisible fork, used only on Woody Woods and Waluigi's Island; the engine treats it exactly like type 3.
 
 ## Item Space
 

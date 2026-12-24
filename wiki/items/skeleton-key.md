@@ -19,6 +19,10 @@ Opens one locked gate on the board, then is used up. You are asked at the gate; 
 - Item Space, when Baby Bowser gives items
 - [Hidden Block](../gameplay/hidden-blocks.md)
 
+## Computer players
+
+The favourite of [Luigi](../characters/luigi.md): with enough coins, the computer buys it 50 times in 100 when its turn on the list comes.
+
 ## Notes
 
 The Whomp King in [Creepy Cavern](../boards/creepy-cavern.md) may ask for one.

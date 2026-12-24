@@ -1,6 +1,6 @@
 # Piranha Plant
 
-Highest attack. After your move it may bring out a dice block for up to three more spaces.
+Highest attack. Half of the time it brings out a dice block after your move, for up to three more spaces. A second one does not raise the chance.
 
 | Fact | Value |
 |---|---|

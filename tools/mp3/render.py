@@ -14,18 +14,20 @@ def _wrap(t, size, mode):
     return np.minimum((t * size).astype(int), size - 1)
 
 
-def render(tris, textures, size=256, yaw=25.0, pitch=15.0, ss=2):
+def render(tris, textures, size=256, yaw=25.0, pitch=15.0, ss=2, lines=()):
     """Return an RGBA image, or None when there is nothing to draw."""
-    if not tris:
+    if not tris and not lines:
         return None
     a, b = np.radians(yaw), np.radians(pitch)
     ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     rx = np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]])
     rot = rx @ ry
-    p = np.stack([t["p"] for t in tris]) @ rot.T
-    if not np.isfinite(p).all():
+    p = np.array([t["p"] for t in tris]).reshape(-1, 3, 3) @ rot.T
+    ends = np.array([t["p"] for t in lines]).reshape(-1, 2, 3) @ rot.T
+    every = np.concatenate([p.reshape(-1, 3), ends.reshape(-1, 3)])
+    if not np.isfinite(every).all():
         return None
-    lo, hi = p.reshape(-1, 3).min(0), p.reshape(-1, 3).max(0)
+    lo, hi = every.min(0), every.max(0)
     span = max(hi[0] - lo[0], hi[1] - lo[1])
     if span <= 0:
         return None
@@ -84,6 +86,20 @@ def render(tris, textures, size=256, yaw=25.0, pitch=15.0, ss=2):
         alpha[yy, xx] = a_ + alpha[yy, xx] * (1 - a_)
         solid = a_ > 0.5
         zbuf[yy[solid], xx[solid]] = zz[solid]
+    for t, q in zip(lines, ends):
+        # One pixel of the finished picture wide, as dots along the line.
+        q = np.stack([(q[:, 0] - mid[0]) * k + n / 2, n / 2 - (q[:, 1] - mid[1]) * k, q[:, 2]], 1)
+        steps = int(np.abs(q[1, :2] - q[0, :2]).max()) + 2
+        u = np.linspace(0, 1, steps)[:, None]
+        at, c = q[0] + (q[1] - q[0]) * u, t["col"][0] + (t["col"][1] - t["col"][0]) * u
+        for dy in range(ss):
+            for dx in range(ss):
+                xx, yy = at[:, 0].astype(int) + dx, at[:, 1].astype(int) + dy
+                ok = (xx >= 0) & (yy >= 0) & (xx < n) & (yy < n)
+                ok[ok] = at[ok, 2] >= zbuf[yy[ok], xx[ok]] - 1e-6
+                a_ = c[ok, 3:] / 255
+                img[yy[ok], xx[ok]] = c[ok, :3] * a_ + img[yy[ok], xx[ok]] * (1 - a_)
+                alpha[yy[ok], xx[ok]] = np.maximum(alpha[yy[ok], xx[ok]], a_[:, 0])
     if not alpha.any():
         return None
     img = img.reshape(size, ss, size, ss, 3).mean((1, 3))

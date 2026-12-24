@@ -23,7 +23,7 @@ A forest whose forks are ruled by arrow signs. One of the six party boards for f
 | Bowser | 4 |
 | Game Guy | 2 |
 
-Counted in the layout file. 40 more points draw no space: forks, gates, shops, stars and event objects. 2 are arrows that force a way. 7 have type 8, whose meaning is not known. What each space does is on the [spaces](../gameplay/spaces.md) page.
+Counted in the layout file. 47 more points draw no space: forks, gates, shops, stars and event objects. 2 are arrows that force a way. 7 have type 8, which means the same as type 3; here it marks the main forks. What each space does is on the [spaces](../gameplay/spaces.md) page.
 
 ## Events
 

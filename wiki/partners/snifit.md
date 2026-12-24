@@ -1,6 +1,6 @@
 # Snifit
 
-Sometimes finds two to four coins at the start of your turn.
+Has a 34% chance to find two, three or four coins at the start of your turn. A second Snifit does not raise the chance.
 
 | Fact | Value |
 |---|---|

@@ -15,6 +15,10 @@ Steals an item from a rival of your choice. You cannot choose which item.
 - [Item Bag](item-bag.md) from Baby Bowser: 5% to 10% for each slot
 - Item Space, when Baby Bowser gives items
 
+## Computer players
+
+The favourite of [Peach](../characters/peach.md): with enough coins, the computer buys it 50 times in 100 when its turn on the list comes.
+
 ## Notes
 
 Shares its code with the [Barter Box](barter-box.md).

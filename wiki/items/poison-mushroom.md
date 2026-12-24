@@ -1,6 +1,6 @@
 # Poison Mushroom
 
-The chosen rival can move three spaces at most on the next turn. On a reversed player it adds to the reversal.
+The chosen player can move three spaces at most on the next turn. You can pick yourself. On a reversed player it adds to the reversal.
 
 | Fact | Value |
 |---|---|
@@ -14,6 +14,10 @@ The chosen rival can move three spaces at most on the next turn. On a reversed p
 - Baby Bowser's shop, stock lists 1, 2, 3
 - [Item Bag](item-bag.md) from Baby Bowser: 10% to 20% for each slot
 - Item Space, when Baby Bowser gives items
+
+## Computer players
+
+The favourite of [Waluigi](../characters/waluigi.md): with enough coins, the computer buys it 40 times in 100 when its turn on the list comes.
 
 ## In the code
 

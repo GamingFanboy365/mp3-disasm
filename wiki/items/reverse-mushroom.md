@@ -1,6 +1,6 @@
 # Reverse Mushroom
 
-The chosen rival walks backwards on the next turn. On a cursed player it adds to the curse.
+The chosen player walks backwards on the next turn. You can pick yourself. On a cursed player it adds to the curse.
 
 | Fact | Value |
 |---|---|
@@ -14,6 +14,10 @@ The chosen rival walks backwards on the next turn. On a cursed player it adds to
 - Baby Bowser's shop, always in stock
 - [Item Bag](item-bag.md) from Baby Bowser: 15% to 20% for each slot
 - Item Space, when Baby Bowser gives items
+
+## Computer players
+
+The favourite of [Donkey Kong](../characters/donkey-kong.md): with enough coins, the computer buys it 50 times in 100 when its turn on the list comes.
 
 ## In the code
 

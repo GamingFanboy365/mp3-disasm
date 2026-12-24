@@ -1,6 +1,6 @@
 # Mushroom
 
-Roll two dice blocks instead of one. Also ends a curse or a reversal on you.
+Roll two dice blocks instead of one. Also ends a curse or a reversal on you. Two equal numbers earn 10 coins, and two sevens 20.
 
 | Fact | Value |
 |---|---|

@@ -24,7 +24,7 @@ Each player also has a start space. The other points draw no space.
 
 ## What is special
 
-- **Turntable.** It spins first, then you get a choice of the way. `spinner_event` (`0x801198EC`)
+- **Turntable.** It lifts and spins the player, and the front and rear partners change places. Then you get a choice of the way. `spinner_event` (`0x801198EC`)
 
 Rules, spaces and Happenings are the same as on the other maps: see [duel rules](../gameplay/duel-rules.md).
 

@@ -54,7 +54,9 @@ In the extracted maps the circles carry the type number.
 
 Types on party boards: 1 Blue, 2 Red, 3 no space drawn, 4 Happening, 5 Chance,
 6 Item, 7 Bank, 9 Battle, 12 Bowser, 13 arrow, 14 star, 15 Game Guy. Type 8 is
-only in 19/573 and 19/575 and is not understood yet.
+only in 19/573 and 19/575, where it marks the forks at which a player chooses a
+way; the other boards use type 3 for that. All tables in the engine give 3 and 8
+the same entry: no picture, no sound, not counted as a step, no event of its own.
 
 Types on duel maps: 1 no space drawn, 2 Happening, 3 Game Guy, 4 special fork,
 5 Reverse, 6 Basic, 7 and 9 starts, 8 Mini-Game, 10 Power Up; 11 and up is a

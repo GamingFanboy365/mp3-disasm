@@ -208,6 +208,16 @@ def value(track, t):
             + (u ** 3 - u ** 2) * dt * m1)
 
 
+def colour(keys, t):
+    """RGBA of a material colour track at frame t; each key says how long it takes to the next."""
+    for a, b in zip(keys, keys[1:]):
+        if t < a["frames"]:
+            u = t / a["frames"]
+            return [x + (y - x) * u for x, y in zip(a["rgba"], b["rgba"])]
+        t -= a["frames"]
+    return keys[-1]["rgba"]
+
+
 def groups(model):
     """Group nodes in OBJ1 order; MTNX targets 0x8000 | n index this list."""
     return [n for n in model.nodes.values() if n.kind == hmf.NODE_GROUP]
@@ -241,6 +251,13 @@ def pose(model, motion, t, shapes=None):
         v[tr.axis - 0x45] = x
         setattr(node, name, tuple(v))
     for e in motion.extras:
+        if e["type"] == "material_colour" and e["keys"] and e["material"] < len(out.materials):
+            # Give the material a diffuse colour of its own.
+            mat = list(out.materials[e["material"]])
+            mat[1] = len(out.colours)
+            out.colours = np.vstack([out.colours, np.array([colour(e["keys"], t)], out.colours.dtype)])
+            out.materials = list(out.materials)
+            out.materials[e["material"]] = tuple(mat)
         if e["type"] == "morph" and e["shapes"] and shapes:
             s = shapes.get(e["shapes"][min(int(t), len(e["shapes"]) - 1)])
             if s is not None and len(s[0]):

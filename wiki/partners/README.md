@@ -6,9 +6,9 @@
 | [Goomba](goomba.md) | 2 | 1 | 2 | No special ability. |
 | [Toad](toad.md) | 1 | 1 | 1 | You lose no coins on a space the opponent owns while Toad is with you. |
 | [Bob-omb](bob-omb.md) | 1 | 1 | 3 | Jumps over the opponent's partner and hits the opponent directly. |
-| [Boo](boo.md) | 2 | 1 | 3 | Damage dealt to Boo is sent back to the attacker. |
+| [Boo](boo.md) | 2 | 1 | 3 | Damage dealt to Boo is sent back to the opponent. |
 | [Whomp](whomp.md) | 0 | 4 | 3 | Cannot do damage. |
-| [Snifit](snifit.md) | 2 | 2 | 5 | Sometimes finds two to four coins at the start of your turn. |
+| [Snifit](snifit.md) | 2 | 2 | 5 | Has a 34% chance to find two, three or four coins at the start of your turn. |
 | [Piranha Plant](piranha-plant.md) | 3 | 1 | 5 | Highest attack. |
 | [Chain Chomp](chain-chomp.md) | 1 | 2 | 6 | Hits the opponent and both of the opponent's partners. |
 | [Thwomp](thwomp.md) | 0 | 2 | 4 | Crushes a partner in one hit whatever its stamina, but never hurts the opponent. |

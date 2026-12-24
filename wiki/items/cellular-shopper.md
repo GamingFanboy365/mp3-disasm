@@ -15,6 +15,10 @@ Calls Toad or Baby Bowser so that you can shop from any space.
 - [Item Bag](item-bag.md) from Toad: 5% to 10% for each slot
 - Item Space, when Toad gives items
 
+## Computer players
+
+The favourite of [Daisy](../characters/daisy.md): with enough coins, the computer buys it 50 times in 100 when its turn on the list comes.
+
 ## Notes
 
 Runs the same code as a visit to the [item shop](../gameplay/item-shop.md).

@@ -1,6 +1,6 @@
 # Boo
 
-Damage dealt to Boo is sent back to the attacker.
+Damage dealt to Boo is sent back to the opponent.
 
 | Fact | Value |
 |---|---|

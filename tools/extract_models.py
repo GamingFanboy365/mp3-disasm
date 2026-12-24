@@ -3,7 +3,8 @@
 
 For each model this writes, under <out>/<dir>/:
 
-  <file>_preview.png          rendered in its bind pose
+  <file>_preview.png          rendered in its bind pose, or in the frame of its own
+                              animation that shows most if nothing is visible at rest
   <file>/model.obj, .mtl      geometry in world space
   <file>/tex_NN.png           textures
 
@@ -12,7 +13,7 @@ For each model this writes, under <out>/<dir>/:
 import numpy as np
 from PIL import Image, ImageDraw
 
-from mp3 import cli, gfx, hmf, render
+from mp3 import cli, gfx, hmf, motion, render
 
 
 def write_obj(m, tris, folder):
@@ -39,6 +40,18 @@ def write_obj(m, tris, folder):
     (folder / "model.mtl").write_text("\n".join(mtl) + "\n")
 
 
+def moving_preview(b, m, opts, poses=24):
+    """Models that are transparent or flat at rest: use the frame that shows the most."""
+    mo = motion.embedded(b)
+    best = None, 0, None
+    for t in sorted({round(x) for x in np.linspace(0, mo.frames - 1, poses)}) if mo else ():
+        q = motion.pose(m, mo, t)
+        img = render.render(hmf.triangles(q), q.textures, opts["size"], opts["yaw"], opts["pitch"])
+        if img is not None and img[..., 3].sum(dtype=int) > best[1]:
+            best = img, img[..., 3].sum(dtype=int), t
+    return best[0], best[2]
+
+
 def one(b, d, f, out, opts):
     if not hmf.is_hmf(b):
         return None
@@ -46,12 +59,16 @@ def one(b, d, f, out, opts):
     tris = hmf.triangles(m)
     p = out / ("%03d" % d)
     p.mkdir(exist_ok=True)
-    img = render.render(tris, m.textures, opts["size"], opts["yaw"], opts["pitch"])
+    img = render.render(tris, m.textures, opts["size"], opts["yaw"], opts["pitch"], lines=hmf.lines(m))
+    frame = None
+    if img is None:
+        img, frame = moving_preview(b, m, opts)
     if img is not None:
         Image.fromarray(img).save(p / ("%03d_preview.png" % f))
     if opts["obj"]:
         write_obj(m, tris, p / ("%03d" % f))
-    return dict(preview=img is not None, faces=len(m.faces), triangles=len(tris),
+    extra = {} if frame is None else dict(preview_frame=frame)
+    return dict(preview=img is not None, **extra, faces=len(m.faces), triangles=len(tris),
                 vertices=len(m.vertices), textures=len(m.textures), bones=sum(map(len, m.skeletons.values())),
                 nodes=len(m.nodes), names=m.strings, chunks=m.tags)
 

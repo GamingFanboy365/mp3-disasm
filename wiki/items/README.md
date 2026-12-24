@@ -6,12 +6,12 @@ A player can carry three items. They are used before rolling. How shops choose t
 |---|---|---|---|
 | [Mushroom](mushroom.md) | 5 | Toad | Roll two dice blocks instead of one. |
 | [Skeleton Key](skeleton-key.md) | 5 | Toad / Baby Bowser | Opens one locked gate on the board, then is used up. |
-| [Poison Mushroom](poison-mushroom.md) | 5 | Baby Bowser | The chosen rival can move three spaces at most on the next turn. |
-| [Reverse Mushroom](reverse-mushroom.md) | 5 | Baby Bowser | The chosen rival walks backwards on the next turn. |
+| [Poison Mushroom](poison-mushroom.md) | 5 | Baby Bowser | The chosen player can move three spaces at most on the next turn. |
+| [Reverse Mushroom](reverse-mushroom.md) | 5 | Baby Bowser | The chosen player walks backwards on the next turn. |
 | [Cellular Shopper](cellular-shopper.md) | 5 | Toad | Calls Toad or Baby Bowser so that you can shop from any space. |
 | [Warp Block](warp-block.md) | 5 | Toad | Swaps places with another player, picked at random. |
 | [Plunder Chest](plunder-chest.md) | 10 | Baby Bowser | Steals an item from a rival of your choice. |
-| [Bowser Phone](bowser-phone.md) | 10 | Baby Bowser | Sends Bowser to a player of your choice for a [Bowser event](../gameplay/bowser-events.md). |
+| [Bowser Phone](bowser-phone.md) | 10 | Baby Bowser | Sends Bowser to any player, yourself included, for a [Bowser event](../gameplay/bowser-events.md). |
 | [Dueling Glove](dueling-glove.md) | 10 | Toad | Challenges a rival to a [duel mini-game](../minigames/README.md#duel) for a stake you choose. |
 | [Lucky Lamp](lucky-lamp.md) | 10 | Baby Bowser | Moves the star to another place on the board. |
 | [Golden Mushroom](golden-mushroom.md) | 10 | Toad | Roll three dice blocks. |

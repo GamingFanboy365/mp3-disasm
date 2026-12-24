@@ -15,6 +15,10 @@ Challenges a rival to a [duel mini-game](../minigames/README.md#duel) for a stak
 - [Item Bag](item-bag.md) from Toad: 5% to 10% for each slot
 - Item Space, when Toad gives items
 
+## Computer players
+
+The favourite of [Wario](../characters/wario.md): with enough coins, the computer buys it 50 times in 100 when its turn on the list comes.
+
 ## In the code
 
 | Part | Function (USA) |

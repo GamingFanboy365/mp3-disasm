@@ -1,6 +1,6 @@
 # Bowser Phone
 
-Sends Bowser to a player of your choice for a [Bowser event](../gameplay/bowser-events.md).
+Sends Bowser to any player, yourself included, for a [Bowser event](../gameplay/bowser-events.md).
 
 | Fact | Value |
 |---|---|

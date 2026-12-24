@@ -28,7 +28,7 @@ Counted in the layout file. 42 more points draw no space: forks, gates, shops, s
 ## Events
 
 - **Four buttons.** At one fork you must press one of four buttons. Three are safe; the wrong one fires a torpedo that throws you off your way. `torpedo_button_event` (`0x80118480`)
-- **Blown away.** Happenings at spaces 80 to 85: an arrow spins and you are blown in one of three directions. `blow_away_event` (`0x80119DB0`)
+- **Blown away.** Happenings at spaces 80 to 85: an arrow spins and you can be blown in one of three directions. `blow_away_event` (`0x80119DB0`)
 - **Carried across.** All other Happenings: a baby Blooper has its mother carry you to the matching space on the other side. `tentacle_event` (`0x8011B038`)
 
 The board also has an [item shop](../gameplay/item-shop.md), a [Koopa Bank](../gameplay/koopa-bank.md), [Boo](../gameplay/boo.md) and gates that need a [Skeleton Key](../items/skeleton-key.md). The star has eight possible places and never comes back to the one it has just left.
