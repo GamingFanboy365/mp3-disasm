@@ -11,6 +11,7 @@ address,name,status,note
 80107108,player_com_input,solid,waits for the wanted face by COM level
 801075D4,stage_objects_create,solid,crowd blocks pipes and stage object
 80107794,stage_init,solid,floor and background sprites 53/7-10
+80107A80,stage_update,solid,empty; per-frame callback set by stage_init
 80107A88,crowd_alloc,solid,24 records of 44 bytes
 80107B00,crowd_add,solid,position kind and side of one spectator
 80107BAC,crowd_init,solid,sprites 53/3-6 for every spectator
@@ -40,10 +41,10 @@ address,name,status,note
 8010A480,score_side_init,solid,face icons and digits of one team
 8010A7D0,score_update,solid,counts one by one with a scale pulse
 8010AA9C,score_set,solid,stores the new target score
-8010AF38,camera_init,solid,start view and update object
-8010C384,lerp,solid,a plus t times the difference
-8010C47C,motion_file_load,solid,loads a motion file and registers it
 8010AAB8,puffs_init,solid,same code as mg_log_jam 8010A724 with other constants
 8010AC14,puffs_update,solid,same code as mg_log_jam 8010A880 with other constants
 8010AD68,puff_play,solid,same code as mg_log_jam 8010A9D4 with other constants
+8010AF38,camera_init,solid,start view and update object
+8010C384,lerp,solid,a plus t times the difference
+8010C47C,motion_file_load,solid,loads a motion file and registers it
 8010C4C0,billboard_make_coloured,solid,same code as mg_log_jam 8010CB64 with other constants

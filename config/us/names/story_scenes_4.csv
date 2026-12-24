@@ -11,6 +11,8 @@ address,name,status,note
 801060F8,stamp_card_show,solid,starts the card process with the stamp number
 80106134,stamp_card_process,solid,card with stamps; all seven flash together at the end
 80106B20,stamp_card_done,solid,returns the flag set at the end of the card process
+80106B2C,stamp_card_destructor,solid,empty; registered as destructor
+80106B34,unused_empty,solid,empty; nothing refers to it
 80106B3C,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
 80106C10,message_window_create,solid,one text window at the bottom
 80106C78,message_open,solid,opens the text window
@@ -37,11 +39,13 @@ address,name,status,note
 8010818C,mischief_scene_init,solid,entry of sub-scene 0; starts one process per character
 80108280,mischief_obj_idle,solid,empty step used as the resting routine
 80108288,mischief_player_process,solid,loads the story character and runs its step
+801086EC,mischief_player_destructor,solid,empty; registered as destructor
 801086F4,mischief_player_get_stamp,solid,last stamp; full card; the star challenges the player
 801093B0,mischief_player_gesture,inferred,plays one motion; waits; stands again
 80109474,mischief_player_turn_to_tumble,inferred,turns to a fixed angle; no caller here
 801094A8,mischief_player_turn_aside,inferred,turns to a second fixed angle; no caller
 801094DC,mischief_tumble_process,solid,loads model A0075h and runs its step
+80109838,mischief_tumble_destructor,solid,empty; registered as destructor
 80109840,mischief_tumble_award_speech,solid,asks for the card and sends the stamp
 80109AE0,mischief_tumble_leave,solid,turns; moves off and hides
 80109B5C,mischief_tumble_hop,solid,12 frame hop with a sine and a new face
@@ -49,12 +53,15 @@ address,name,status,note
 80109E3C,mischief_tumble_hop_later,solid,waits 5 frames then starts the hop
 80109E68,mischief_tumble_turn_front,solid,turns to angle 0
 80109EA4,mischief_waluigi_process,solid,loads model 800A0h and runs its step
+8010A05C,mischief_waluigi_destructor,solid,empty; registered as destructor
 8010A064,mischief_waluigi_leave,solid,speaks and runs off
 8010A1C4,mischief_star_process,solid,loads the Millennium Star model A0122h at double size
+8010A3C8,mischief_star_destructor,solid,empty; registered as destructor
 8010A3D0,mischief_star_leave,solid,turns; moves off and hides
 8010A44C,mischief_star_turn,solid,turns to a fixed angle
 8010A480,mischief_star_float_process,solid,adds a sine to its height each frame
 8010A5AC,mischief_stamp_process,solid,loads the stamp object and a particle emitter
+8010A764,mischief_stamp_destructor,solid,empty; registered as destructor
 8010A76C,mischief_stamp_fly_to_player,solid,two spline flights with a particle trail
 8010AA88,mischief_model_face_model,solid,turns one model towards another with atan2
 8010ABD0,mischief_loop_sound_start,solid,starts a repeating sound of the player or Waluigi
@@ -66,13 +73,16 @@ address,name,status,note
 8010B9FC,ending_scene_init,solid,entry of sub-scene 1; starts one process per character
 8010BAF0,ending_obj_idle,solid,empty step used as the resting routine
 8010BAF8,ending_player_process,solid,loads the story character and runs its step
+8010BF3C,ending_player_destructor,solid,empty; registered as destructor
 8010BF44,ending_player_step_forward,solid,walks 50 units towards the camera
 8010C080,ending_player_turn_round,solid,turns to angle 180
 8010C0BC,ending_tumble_process,solid,loads Tumble with an opening body and lid and the true star
+8010C54C,ending_tumble_destructor,solid,empty; registered as destructor
 8010C554,ending_tumble_turn,solid,turns to angle 230; no caller
 8010C590,ending_tumble_glow,inferred,lands; the light model behind it grows
 8010C7F8,ending_tumble_fly_off,inferred,tilts and rises to the right; no caller
 8010C8D0,ending_false_star_process,solid,loads the Millennium Star model A0122h at double size
+8010CAE8,ending_false_star_destructor,solid,empty; registered as destructor
 8010CAF0,ending_false_star_vanish,solid,spins and shrinks in 20 frames then hides
 8010CD40,ending_false_star_float_process,solid,adds a sine to its height until it vanishes
 8010CE90,ending_true_star_float_process,solid,adds a sine to the height of the true star

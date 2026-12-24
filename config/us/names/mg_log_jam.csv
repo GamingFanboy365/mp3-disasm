@@ -38,6 +38,7 @@ address,name,status,note
 8010A880,puffs_update,solid,moves puffs and steps the frames
 8010A9D4,puff_play,solid,free entry with position speed and scale
 8010ABA4,drops_init,solid,eight billboards of sprite 52/18
+8010AD04,drops_update,solid,moves drops and steps the frames
 8010AE58,drops_play,solid,free entry with position speed and scale
 8010B04C,camera_init,solid,start view and update object
 8010B17C,camera_debug_control,solid,pad moves the camera and prints the values; no caller found

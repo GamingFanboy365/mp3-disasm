@@ -17,14 +17,19 @@ address,name,status,note
 801094A4,chicken_init,solid,model 91/6 with motions 91/7 to 91/9; eight feathers and 32 footprints
 80109844,chicken_update,solid,jump tables by scene step and own state; running and turning
 8010A738,chicken_catch_check,solid,distance between player and chicken; pushes them apart
+8010AAB8,direction_to_angles,solid,same code as mg_rockin_raceway 8010EB84 with other constants
 8010AB40,vec_normalize,solid,length; then scale by its inverse
 8010AC04,line_nearest_param,solid,dot product over squared length
 8010AC88,segment_nearest_point,solid,clamps the parameter to 0 to 1
 8010AE10,segment_intersect_param,solid,picks the largest axis and solves the crossing
 8010B41C,spr3d_init,solid,allocates the record pool and six list buffers
+8010CEE4,spr3d_set_pivot_z,solid,third of the three pivot values; unused
+8010CFDC,spr3d_set_scale,solid,
+8010D02C,spr3d_set_rotation,solid,
+8010D184,spr3d_get,solid,unused
+8010D1C4,spr3d_get_data,inferred,field 4 of the record; unused
 8010D81C,spr3d_buffer_begin,solid,next of the six buffers; frees and allocates by counted size
 8010D970,spr3d_sort_visible,solid,links visible records by depth between two end marks
 8010DC24,spr3d_draw_all,solid,camera matrix; buffer; sorted drawing
 8010DE4C,spr3d_draw_one,solid,render modes; matrices and list of one record
 8010E704,spr3d_shutdown,solid,deletes records; buffers and the pool
-8010AAB8,direction_to_angles,solid,same code as mg_rockin_raceway 8010EB84 with other constants

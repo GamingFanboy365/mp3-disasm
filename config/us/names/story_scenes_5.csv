@@ -11,6 +11,8 @@ address,name,status,note
 80105FEC,stamp_card_show,solid,starts the card process with the stamp number
 80106028,stamp_card_process,solid,draws the card and its stamps with flash and sound
 801068C8,stamp_card_done,solid,returns the flag set at the end of the card process
+801068D4,stamp_card_destructor,solid,empty; registered as destructor
+801068DC,unused_empty,solid,empty; nothing refers to it
 801068E4,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
 801069B8,message_window_create,solid,one text window at the bottom
 80106A20,message_open,solid,opens the text window
@@ -39,33 +41,41 @@ address,name,status,note
 8010842C,courage_scene_init,solid,entry of sub-scene 1; starts one process per character
 801085D8,courage_obj_idle,solid,empty step used as the resting routine
 801085E0,courage_player_process,solid,loads the story character and runs its step
+80108A20,courage_player_destructor,solid,empty; registered as destructor
 80108A28,courage_player_get_stamp,solid,shows the stamp card; later leaves with the others
 80109698,courage_player_gesture,inferred,plays one motion; waits; stands again
 8010975C,courage_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
 80109790,courage_player_look_at_daisy,solid,turns the player towards Daisy once
 801097B8,courage_tumble_process,solid,loads model A0075h and runs its step
+80109B28,courage_tumble_destructor,solid,empty; registered as destructor
 80109B30,courage_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
 80109E70,courage_tumble_leave,solid,moves 1000 units to the right and hides
 80109F48,courage_tumble_hop,solid,12 frame hop with a sine and a new face
 8010A0A8,courage_script_beauty_dispute,solid,Daisy is offered the Beauty Stamp; a duel must decide
 8010ABC4,courage_tumble_look_at_player,solid,turns towards the player every frame
 8010ABE4,courage_rival_process,solid,loads Mario or Luigi
+8010AE0C,courage_rival_destructor,solid,empty; registered as destructor
 8010AE14,courage_rival_lament_and_leave,inferred,two voices; then runs off
 8010AF44,courage_daisy_process,solid,loads model 90000h and runs its step
+8010B318,courage_daisy_destructor,solid,empty; registered as destructor
 8010B320,courage_daisy_arrive,solid,appears with the backdrop motion and walks up slowly
 8010B5DC,courage_daisy_leave,solid,walks 1000 units to the right and hides
 8010B6F8,courage_daisy_finish_motion,solid,waits for the motion then stands
 8010B77C,courage_bowser_process,solid,loads model A002Fh and runs its step
+8010B9CC,courage_bowser_destructor,solid,empty; registered as destructor
 8010B9D4,courage_bowser_knocked_away,solid,Bowser arrives; Daisy throws him into the distance
 8010C4B8,courage_koopa_a_process,solid,loads model A00EEh and runs its step
+8010C69C,courage_koopa_a_destructor,solid,empty; registered as destructor
 8010C6A4,courage_koopa_a_run_in,solid,runs in then repeats one motion
 8010C85C,courage_koopa_b_process,solid,clones the model of the first helper
 8010CA04,courage_koopa_b_run_in,solid,runs in then repeats one motion
+8010CBE0,courage_koopa_b_destructor,solid,empty; registered as destructor
 8010CBE8,courage_star_process,solid,loads the Millennium Star model A0122h at double size
 8010CFE4,courage_star_swap_model,solid,exchanges the shown model with the second one and copies the pose
 8010D214,courage_star_swap_model_call,solid,only calls courage_star_swap_model
 8010D230,courage_star_swap_third_model,solid,same exchange with the third model
 8010D460,courage_star_swap_third_model_call,solid,only calls the function above; no caller
+8010D47C,courage_star_destructor,solid,empty; registered as destructor
 8010D484,courage_star_leave,solid,moves 1000 units to the right and hides
 8010D560,courage_star_turn,solid,turns to a fixed angle
 8010D594,courage_cast_make_room,inferred,player and two others move left for 20 frames; run in the slot of the star
@@ -73,6 +83,7 @@ address,name,status,note
 8010DADC,courage_star_turn_later,solid,waits 60 frames then turns; no caller
 8010DB30,courage_star_float_process,solid,adds a sine to its height each frame
 8010DC78,courage_stamps_process,solid,loads two stamps and a particle emitter
+8010DE7C,courage_stamps_destructor,solid,empty; registered as destructor
 8010DE84,courage_stamp_fly_to_player,solid,two spline flights with a particle trail
 8010E1A0,courage_beauty_stamp_offer,solid,second stamp flies in; waits; flies back
 8010E3F0,courage_model_face_model,solid,turns one model towards another with atan2
@@ -99,29 +110,37 @@ address,name,status,note
 801100AC,love_scene_init,solid,entry of sub-scene 0; starts one process per character
 80110200,love_obj_idle,solid,empty step used as the resting routine
 80110208,love_player_process,solid,loads the story character and runs its step
+80110618,love_player_destructor,solid,empty; registered as destructor
 80110620,love_player_get_stamp,solid,shows the stamp card; makes room for Bowser; leaves
 801113BC,love_player_gesture,inferred,plays one motion; waits; stands again
 80111480,love_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
 801114B4,love_player_turn_aside,inferred,turns to a second fixed angle; no caller
 801114E8,love_tumble_process,solid,loads model A0075h and runs its step
+80111818,love_tumble_destructor,solid,empty; registered as destructor
 80111820,love_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
 80111B60,love_tumble_leave,solid,waits for Bowser twice; then moves off and hides
 80111C48,love_tumble_hop,solid,12 frame hop with a sine and a new face
 80111DB8,love_rival_process,solid,loads Peach or Luigi
+80111FE0,love_rival_destructor,solid,empty; registered as destructor
 80111FE8,love_rival_lament_and_leave,inferred,two voices; then runs off
 80112104,love_smoke_process,solid,sixteen billboards that grow and move from a table
 80112514,love_smoke_emit_at_bowser,solid,every third frame starts new billboards at Bowser
 8011275C,love_bowser_process,solid,loads model A002Fh and runs its step
+80112994,love_bowser_destructor,solid,empty; registered as destructor
 8011299C,love_bowser_speech,solid,demands what is owed; steps aside; calls himself an idiot
 80112F38,love_koopa_a_process,solid,loads model A00EEh and runs its step
+80113130,love_koopa_a_destructor,solid,empty; registered as destructor
 80113138,love_koopa_a_follow_bowser,solid,moves on the flags set by Bowser
 80113470,love_koopa_b_process,solid,clones the model of the first helper
 80113618,love_koopa_b_follow_bowser,solid,same steps for the second helper
+8011396C,love_koopa_b_destructor,solid,empty; registered as destructor
 80113974,love_star_process,solid,loads the Millennium Star model A0122h
+80113B64,love_star_destructor,solid,empty; registered as destructor
 80113B6C,love_star_leave,solid,waits for Bowser; then moves off and hides
 80113CF8,love_star_turn,solid,turns to a fixed angle
 80113D2C,love_star_float_process,solid,adds a sine to its height each frame
 80113E58,love_stamp_process,solid,loads the stamp object and a particle emitter
+80114010,love_stamp_destructor,solid,empty; registered as destructor
 80114018,love_stamp_fly_to_player,solid,two spline flights with a particle trail
 80114334,love_model_face_model,solid,turns one model towards another with atan2
 8011447C,love_loop_sound_start,solid,starts a repeating sound of player or rival

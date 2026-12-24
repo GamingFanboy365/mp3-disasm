@@ -1,5 +1,7 @@
 address,name,status,note
+801059BC,scene_setup,solid,same code as mg_baby_bowser_broadside 801059BC with other constants
 80105B94,game_state_init,solid,allocates shared state 16 items players and teams
+80105C84,scene_exit_wait,solid,waits for the fade; then scene_exit
 80105DBC,stage_create,solid,creates objects and sorts players into two rafts
 80106064,stage_init,solid,pond 50/0 and thrower 10/279 with its tasks
 80106988,water_init,solid,loads model 50/1
@@ -8,6 +10,7 @@ address,name,status,note
 80106CE4,player_init,solid,character paddle by hand and tasks
 801073AC,player_update,solid,task group and motion tick
 801073E4,rafts_init,solid,loads raft 50/2 twice and adds the raft tasks
+80107588,raft_update,solid,runs the tasks of the raft and moves its model
 801075B8,camera_place_task,solid,sets view once then ends
 80107638,score_update,solid,tens and units of both teams capped at 99
 8010788C,timer_task,solid,counts 900 frames then the finish banner
@@ -35,6 +38,9 @@ address,name,status,note
 8010B8B4,task_group_init,solid,allocates n task records and the order list
 8010BEE8,hud_sprite_add,solid,pool of 20 sprites
 8010C16C,hud_sprites_update,solid,hides sprites whose animation has ended
+8010C214,effect_add,solid,same code as mg_baby_bowser_broadside 8010A8C4 with other constants
+8010C324,effect_add_clone,solid,same code as mg_baby_bowser_broadside 8010A9D4 with other constants
+8010C42C,effect_find_free,solid,same code as mg_baby_bowser_broadside 8010AADC with other constants
 8010C4D0,effect_play,solid,transform rotation and delay of an effect entry
 8010C664,effects_update,solid,start delay and end of the animation
 8010C804,picture_add,solid,billboard from a sprite file into a pool of 16
@@ -45,9 +51,8 @@ address,name,status,note
 8010CC9C,picture_model_get,solid,model record of entry n
 8010CCF0,pictures_update,solid,follows the camera and steps the frames
 8010F410,task_end_self,solid,ends the task that calls it
+8010F42C,unused_return_zero_a,solid,
+8010F43C,unused_return_zero_b,solid,
 8010F44C,collider_set_points,solid,replaces points and height
+8010F4DC,unused_empty,solid,only moves the stack pointer
 8010F580,body_check_colliders,solid,tests one body against its list by shape type
-801059BC,scene_setup,solid,same code as mg_baby_bowser_broadside 801059BC with other constants
-8010C214,effect_add,solid,same code as mg_baby_bowser_broadside 8010A8C4 with other constants
-8010C324,effect_add_clone,solid,same code as mg_baby_bowser_broadside 8010A9D4 with other constants
-8010C42C,effect_find_free,solid,same code as mg_baby_bowser_broadside 8010AADC with other constants

@@ -1,6 +1,8 @@
 address,name,status,note
 801059BC,scene_init,solid,camera; lights; tables and first tasks
 80105BBC,race_data_init,solid,allocates the tables; random spike lanes
+80105E18,scene_exit_wait,solid,waits for the fade; then scene_exit
+80105E74,camera_update,solid,wraps the camera angles and runs a task list
 80105F50,main_init,solid,creates every object; loads the effect pool
 8010619C,main_update,solid,runs task list 1 then the effects
 801061C8,castle_init,solid,five wall pieces and the gate
@@ -63,8 +65,11 @@ address,name,status,note
 8010D85C,task_list_clear,solid,clears all entries of a list
 8010D8FC,task_list_run,solid,calls entries by priority
 8010D9E8,task_list_sort,solid,links the entries of each priority
+8010DA74,unused_return_zero,solid,
 8010DA84,sprite_show,solid,table of sprites; no reference found
 8010DB24,sprite_hide,solid,table of sprites; no reference found
+8010DB80,unused_empty,solid,only moves the stack pointer
 8010DB8C,effect_load,solid,adds a hidden model to the pool of 40
 8010DC7C,effect_show,solid,place; angle; size and delay of a pool model
 8010DDF4,effects_update,solid,delays; then hides models whose motion ended
+8010DFC0,bezier_point,solid,quadratic curve of three values; unused

@@ -5,6 +5,8 @@ address,name,status,note
 80106E78,screen_update,solid,split screen: camera scissor and viewport grow for the winner; draws overlays
 80107FF4,screen_overlay_draw,solid,display lists for the course gauge and frames between the halves
 801089B4,background_draw,solid,layer 0 callback with the snow scenery of both halves
+8010974C,team_one_init,solid,team_init with 0; race_update drives both teams
+80109780,team_two_init,solid,team_init with 1
 801097AC,team_init,solid,loads the players thwomps sled and snowman for one side
 8010AF18,model_set_all_motion_time,solid,sets the time of the motion and of the second motion record
 8010AF88,race_update,solid,input COM movement and animation of both teams; largest function here

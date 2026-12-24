@@ -89,6 +89,7 @@ address,name,status,note
 80116A78,sprites_set_alpha,solid,one sprite of a set
 80116AA8,sprites_set_frame,solid,one sprite of a set
 80116AEC,sprites_set_priority,solid,one sprite of a set
+80116D4C,picture_free,solid,
 80116E24,camera_set_view,solid,takes view n of the room's camera table at once
 80116ED4,camera_move_to_view,solid,eased move to view n in some frames
 801177BC,camera_from_eye_target,solid,angles and distance from two points
@@ -108,5 +109,5 @@ address,name,status,note
 801188A4,fountain_stop,solid,flag off
 801188BC,fountain_control,solid,object: emits from the models in turn while the flag is on
 801189C4,fountain_emit,solid,starts one free particle with random speed
-80118CD8,save_settings,inferred,calls 80050064 (save) with flags 28 and 13 kept clear
 80118B8C,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants
+80118CD8,save_settings,inferred,calls 80050064 (save) with flags 28 and 13 kept clear

@@ -1,6 +1,11 @@
 address,name,status,note
 801059D0,scene_init,solid,camera lights text and window setup shared by the three event entries
+80105BD8,start_event_0,solid,entry of the event table for event 0
+80105BFC,start_event_1,solid,entry of the event table for event 1
+80105C20,start_event_2,solid,entry of the event table for event 2
+80105C50,slots_clear,solid,clears the sprite model and window slots
 80105C7C,sprites_clear,solid,marks 64 sprite slots and their data handles as free
+80105D10,sprite_data_get,solid,unused
 80105D24,sprite_get,solid,returns the sprite object of a slot
 80105D40,sprite_data_load,solid,loads sprite data and keeps the handle in a table
 80105D78,sprite_data_free,solid,frees the handle of a table entry
@@ -8,6 +13,8 @@ address,name,status,note
 80105E38,sprite_delete,solid,deletes the sprite of a slot
 80105EA8,sprite_load_and_create,solid,sprite_data_load then sprite_create with the same slot
 80105EDC,sprite_load_and_create_attr,solid,as before and sets attribute 4000h
+80105F20,sprite_unload,solid,sprite_delete then sprite_data_free
+80105F4C,sprites_unload_all,solid,sprite_unload on all 64 slots
 80105F84,sprite_show,solid,sprobj_show on a slot
 80105FB4,sprite_hide,solid,sprobj_hide on a slot
 80105FE4,sprite_enable,solid,only calls sprite_show
@@ -24,12 +31,15 @@ address,name,status,note
 80106280,model_slot_load,solid,loads a model into a slot and resets its transform
 8010631C,model_slot_load_motion,solid,loads a motion file and stores its handle in a slot
 801063A4,model_slot_delete,solid,deletes the model and the motion of a slot
+80106454,models_delete_all,solid,model_slot_delete on all 64 slots
 8010648C,model_slot_get,solid,returns the model number of a slot
+801064B0,model_slot_get_motion,solid,returns the motion handle of a slot (second table)
 801064D4,model_slot_set_rotation,solid,stores and applies the rotation
 8010653C,model_slot_set_position,solid,stores and applies the position
 801065B0,model_slot_set_scale,solid,stores and applies the scale
 80106618,model_slot_get_position,solid,reads the stored position
 8010666C,model_slot_get_rotation,solid,reads the stored rotation
+801066B4,model_slot_get_scale,solid,reads the stored scale
 801066FC,model_slot_hide,solid,model_change_attr with mask 4 set
 8010673C,model_slot_show,solid,model_change_attr with mask 4 cleared
 8010677C,model_slot_set_motion_attr,solid,replaces all motion attribute bits
@@ -60,6 +70,7 @@ address,name,status,note
 80107730,window_set_message,solid,finishes the old text and starts another message in a slot
 801077FC,window_set_insert,solid,sets one inserted text argument of a slot
 80107838,window_choice,solid,returns the answer index of a yes/no message
+80107870,window_get_id,solid,unused
 8010788C,window_wait,solid,yields until win_wait says the text is finished
 801078E0,wait_button,solid,yields until one of the given buttons is pressed
 8010791C,window_set_priority,solid,win_set_priority on a slot
@@ -94,10 +105,13 @@ address,name,status,note
 80109CEC,lift_float_start,inferred,creates the bobbing object with a random phase
 80109DB8,lift_land_update,inferred,lowers the star lift to height 10 over ten frames
 80109E90,lift_land_start,inferred,replaces the bobbing by the landing
+80109FCC,model_replay_update,inferred,sets the motion attributes every 50 frames
+8010A020,model_replay_start,inferred,creates the replay object; nothing calls it
 8010A068,lift_leave_drop_update,inferred,last part: the chosen lift drops 400 units and is hidden
 8010A1C4,lift_leave_wait_update,inferred,holds 21 frames then plays the sound and starts the drop
 8010A2E8,lift_leave_spin_update,inferred,spins the lift in place
 8010A420,lift_leave_approach_update,inferred,moves the chosen lift to 0 200 300 while spinning
+8010A62C,lift_leave_start,inferred,creates the object that runs the four leaving parts of a lift
 8010A674,star_float_update,solid,sine bobbing of the Millennium Star model; it turns to the camera
 8010A84C,star_enter_update,solid,flies the Millennium Star to 0 25 300 then switches to floating
 8010A9B8,star_enter_start,solid,creates the entrance of the Millennium Star
@@ -145,23 +159,14 @@ address,name,status,note
 8010E984,status_create,solid,creates the panel with story difficulty and character or the party mode panel
 8010EBC4,status_delete,solid,deletes sprites 6 to 9
 8010EBF8,status_show,solid,shows sprites 6 to 9
+8010EC40,status_hide,solid,hides sprites 6 to 9
 8010EC74,angle_to,inferred,atan2 used to face the camera
 8010ECAC,rumble_pulse_update,solid,short rumble every 12 frames
 8010ED00,rumble_pulse_start,solid,creates the rumble object
 8010ED3C,star_level_chart_run,solid,shows the Star Level chart (message 5F01h) and switches its two pages with left and right
+8010F1F4,unused_empty,solid,empty; nothing refers to it
+8010F1FC,unused_return_one,solid,
 8010F204,board_get_name_index,solid,maps the story stage number to the board name index
 8010F214,board_get_index_in_mode,solid,board number within its own mode (index minus 6 for Duel boards)
 8010F234,board_get_mode,solid,returns 1 for Battle Royal boards and 2 for Duel boards
-801064B0,model_slot_get_motion,solid,returns the motion handle of a slot (second table)
-801066B4,model_slot_get_scale,solid,reads the stored scale
-80109FCC,model_replay_update,inferred,sets the motion attributes every 50 frames
-8010A020,model_replay_start,inferred,creates the replay object; nothing calls it
-8010A62C,lift_leave_start,inferred,creates the object that runs the four leaving parts of a lift
-8010EC40,status_hide,solid,hides sprites 6 to 9
-80105C50,slots_clear,solid,clears the sprite model and window slots
-80105F20,sprite_unload,solid,sprite_delete then sprite_data_free
-80105F4C,sprites_unload_all,solid,sprite_unload on all 64 slots
-80106454,models_delete_all,solid,model_slot_delete on all 64 slots
-80105BD8,start_event_0,solid,entry of the event table for event 0
-80105BFC,start_event_1,solid,entry of the event table for event 1
-80105C20,start_event_2,solid,entry of the event table for event 2
+8010F258,board_get_order,inferred,table that maps every board to itself; unused

@@ -1,6 +1,8 @@
 address,name,status,note
 80106290,state_set,solid,stores the main state byte
 80106534,angle_step_toward,solid,fixed step; no reference found
+80106600,background_update,solid,empty; per-frame callback set by background_init
+80106608,background_init,solid,same code as mg_stacked_deck 8010669C with other constants
 801066A4,background_create,solid,garden picture object
 801066E4,player_textures_free,solid,hand pictures and animations of four players
 80106780,com_update,solid,presses A with chances by level
@@ -23,9 +25,10 @@ address,name,status,note
 80109640,rank_signs_create,solid,four objects
 801096E4,round_rank,solid,orders the players by slap time
 801099C0,result_rank,solid,compares the totals and stores win or lose
+80109D54,camera_init,solid,same code as mg_stacked_deck 8010E590 with other constants
 80109E14,exit_scene,solid,frees all pictures and returns
+80109E58,scene_wait_fade,solid,waits for the fade; then exit_scene
 80109EE8,main_update,solid,ten state switch
 8010A2B8,main_init,solid,creates every object group; clears the state
+8010A3D8,unused_empty,solid,empty; nothing refers to it
 8010A550,scene_init,solid,the real start code; the entry only calls it
-80106608,background_init,solid,same code as mg_stacked_deck 8010669C with other constants
-80109D54,camera_init,solid,same code as mg_stacked_deck 8010E590 with other constants

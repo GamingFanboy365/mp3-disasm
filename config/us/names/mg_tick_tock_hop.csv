@@ -1,6 +1,7 @@
 address,name,status,note
 801059BC,scene_init,solid,
 80105B90,game_work_init,solid,one player number per group; allocates game and player work
+80105CE4,scene_exit_wait,solid,waits for the fade; then scene_exit
 80105E1C,objects_create,solid,task lists for two players and the stage; background sprite system
 80105FB4,systems_update,solid,task lists; sprite slots; effects and billboards each frame
 80105FF0,stage_init,solid,clock models of directory 90; digits and effect slots
@@ -26,12 +27,14 @@ address,name,status,note
 8010908C,player_knocked_off_task,solid,flies off across the hand direction
 8010942C,player_motion_update,solid,starts the requested motion; voice for the win motion
 8010955C,player_motion_request,solid,stores the motion and its flag
+80109568,player_motion_queue_next,solid,motion requested when the current one ends
 80109570,com_init,solid,reaction values by COM level; larger hit box
 801096B0,pad_clear_task,solid,zeroes the pad values of the player
 80109700,com_control,solid,random error chance grows with the count; presses A when the hand is near
 80109A00,systems_init,solid,allocates sprite; effect; billboard and task list tables
 80109A94,task_list_create,solid,slots and priority links for one object
 80109BE4,task_add,solid,prints SetFunc Error when the list is full
+80109E2C,task_group_run,solid,
 80109F30,task_list_sort,solid,inserts active tasks by priority
 8010A07C,sprite_slot_create,solid,file to sprite group with attribute and speed
 8010A300,sprite_slots_update,solid,hides one-shot sprites after the last frame
@@ -41,6 +44,8 @@ address,name,status,note
 8010A788,billboard_load,solid,sprite file as a model in one of two slots
 8010A90C,billboard_show_at,solid,fixed position; not called
 8010A9B0,billboard_show_follow,solid,follows given pointers or its own values
+8010AB40,billboard_get,solid,unused
+8010AB78,billboard_get_model,solid,unused
 8010ABCC,billboards_update,solid,position from the pointers; faces the camera; ends after the last frame
 8010D2FC,hit_boxes_init,solid,two boxes of 160 bytes
 8010D34C,hit_box_create,solid,corner points of a model with target list

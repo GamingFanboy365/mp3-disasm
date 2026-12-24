@@ -2,6 +2,7 @@ address,name,status,note
 801059BC,scene_setup,solid,heaps lights camera and the first two objects
 80105B94,game_state_init,solid,allocates shared state player records and team records with cannon angles
 80105DE4,scene_wait_fade,solid,waits for the end signal then starts the fade out
+80105E2C,scene_exit_wait,solid,waits for the fade; then scene_exit
 80105E88,camera_update,solid,wraps camera angles to 0-360 and runs task group 0
 80105F64,stage_create,solid,creates arena lava and player objects and sorts players into teams
 80106288,stage_update,solid,runs its task group then camera and effect pools

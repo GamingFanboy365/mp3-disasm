@@ -1,9 +1,12 @@
 address,name,status,note
 800D6EC8,arrows_get,solid,same body as the party engine
+800D75E8,arrows_create_for_spaces,solid,same code as engine_party_board 800D75E8 with other constants
 800D7E14,motion_release,solid,reference count reaches zero then the motion is freed
 800D7EB8,actors_init,solid,clears the list; shadow range 100 and scale 1
+800D7F0C,actors_delete_all,solid,
 800D7F4C,actor_alloc,inferred,near copy of the party engine function at 800D9004
 800D8010,actor_create,solid,by type table 80101C48; model motions and shadow
+800D8314,actor_create_from_files,solid,same code as engine_party_board 800D912C with other constants
 800D85A8,actors_set_global_scale,solid,factor used in actor_model_update
 800D85B4,actor_model_update,solid,gravity; visibility; position and scale
 800D87DC,actor_set_shadow_range,solid,
@@ -11,6 +14,7 @@ address,name,status,note
 800D898C,actor_change_type,solid,replaces model and shadow
 800D8B18,actor_clone,inferred,near copy of the party engine function at 800D975C
 800D8E88,actor_show,solid,models shown and flag 8 set
+800D8F3C,actor_delete,solid,same code as engine_party_board 800D9B54 with other constants
 800D90D0,actor_set_motion,solid,
 800D918C,actor_shift_motion,solid,
 800D94C4,actor_spin_process,solid,turns the model matrix by a step for n frames
@@ -37,15 +41,18 @@ address,name,status,note
 800DC410,dice_sound_resume,solid,
 800DC4B4,dice_set_mode,solid,writes 80105554
 800DC4C0,dice_set_slot,solid,
+800DC7A0,bgm_duck,solid,starts bgm_duck_process
 800DC7CC,bgm_unduck,solid,
 800DC800,actor_burst_process,solid,spawns n actors around a point at an interval
 800DCA64,actor_burst_start,solid,
+800DCB04,actor_burst_start_mode1,inferred,like actor_burst_start with the last field set to 1; unused
 800DCBA8,effect_play_process,solid,drifts by a vector until the motion ends then deletes
 800DCC8C,effect_play_ex,solid,type; place; drift; scale; delay and speed
 800DCE10,effect_play_delayed,solid,speed 1
 800DCE40,effect_play,solid,no delay and speed 1
 800DCE6C,particle_sphere_update,solid,particles fly out over a sphere
 800DD1E0,particle_sphere_create,solid,
+800DD2BC,model_delete,solid,only calls the main segment function; unused
 800DD2DC,model_set_position_vec,solid,
 800DD30C,model_restart_motion_if_ended,solid,
 800DD3B4,model_motion_has_ended,solid,
@@ -77,19 +84,24 @@ address,name,status,note
 800E14D8,coin_change_show_player,solid,
 800E1504,coin_change_show_at,solid,position given
 800E1560,button_hint_window_open,solid,
+800E1694,button_hint_window_close,solid,same code as engine_party_board 800E2074 with other constants
+800E16C4,button_hint_update,solid,same code as engine_party_board 800E20A4 with other constants
 800E172C,button_hint_create,inferred,near copy of the party engine function at 800E210C
 800E1824,button_hint_create_centered,solid,x of -1
+800E1854,button_hint_delete,solid,same code as engine_party_board 800E21F4 with other constants
 800E18C0,warp_clear,solid,
 800E18D8,values_differ,solid,
 800E1960,warp_set_other_player,inferred,
 800E1A24,warp_process,solid,
 800E1F88,warp_get_player,solid,
 800E1F94,host_spin_process,solid,
+800E1FB8,player_teleport_particles_process,solid,particles above the player for 30 frames
 800E209C,player_teleport_process,solid,host sends the player to a chain and index
 800E24AC,player_teleport_to_space,solid,
 800E2550,player_teleport_position_process,solid,
 800E27D4,player_teleport_to_position,solid,also places both partners
 800E2AD0,player_start_update,solid,
+800E2F84,roulette_unused_flag_set,inferred,sets a flag that nothing reads
 800E2F94,roulette_title_update,solid,
 800E3400,player_start_create,inferred,near copy of the party engine function at 800E5604
 800E35C4,player_start_is_shown,solid,
@@ -104,7 +116,11 @@ address,name,status,note
 800E4914,power_change_sign_process,inferred,sprite 19/257 rises or 19/258 falls for seven frames
 800E4A74,power_change_sign_start,inferred,kind 0 used after partners_power_up
 800E4B64,host_window_create,inferred,near copy of the party engine function at 800E5DD4
+800E4FF4,bg_file_clear,inferred,clears the pointer to the background file
+800E52DC,bg_load_mode1,inferred,bg_load with 1 as the second argument
 800E5360,bg_set_offset,solid,
+800E5374,bg_zoomed_x,inferred,scroll offset x around the screen centre at the current zoom; unused
+800E53E8,bg_zoomed_y,inferred,same for y
 800E5424,bg_edge_y,inferred,same formula as the party engine
 800E5860,bg_threads_start,inferred,near copy of the party engine function at 800E6EC8
 800E5954,bg_priority_high,solid,
@@ -119,31 +135,44 @@ address,name,status,note
 800E77D8,bg_draw,solid,
 800E7C04,view_get_zoom,solid,
 800E7C10,view_set_zoom,solid,
+800E7D18,view_zoom_ease,solid,creates view_zoom_ease_process
 800E7E80,view_zoom_linear,solid,
+800E8164,view_shutdown,solid,calls view_kill_processes
 800E8180,view_set_clip,solid,
 800E856C,view_set_smoothing,solid,801031CC; before view_look_at as in the party engine
 800E8578,view_get_smoothing,solid,
 800E8584,view_look_at,inferred,near copy of the party engine function at 800E9748
 800E8870,bg_set_brightness,solid,battles fade it to 0x40 and back
+800E887C,bg_set_draw_flag8,inferred,bit 3 of the background flags; tested by bg_draw
 800E88E4,view_set_max_speed,solid,80102D2C
 800E88F0,view_get_max_speed,solid,
 800E88FC,view_is_moving,solid,
+800E8A1C,bg_set_offset_wrapper,solid,only calls bg_set_offset; unused
 800E8D10,floating_sprites_init,solid,
 800E90B4,floating_sprites_delete_all,solid,
 800E90F4,floating_sprite_set_parallax,solid,
 800E9108,floating_sprite_set_alpha,solid,
+800E9180,floating_sprites_show,solid,
+800E9190,floating_sprites_hide,solid,
+800E919C,floating_actors_delete_all,inferred,deletes the actors in a table of 16
+800E9200,floating_actors_clear,inferred,empties the table of 16
+800E9230,floating_actors_shutdown,inferred,calls floating_actors_delete_all
 800E924C,bg_set_effect,inferred,near copy of the party engine function at 800EA364
 800E93C0,space_textures_load,solid,
 800E9468,space_textures_free,inferred,near copy of the party engine function at 800EA5A4
 800E94D0,space_textures_init,inferred,near copy of the party engine function at 800EA60C
+800E9524,space_arrow_angles_reset,solid,sets the number of angles to 0; unused
 800E9564,space_textures_shutdown,solid,
+800E95B0,space_unused_table_set,inferred,writes a table that nothing reads
 800E95C4,spaces_draw,solid,
 800E9B00,offset_to_pointer,solid,
 800E9EB0,chain_length,solid,
 800EA0C0,players_place_at_start,inferred,near copy of the party engine function at 800EB3C0
 800EA4D4,space_run_events,inferred,near copy of the party engine function at 800EBAC8
+800EA68C,space_set_event_list_5,inferred,list that space_run_events uses for argument -5; unused
 800EA698,space_set_current,solid,
 800EA6A4,space_get_current,solid,
+800EA6B0,spaces_set_exclusions_early,inferred,same body as the party engine
 800EA708,spaces_set_exclusions,solid,
 800EA760,owned_spaces_init,solid,nineteen entries
 800EA788,owned_space_add,solid,
@@ -156,12 +185,14 @@ address,name,status,note
 800EAA7C,spaces_count_type,solid,
 800EAAF8,spaces_draw_list_get,solid,
 800EAB20,message_wait,solid,
+800EB658,message_set_tab_width,solid,applied by message_open_args_at; unused
 800EB664,message_init,solid,
 800EB7BC,vec_set_forward,solid,
 800EB8B0,players_swap_spaces,solid,
 800EB984,players_count_hearts,solid,
 800EBD1C,vec_turn_start_spin,solid,flag 1
 800EBFE0,player_move_to_next_space,solid,
+800EC114,unused_empty_1,solid,empty; nothing refers to it
 800EC298,vec_move_past_process,solid,
 800EC36C,vec_move_past_start,solid,
 800EC420,player_move_to_next_space_speed,solid,
@@ -194,6 +225,8 @@ address,name,status,note
 800EDF48,host_bob_start,solid,
 800EDF78,host_bob_stop,solid,
 800EDFAC,host_arrive_mode,solid,two heights
+800EE0D0,host_arrive_mode1,inferred,host_arrive_mode with its flag set to 1; unused
+800EE0F4,host_arrive,inferred,host_arrive_mode with its flag set to 0
 800EE114,host_leave_process,solid,three ways
 800EE40C,host_leave_start,solid,
 800EE468,host_leave,solid,same without a process
@@ -208,20 +241,34 @@ address,name,status,note
 800EF0BC,two_players_wait_text_keep,inferred,
 800EF3B4,everyone_wait_text,solid,
 800EF3D0,everyone_wait_text_keep,inferred,
+800EF3EC,everyone_wait_text_set_count,inferred,number of players checked by everyone_wait_text_mode; unused
 800EF3F8,everyone_wait_text_mode,inferred,near copy of the party engine function at 800EE2DC
 800EF7C8,actor_jump,solid,
 800EFB00,actor_wait_motion_start,solid,
 800EFB3C,player_get_rank,solid,hearts times 1000 plus coins
 800EFC28,wait_any_duelist_button,solid,only two players
 800EFE8C,actor_step_toward,inferred,keeps the facing vector
+800EFEAC,actor_step_toward_keep_facing,inferred,the direction goes to a local; so the actor does not turn; unused
 800EFEC8,actor_step_toward_dir,solid,
 800EFFBC,path_follower_create,solid,
 800F001C,path_follower_step,solid,
 800F008C,actor_turn_toward_step,solid,
 800F0208,view_zoom_linear_at,solid,looks at a point meanwhile
+800F0378,actor_attach_model,solid,attaches a model to an object of the actor; unused
+800F03C8,model_detach,inferred,clears the attribute set by actor_attach_model; unused
 800F03F0,window_create_plain,inferred,alpha 200
+800F0480,actor_face_create,solid,unused
+800F04FC,player_face_create,solid,face file of the player's character; unused
+800F05AC,unused_empty_2,solid,empty; nothing refers to it
+800F05B4,actor_face_load_file,solid,replaces the face textures; unused
+800F061C,player_face_change,solid,same with the face file of the player's character; unused
+800F06A8,actor_face_attr1_set,inferred,unused
+800F06D4,actor_face_attr1_clear,inferred,unused
+800F0700,text_pass_through,solid,returns its argument
 800F08BC,pause_turns_create,solid,
 800F0C30,pause_turns_delete,solid,
+800F0C4C,pause_turns_screen,solid,
+800F0EA8,pause_hint_create,solid,same code as engine_party_board 800EF8F4 with other constants
 800F0FE8,pause_help_process,inferred,near copy of the party engine function at 800EFA34
 800F1784,pause_options_screen,inferred,near copy of the party engine function at 800F01D0
 800F2090,pause_quit_confirm_screen,inferred,near copy of the party engine function at 800F0ABC
@@ -236,12 +283,17 @@ address,name,status,note
 800F397C,player_shift_motion,solid,
 800F3A04,player_shift_motion_with_partners,solid,
 800F3AF4,player_set_motion_speed_with_partners,solid,
+800F3B8C,unused_empty_3,solid,empty; nothing refers to it
 800F3B94,player_set_scale_with_partners,solid,
+800F3D50,player_create_actor_default,inferred,player_create_actor with 0 as the last argument; unused
+800F3D74,player_create_actor_from_table,inferred,second argument from a table by character; unused
 800F3DFC,player_create,solid,also partners
+800F3E58,player_get_table_value,inferred,byte from a table by character; unused
 800F3E88,player_change_actor_type,solid,
 800F3F18,player_delete,solid,actor and partners
 800F3F4C,players_init_motions,inferred,near copy of the party engine function at 800F26E8
 800F4030,players_delete_all,solid,
+800F41DC,wipe_close,solid,starts wipe_close_process
 800F429C,wipe_open,solid,
 800F42C8,wipe_is_open,solid,width 304 reached
 800F4300,sprite_sets_init,solid,
@@ -265,11 +317,13 @@ address,name,status,note
 800F6390,hud_create,solid,
 800F6408,hud_panel_delete,solid,
 800F64FC,hud_delete,solid,
+800F6550,hud_panel_set_position,solid,same code as engine_party_board 800F4874 with other constants
 800F6600,hud_panel_get_position,solid,
 800F664C,hud_panel_place_in_layout,solid,
 800F66BC,hud_move_to_layout,solid,
 800F6CA0,hud_is_moving,inferred,near copy of the party engine function at 800F5278
 800F6CEC,versus_sprite_create,inferred,near copy of the party engine function at 800F53B4
+800F6E3C,versus_sprite_create_at,solid,same code as engine_party_board 800F54FC with other constants
 800F7378,player_count_coins_sound,solid,
 800F7394,player_is_counting_coins,solid,
 800F73AC,hud_is_visible,solid,
@@ -280,6 +334,7 @@ address,name,status,note
 800F75EC,hud_panel_flip_in,solid,
 800F76F8,hud_partner_set_position,solid,
 800F79D0,hud_set_update_enabled,solid,
+800F79DC,hud_set_small_digits_enabled,inferred,flag that hud_panel_update tests before two groups of sprites; unused
 800F79E8,hud_panel_wobble,solid,damped cosine
 800F7BB4,hud_sprites_enlarge,solid,listed sprites grow to three times
 800F7D94,hud_sprites_restore,solid,
@@ -322,7 +377,9 @@ address,name,status,note
 800FB038,battle_motion_set,solid,
 800FB0B8,battle_actor_set_motion,solid,actor type 0x2C uses the loaded motions
 800FB148,bob_omb_after_attack,solid,table entry of type 3; own stamina becomes 0
+800FB158,boo_after_attack,solid,empty; table entry of partner type 4
 800FB160,partner_help_process,solid,pages texts 4F00 to 4F0B with L and R
+800FB524,partner_help_open,solid,starts partner_help_process and waits for it
 800FB59C,battle_run_with_damage,solid,damage values given; called by the duel tutorial
 800FBDD4,partners_show_combo_message,solid,five special pairs; texts 1F16 to 1F1A
 800FBFA4,board_game_start,solid,resets the game and queues opening and board scenes
@@ -373,12 +430,3 @@ address,name,status,note
 80100864,map_tokens_begin,solid,wrapper used by map_scroll_process
 80100890,map_tokens_end,solid,also shows the HUD
 801008E8,map_scroll_process,inferred,near copy of the party engine function at 8010024C
-800D75E8,arrows_create_for_spaces,solid,same code as engine_party_board 800D75E8 with other constants
-800D8314,actor_create_from_files,solid,same code as engine_party_board 800D912C with other constants
-800D8F3C,actor_delete,solid,same code as engine_party_board 800D9B54 with other constants
-800E1694,button_hint_window_close,solid,same code as engine_party_board 800E2074 with other constants
-800E16C4,button_hint_update,solid,same code as engine_party_board 800E20A4 with other constants
-800E1854,button_hint_delete,solid,same code as engine_party_board 800E21F4 with other constants
-800F0EA8,pause_hint_create,solid,same code as engine_party_board 800EF8F4 with other constants
-800F6550,hud_panel_set_position,solid,same code as engine_party_board 800F4874 with other constants
-800F6E3C,versus_sprite_create_at,solid,same code as engine_party_board 800F54FC with other constants

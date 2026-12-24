@@ -30,7 +30,9 @@ address,name,status,note
 801098D8,smokes_restore,solid,writes the copies back
 801099AC,stage_create,solid,one object
 80109A04,stage_init,solid,stage models; board faces and digits; background
+80109CF8,stage_update,solid,empty; per-frame callback set by stage_init
 80109D00,board_draw_ranks,solid,puts the faces on the board
+80109D54,board_set_time,solid,lap time on the board
 80109DA8,track_init,solid,curve points; lengths and angles of four lanes
 8010A258,track_get_position,solid,distance to segment; position and angles
 8010A48C,track_get_segment_type,inferred,table value of one segment

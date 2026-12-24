@@ -22,8 +22,10 @@ address,name,status,note
 801098F8,flame_update,solid,jump table: choose place; fall; bounce; wander; shrink
 8010A0CC,flame_init,solid,loads flame 10/138 with texture animation c201n_00 and shadow 81/6
 8010A3C0,flames_create,solid,eight objects: two for each section
+8010A464,cameras_init,solid,same code as mg_pipe_cleaners 801096C0 with other constants
 8010A54C,scene_free,solid,after the fade frees the texture animation files
+8010A62C,scene_wait_end,solid,waits for an exit request; fades out; then the next exit state
 8010A684,scene_update,solid,state 0 start banner; 1 timer; 2 countdown; 3 judge; 4 fade out
 8010A8EC,scene_start,solid,resets the state; creates all objects; fades in
+8010A97C,unused_empty,solid,empty; nothing refers to it
 8010AAF8,scene_init,solid,heap; objects; lights; pause and camera setup
-8010A464,cameras_init,solid,same code as mg_pipe_cleaners 801096C0 with other constants

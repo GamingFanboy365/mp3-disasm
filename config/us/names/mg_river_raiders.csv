@@ -38,4 +38,5 @@ address,name,status,note
 8010CA20,scene_exit,solid,blacks the screen stops sound and returns a scene
 8010CADC,scene_main,solid,jump table: start banner timer finish and winner
 8010CF00,scene_start,solid,resets variables and creates every object
+8010D0F0,unused_empty,solid,empty; nothing refers to it
 8010D268,scene_setup,solid,heaps lights cameras and first objects

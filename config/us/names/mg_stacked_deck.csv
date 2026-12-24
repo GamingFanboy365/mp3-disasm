@@ -6,10 +6,13 @@ address,name,status,note
 80106338,fall_step,solid,subtracts gravity and returns the new height
 80106354,card_set_face,solid,swaps the picture on the card
 801063F4,stick_toward,solid,stick values from one point to another
+80106554,floor_update,solid,empty; per-frame callback set by floor_init
 8010655C,floor_init,solid,invisible collision box
 80106654,floor_create,solid,one object
+80106694,background_update,solid,empty; per-frame callback set by background_init
 8010669C,background_init,solid,stage picture
 80106738,background_create,solid,one object
+80106778,unused_empty_1,solid,empty; nothing refers to it
 80106780,com_update,solid,walks to a random card nobody took
 801069A0,player_check_card,solid,ground pound within the card area takes it
 80106BC8,player_update,solid,switch on the main state
@@ -32,6 +35,8 @@ address,name,status,note
 8010E4EC,question_marks_create,solid,three objects
 8010E590,camera_init,solid,focus; angle and distance once
 8010E650,exit_scene,solid,frees the card faces and returns
+8010E6FC,scene_wait_fade,solid,waits for the fade; then exit_scene
 8010E78C,main_update,solid,eighteen state switch
 8010ED44,main_init,solid,clears the state; creates every object group
+8010EFBC,unused_empty_2,solid,empty; nothing refers to it
 8010F134,scene_init,solid,the real start code; the entry only calls it

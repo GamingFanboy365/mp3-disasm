@@ -11,6 +11,8 @@ address,name,status,note
 8010DD5C,space_bubble_delete,solid,frees the three sprite pieces
 8010DDA4,quit_menu,solid,dark screen and message 253A about ending the explanation
 8010E0EC,pause_process,solid,START opens quit_menu; then leaves the scene
+8010E258,explanation_hook_a,solid,empty; called by explanation_process
+8010E260,explanation_hook_b,solid,empty; called by explanation_process
 8010E268,next_player,solid,other player gets the turn; players face the front again
 8010E31C,camera_snap,solid,same instructions as in party_board_tutorial with other constants
 8010E37C,dice_roll_forced,solid,same instructions as in party_board_tutorial with other constants

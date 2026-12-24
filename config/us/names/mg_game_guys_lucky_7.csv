@@ -1,5 +1,6 @@
 address,name,status,note
 80105A28,scene_init,solid,
+80105AC0,scene_init_hook,solid,empty; called by scene_init
 80105AC8,camera_init,solid,
 80105C08,window_system_init,solid,
 80105C24,player_info_init,solid,pad; character; COM level and coins of the first player
@@ -18,6 +19,7 @@ address,name,status,note
 80107AC4,player_bust_sequence,solid,falls with a bounce
 80107DE4,scene_end,solid,stores coins and factor; fades out
 80107EEC,scene_exit_wait,solid,
+80107F44,scene_abort_check,solid,on an exit request goes to scene_end
 80107F6C,totals_init,solid,clears totals; turn and outcome
 80107F98,sprites_init,solid,
 80107FD8,background_init,solid,100/0 with two light patterns
@@ -36,6 +38,7 @@ address,name,status,note
 8010A0DC,lines_effect_init,solid,model 11/47
 8010A19C,lines_effect_update,solid,shown at Game Guy when somebody busts
 8010A278,burst_effect_init,solid,model 11/6
+8010A328,burst_effect_update,solid,follows the dice and restarts the motion on request
 8010A3B8,dice_init,solid,dice block 100/11
 8010A458,dice_update,solid,over the roller; random rotation; hidden after the hit
 8010A8A4,rolled_number_init,solid,six number models 100/12 to 100/17
@@ -48,6 +51,6 @@ address,name,status,note
 8010B334,confetti_init,solid,four particle models with an animated texture
 8010B498,confetti_update,solid,
 8010B528,confetti_add,solid,starts particles in random places
-8010BB88,spotlight_update,solid,same opening as the roulette
 8010B6E0,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants
+8010BB88,spotlight_update,solid,same opening as the roulette
 8010C97C,mask_init,solid,same code as mg_game_guys_roulette 80109E6C with other constants

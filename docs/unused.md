@@ -79,6 +79,18 @@ of the location. "No caller" means no call or pointer in the disassembly.
 | `story_rating` | `0x801083A4` | fills the story record with test values and opens the viewer |
 | `debug_player_viewer` | `0x80105BB4` | page for the four player records; never started |
 
+Smaller leftovers without a caller:
+
+- both board engines: setting the tab width of messages, and creating or
+  replacing the face textures of a board character
+- `engine_duel_board`: `0x800DCB04`, a second way to start the burst effect
+- `mg_popgun_pick_off`, `mg_crowd_cover`, `mg_fowl_play`: reading back a record of
+  the shared billboard code
+- `game_setup`: looking up a model's material by texture name and setting a flag
+  on it
+- 32 functions in 23 overlays that are empty and that nothing refers to, named
+  `unused_empty`
+
 Camera test code, driven by a controller and often printing its values, is left
 in these overlays: `mg_log_jam`, `mg_hide_and_sneak`, `mg_hyper_hydrants`,
 `mg_curtain_call`, `mg_stacked_deck`, `mg_slap_down`, `mg_three_door_monty`,

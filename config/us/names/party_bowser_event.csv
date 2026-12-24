@@ -2,6 +2,7 @@ address,name,status,note
 80105A8C,roulette_tick,solid,sound 104 when the hand moves
 80105AD8,roulette_update,solid,states: windows slide in; hand runs over five events; A stops it; slide out
 80106968,roulette_get_result,solid,returns the chosen event; no direct caller
+80106974,roulette_get_unused_value,inferred,reads a value that nothing sets; unused
 80106980,roulette_is_done,inferred,returns -1 without a roulette object; no direct caller
 8010699C,roulette_clear,solid,sets all handles to -1
 80106A54,roulette_hand_delete,solid,deletes the hand sprite group and its data

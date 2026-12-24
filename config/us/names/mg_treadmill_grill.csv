@@ -5,6 +5,7 @@ address,name,status,note
 801065DC,ground_init,solid,loads the plate 54/5 far below as floor
 801067A8,stage_init,solid,four belts 54/0 54/1 roller gears and three flames
 80106DA0,player_init,solid,character with motions and puff models
+80107230,unused_return_one,solid,
 80107238,player_update,solid,distance to three belt flames; burns and pushes the player up
 80107454,player_move_callback,solid,height with bounces off the belts and rising hit sounds
 80107798,player_com_input,solid,replaces the pad of COM players
@@ -17,6 +18,7 @@ address,name,status,note
 80108DE0,border_flame_init,solid,takes one flame model and a ring position
 80108FCC,border_flame_update,solid,follows its border point with a pulsing size
 80109108,border_flame_points_calc,solid,spreads points along the rectangle around the belts
+801093E0,belt_step_hook,solid,empty; called for each belt
 801093E8,belt_flame_steer,solid,random turning and drift of one flame between front and back
 8010980C,belt_flames_update,solid,carries flames over and around the belts by belt speed
 80109FA8,stage_update,solid,belt speeds sounds and carrying of players

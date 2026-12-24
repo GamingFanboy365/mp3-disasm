@@ -1,4 +1,5 @@
 address,name,status,note
+801059D0,init_new,solid,table entry beside init_from_result
 80105C60,init_from_result,solid,second entry: sets the scene history and goes back to overlay 112 (instructions)
 80105CD8,dinghies_menu,solid,process: choose a course (Course 1-3) and then a boat type; messages 4600 and 4603
 80106294,retry_menu,solid,process: message 4607 Want to play again

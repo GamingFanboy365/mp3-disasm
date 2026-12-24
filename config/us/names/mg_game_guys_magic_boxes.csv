@@ -1,5 +1,6 @@
 address,name,status,note
 80105A28,scene_init,solid,
+80105AC0,scene_init_hook,solid,empty; called by scene_init
 80105AC8,view_init,solid,fills one view record and applies it
 80105B44,window_system_init,solid,
 80105B60,objects_create,solid,spotlight; round data; mask; objects and scene update
@@ -30,8 +31,10 @@ address,name,status,note
 8010942C,toad_update,solid,motion and place; turns when asked
 80109600,box_a_update,solid,follows Toad
 80109658,bowser_update,solid,motion and place; turns when asked
+8010982C,box_b_update,solid,follows Bowser
 80109884,scene_end,solid,stores coins and the factor of the rounds; fades out
 80109984,scene_exit_wait,solid,
+801099E4,scene_abort_check,solid,on an exit request goes to scene_end
 80109A0C,camera_init,solid,
 80109AD8,view_set,solid,field of view; distance; angles and centre
 80109B10,view_apply,solid,keeps the angles in 0 to 360
@@ -44,4 +47,8 @@ address,name,status,note
 8010A388,mask_erase_circle,solid,
 8010A4CC,mask_restore,solid,puts the file data back into the sprite
 8010A6AC,choice_ask,solid,two entry question with a start entry
+8010A8C0,spotlight_init,solid,random path of the light and both masks
 8010AC18,spotlight_update,solid,
+8010BA0C,masks_init,solid,two mask sprites 101/5 with their own buffers
+8010BC00,mask_clear_square,solid,
+8010BD5C,mask_draw_circle_45,solid,mask_draw_circle_value with 45

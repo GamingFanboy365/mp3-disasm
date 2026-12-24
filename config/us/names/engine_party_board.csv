@@ -15,6 +15,7 @@ address,name,status,note
 800D75E8,arrows_create_for_spaces,solid,one arrow per entry of a space list ending in -1
 800D76A0,arrows_create_default,solid,arrows_create_for_spaces with type 0
 800D76D0,map_markers_init,solid,stores map picture id and clears 32 marker slots
+800D7714,map_markers_shutdown,inferred,empty; called by board_shutdown
 800D771C,map_marker_add,solid,adds marker with position pointer and offset
 800D7770,map_marker_remove,solid,marks slot unused
 800D7790,map_marker_add_at,solid,adds marker with copied position
@@ -66,12 +67,19 @@ address,name,status,note
 800DA190,com_eval_table,solid,walks 12 byte conditions then picks by character chance
 800DA748,set_event_hook,inferred,stores the function called by the main process
 800DA754,call_event_hook,inferred,calls the stored function
+800DA778,unused_value_set,solid,stores a value that nothing reads
 800DA790,debug_print_shadowed,solid,dbg_font_print twice with one pixel offset
 800DA810,button_sequence_process,solid,waits for a list of button words in order
 800DA8BC,button_sequence_start,solid,creates the process for a button list
 800DA91C,button_sequence_stop,solid,kills it
 800DA938,button_sequence_done,solid,index is -1
+800DA948,unused_empty_1,solid,empty; nothing refers to it
 800DA950,debug_print_counts,solid,prints KMS and KMC values
+800DAA14,unused_empty_2,solid,empty; nothing refers to it
+800DAA1C,unused_empty_3,solid,empty; nothing refers to it
+800DAA24,unused_empty_4,solid,empty; nothing refers to it
+800DAA2C,unused_empty_5,solid,empty; nothing refers to it
+800DAA34,unused_empty_6,solid,empty; nothing refers to it
 800DAA40,dice_sound_start,solid,starts the spinning loop sound 0x100
 800DAAAC,dice_block_update,solid,object callback: appear; spin and hit states
 800DAF1C,dice_number_update,solid,number sprite bounce with tens and units
@@ -210,6 +218,8 @@ address,name,status,note
 800E4A6C,item_slot_clear,solid,selected slot -1
 800E4A7C,item_slot_get,solid,selected slot
 800E4A88,item_slot_set,solid,sets it
+800E4A94,players_set_flags_28,inferred,status byte 0x17 of all four players; also a bit each in the mini-game state; unused
+800E4B18,players_set_flags_d0,inferred,status byte 0x17 of all four players; unused
 800E4B60,turn_banner_init,solid,clears ids and flags
 800E4BA0,turn_banner_shutdown,solid,frees sprites and objects
 800E4C68,last_turns_update,solid,callback of the turns left picture
@@ -294,6 +304,7 @@ address,name,status,note
 800E98E8,view_get_position,solid,current position from the viewport
 800E9940,world_to_screen,solid,projection plus scroll offset
 800E9A54,bg_set_brightness,solid,primitive colour of the tiles
+800E9A60,bg_set_draw_flag8,inferred,bit 3 of the background flags; tested by bg_draw
 800E9A94,bg_set_mirrored,solid,flag 0x10; tiles drawn at 320 - x
 800E9AC8,view_set_max_speed,solid,-1 for no limit
 800E9AD4,view_get_max_speed,solid,
@@ -301,6 +312,7 @@ address,name,status,note
 800E9AF0,view_jump_to,solid,restarts tiles and moves without smoothing
 800E9BB0,bg_init_boards,solid,bg_init with the fixed archive address
 800E9BD0,bg_load_process,solid,bg_load on view 1 then ends itself
+800E9C00,bg_set_offset_wrapper,solid,only calls bg_set_offset; unused
 800E9C28,view_set_target_pixels,solid,picture coordinates to target; not clamped
 800E9C94,floating_sprites_process,solid,moves and draws up to 64 sprites in world space
 800E9EF4,floating_sprites_init,solid,clears the 64 slots
@@ -322,6 +334,7 @@ address,name,status,note
 800EA660,space_arrow_angle_add,solid,up to 8 angles used when drawing space type 13
 800EA694,space_textures_shutdown,solid,
 800EA6B0,space_textures_switch,solid,frees and loads the other list
+800EA6E0,space_unused_table_set,inferred,writes a table that nothing reads
 800EA6F4,spaces_draw,solid,graphics callback; spaces grouped by type
 800EAE00,offset_to_pointer,solid,base plus 16 bit offset at an index
 800EAE10,spaces_load,solid,spaces and chains from a board layout file
@@ -376,6 +389,7 @@ address,name,status,note
 800EC980,message_open_args_everyone_at,inferred,
 800EC9DC,message_continue,solid,resumes a paused text and waits
 800ECA38,message_continue_everyone,inferred,
+800ECAA8,message_set_tab_width,solid,applied by message_open_args_at; unused
 800ECAB4,message_init,solid,clears both settings
 800ECAD0,space_get_position,solid,ignores the player argument
 800ECB14,player_place_on_space,solid,
@@ -438,7 +452,11 @@ address,name,status,note
 800EECF0,player_get_final_score,solid,with bonus stars
 800EEE84,wait_any_button,solid,A or B of a human; one second when all are COM
 800EEF80,random_int,solid,two random bytes scaled to a limit
+800EEFEC,actor_face_create,solid,unused
+800EF068,unused_empty_7,solid,empty; nothing refers to it
+800EF070,actor_face_load_file,solid,replaces the face textures; unused
 800EF0D8,random_player_by_rank,inferred,weighted by a table over the ranking
+800EF200,text_pass_through,solid,returns its argument
 800EF208,pause_number_create,solid,two digit sprites from file 19/138
 800EF3BC,pause_turns_create,solid,current and total turns picture
 800EF67C,pause_turns_delete,solid,frees the turns picture
@@ -476,12 +494,16 @@ address,name,status,note
 800F2304,player_set_motion,solid,also on the Bowser suit
 800F2388,player_shift_motion,solid,also on the Bowser suit
 800F244C,player_set_com_level,solid,through a table
+800F2484,player_reset_hook,solid,empty; called for each player by reset_game
 800F248C,player_scale_process,solid,keeps the scale at 1 unless flag 4
 800F24FC,player_create_actor,solid,by character; motions and model kind
+800F25B4,player_create_actor_default,inferred,player_create_actor with 0 as the last argument; unused
 800F25D8,player_create,solid,default motion list
 800F2624,player_create_no_motions,solid,no motion list
+800F2660,player_get_table_value,inferred,byte from a table by character; unused
 800F2690,player_delete_actor,solid,deletes actor and scale process
 800F26E8,players_init_motions,solid,motion file ids for all characters
+800F27C4,players_shutdown,inferred,empty; called by board_shutdown
 800F27D0,wipe_set_open,solid,scissor 16 to 304
 800F2834,wipe_set_closed,solid,scissor of zero width
 800F288C,wipe_close_process,solid,narrows the scissor
@@ -556,6 +578,7 @@ address,name,status,note
 800F69F8,hud_item_icon_set_attr,solid,
 800F6A40,hud_item_icon_clear_attr,solid,
 800F6A88,sprite_group_set_link_mode,inferred,value 2 while children use offsets; 0 for screen positions
+800F6AA4,sprite_group_clear_data,solid,clears the data pointer of one sprite
 800F6AD0,hud_panel_set_scale,solid,all sprites of the panel; x and y
 800F6BC4,hud_panel_flip_out,solid,width shrinks with a cosine; -1 for all
 800F6E4C,hud_item_icon_rest_position,solid,layout corner plus 18 pixels per slot

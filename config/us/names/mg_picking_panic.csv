@@ -6,7 +6,10 @@ address,name,status,note
 80107A48,backdrop_draw,solid,display list of the background tiles for both halves
 80109C00,frame_draw,solid,callback that draws the border and score parts
 8010B11C,model_motion_time_set,solid,writes the time field of the motion data
+8010B160,player_one_init,solid,first player with the update of the first team
+8010B194,player_two_init,solid,no update of its own
 8010B1C0,player_three_init,solid,third player with the update of the second team
+8010B1F4,player_four_init,solid,no update of its own
 8010B220,player_init,solid,loads the character with motions by index
 8010B8D0,first_team_update,solid,team_update with 0
 8010B8EC,second_team_update,solid,team_update with 1

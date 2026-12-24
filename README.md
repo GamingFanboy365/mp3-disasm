@@ -17,7 +17,7 @@ in this repository; the tools produce all of it from your ROM.
 |---|---|---|---|---|
 | **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
 | **Code disassembled** | `███████████████████░` 99.36%<br>5,223,300 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,856 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,320 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,188 / 5,259,632 bytes |
-| **Functions named** | `███████████████████░` 96.88%<br>11,383 / 11,749 | `██████████████████░░` 91.02%<br>10,697 / 11,753 | `██████████████████░░` 93.30%<br>10,873 / 11,654 | `███████████████████░` 96.78%<br>11,374 / 11,753 |
+| **Functions named** | `███████████████████░` 99.83%<br>11,729 / 11,749 | `██████████████████░░` 93.95%<br>11,042 / 11,753 | `███████████████████░` 96.25%<br>11,217 / 11,654 | `███████████████████░` 99.72%<br>11,720 / 11,753 |
 | **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
 | **MainFS files decoded** | `████████████████████` 100.00%<br>4,767 / 4,767 | `████████████████████` 100.00%<br>4,777 / 4,777 | `████████████████████` 100.00%<br>4,761 / 4,761 | `████████████████████` 100.00%<br>4,767 / 4,767 |
 <!-- progress:end -->
@@ -27,8 +27,11 @@ What each row measures is described at the top of
 
 - **Code disassembled** counts bytes emitted as labelled instructions. The rest
   is RSP microcode, which is still included as raw words.
-- **Functions named** counts functions that have a real name instead of
-  `func_XXXXXXXX`. This is the number that shows how much is *understood*.
+- **Functions named** counts functions that have a descriptive name instead of
+  `func_XXXXXXXX`. The names are ours, and those marked `inferred` rest on weaker
+  evidence. Some only say that a function is empty or unused (`unused_empty`,
+  `unused_return_zero`), so a high number does not mean that all code is
+  understood.
 - **MainFS files decoded** counts files whose format the tools read and convert.
   It covers the game's main file archive, not code, text or audio.
 

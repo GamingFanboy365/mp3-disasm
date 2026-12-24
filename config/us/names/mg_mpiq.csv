@@ -7,6 +7,7 @@ address,name,status,note
 80105DF8,player4_init,solid,player_init with index 3
 80105E14,player_init,solid,character model; motions; place on the platform
 8010651C,player_update,solid,runs the callback; result pose
+80106658,player_input_locked,inferred,player callback; returns the flag that com_press and crusher_update test
 80106664,com_plan_answer,solid,delay and answer by level and message length
 801069F8,com_press,solid,delayed A press then an answer button
 80106B5C,stage_init,solid,loads the stage models
@@ -25,6 +26,7 @@ address,name,status,note
 80107DE0,impact_effect_update,solid,hides the model after its motion
 80107E90,impact_effect_show,solid,places and restarts the model
 80107F28,head_effect_create,solid,star ring model above a player
+80107FC4,head_effect_update,solid,empty; per-frame callback set by head_effect_create
 80107FCC,head_effect_show,solid,places it above a player and counts users
 8010811C,head_effect_hide,solid,hides it when the use count is zero
 80108178,score_marks_create,solid,mark sprites per player

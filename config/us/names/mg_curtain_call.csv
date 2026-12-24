@@ -4,6 +4,7 @@ address,name,status,note
 801062EC,message_process,solid,shows the question text until the state changes
 80106408,message_create,solid,window system and its process
 8010644C,message_destroy,solid,closes the windows and kills the process
+80106494,pause_enable,solid,clears pause_disabled
 801064A0,stage_lights_update,inferred,shows model 67/3 only in state 3
 80106500,stage_init,solid,backdrop sprite and curtain models
 801066C4,player_set_face,solid,swaps the face texture animation
@@ -35,4 +36,6 @@ address,name,status,note
 8010A8E8,exit_wait,solid,waits for the exit request then fades
 8010A948,main_update,solid,eight state switch from banner to exit
 8010AD68,main_init,solid,creates every object group
+8010AE00,unused_empty,solid,empty; nothing refers to it
+8010AE08,views_init,solid,cameras with scissor viewport and perspective from a table
 8010AF78,scene_init,solid,the real start code; the entry only calls it

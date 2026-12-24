@@ -2,6 +2,7 @@ address,name,status,note
 801059D0,scene_init,solid,objects camera scissor lights and windows
 80105BC0,start,solid,event entry: scene_init then scene_start
 80105BF0,slots_clear,solid,clears the sprite model and window slots
+80105CB0,sprite_data_get,solid,unused
 80105CC4,sprite_get,solid,returns the sprite object of a slot
 80105EC0,sprite_unload,solid,sprite_delete then sprite_data_free
 80105EEC,sprites_unload_all,solid,sprite_unload on all 64 slots

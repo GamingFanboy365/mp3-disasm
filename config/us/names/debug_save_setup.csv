@@ -4,4 +4,5 @@ address,name,status,note
 8010612C,menu_select,solid,jump table on the chosen line: sets unlock flags or returns 1 for EXIT
 80106254,camera_update,solid,moves the camera with the pad and prints CROT INT CZOOM
 80106850,camera_reset,solid,restores the default angles zoom and centre
+801068D4,wait_exit,solid,
 80106930,goto_logos,solid,after the fade requests scene 88

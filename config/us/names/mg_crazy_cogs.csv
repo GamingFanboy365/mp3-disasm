@@ -4,7 +4,9 @@ address,name,status,note
 80105E4C,vector_to_angle,solid,quadrant tests that turn x and z into an angle
 8010611C,angle_ease_to_zero,solid,returns 6 degrees toward 0 when outside 5
 801061CC,debug_print_character,solid,prints a character label and ch=%d; nothing calls it
+80106268,floor_update,solid,empty; per-frame callback set by floor_init
 80106270,floor_init,solid,background sprite 38/0 and a round collision area of radius 360
+801063DC,floor_create,solid,
 80106418,plank_update,solid,raises or lowers a floor board for 20 frames after a hit
 801064AC,plank_init,solid,loads one of four floor board models
 8010654C,planks_create,solid,creates four floor boards
@@ -15,6 +17,7 @@ address,name,status,note
 8010683C,cog_right_init,solid,loads models 38/3 and 38/6 at the right
 80106910,cog_right_create,solid,creates the second cog
 8010694C,cog_left_update,solid,turns the third cog
+801069DC,cog_left_init,solid,loads models 38/4 and 38/7
 80106AB0,cog_left_create,solid,creates the third cog
 80106AEC,com_set_direction,solid,stores the lever direction and a random reaction delay
 80106B24,lever_com_push_target,solid,turns the cog so that the chosen player meets the next chomp
@@ -24,6 +27,7 @@ address,name,status,note
 8010728C,lever_player_update,solid,solo player: stick x beyond 30 or COM drives the lever
 801074A0,lever_player_init,solid,loads the solo character and lever model 38/1
 80107778,lever_player_create,solid,creates the player of group 0
+8010787C,intro_runner_wait,solid,empty; first per-frame callback set by intro_runner_init
 80107884,intro_runner_init,solid,character copy placed 90 units from the centre for the opening
 80107AB8,intro_runners_create,solid,three copies with random order at 120 degree steps
 80107CA8,rotate_point,solid,rotates an x z pair around the centre
@@ -34,6 +38,7 @@ address,name,status,note
 801087B8,runner_update,solid,cog rotation carries the player; input and knock state
 80108B0C,runner_init,solid,loads character and motions
 80108EE8,runners_create,solid,creates the players of group 1
+80109084,smoke_update,solid,empty; per-frame callback set by smoke_init
 8010908C,smoke_init,solid,loads smoke model 38/8 out of view
 801091F4,smokes_create,solid,creates five smoke objects
 80109298,smoke_spawn,solid,moves the next smoke object to a hit with sound
@@ -49,12 +54,16 @@ address,name,status,note
 8010A67C,chomp_launcher_update,solid,starts chomps at random intervals
 8010AA10,chomp_launcher_init,solid,clears the launch list
 8010AAA4,chomp_launcher_create,solid,creates the launcher object
+8010AAE0,giant_chomp_update_done,solid,empty state after giant_chomp_update
+8010AAE8,giant_chomp_rise_done,solid,empty state after giant_chomp_rise
 8010AAF0,giant_chomp_rise,solid,lifts chomp to 1500 then puts it above the cog
 8010ABE0,giant_chomp_update,inferred,opening chomp that crosses the view then lands with a floor hit
 8010AE08,giant_chomp_init,inferred,borrows chomp slot 4 and places it for the opening
 8010AF58,giant_chomp_create,inferred,creates that object
 8010AF94,camera_place,solid,fills eye target and zoom arrays
+8010B09C,scene_wait_end,solid,waits for an exit request; fades out; then the next exit state
 8010B0F4,scene_main,solid,jump table: opening then banner timer finish and winner
 8010B46C,scene_start,solid,resets variables and creates every object
+8010B568,unused_empty,solid,empty; nothing refers to it
 8010B570,cameras_init,solid,one camera with scissor viewport and perspective
 8010B6E0,scene_setup,solid,heaps lights cameras and first objects

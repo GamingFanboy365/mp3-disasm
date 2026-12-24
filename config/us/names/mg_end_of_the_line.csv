@@ -21,12 +21,15 @@ address,name,status,note
 8010AA1C,curtain_out_update,solid,
 8010AA7C,curtain_out_end,solid,hides the sprite and deletes the object
 8010AAC8,curtain_in_start,solid,same for the second cover sprite; used in the tunnel
+8010ABD4,curtain_in_update,solid,
+8010AC34,curtain_in_end,solid,hides the sprite and deletes the object
 8010AC80,com_choose_side,solid,random numbers against the COM level decide left or right
 8010AF28,opening_fade_update,solid,fade in; then starts the engine sounds and state 1
 8010B064,finish_update,solid,waits for the winner then starts celebration and state 4
 8010B190,camera_player_follow,solid,1000 in front of the character
 8010B234,camera_intro,solid,200 above the train; 700 up and 600 behind
 8010B300,camera_intro_to_drive,solid,slides the camera behind the train and starts drive_update
+8010B420,camera_tunnel_exit,inferred,set by tunnel_update when the drive goes on; raised focus behind the train
 8010B4EC,camera_tunnel,solid,at track level just ahead of the train
 8010B588,camera_wrong_way,solid,fixed eye point while the train flies off
 8010B640,split_screen_merge,solid,the winner's half grows to the full screen

@@ -15,6 +15,7 @@ address,name,status,note
 801061CC,end_flag_set,solid,stores the flag that ends the scene
 801061D8,end_flag_get,solid,returns that flag
 801061F0,slots_clear,solid,clears the sprite model and window slots
+801062B0,sprite_data_get,solid,unused
 801062C4,sprite_get,solid,returns the sprite object of a slot
 801064C0,sprite_unload,solid,sprite_delete then sprite_data_free
 801064EC,sprites_unload_all,solid,sprite_unload on all 64 slots
@@ -27,6 +28,7 @@ address,name,status,note
 80106C54,model_slot_get_scale,solid,reads the stored scale
 80107048,background_sprite_create,solid,loads one picture and shows it at the screen centre
 801070AC,background_sprite_delete,solid,deletes that sprite and its data
+80107E10,window_get_id,solid,unused
 801080A8,opening_init,solid,clears slots camera effects and the board background data
 80108118,narration_window_open,solid,opens a style 4 window at 160 194
 80108148,opening_story_process,solid,whole opening story: star birth to Millennium Star and Bowser scene; messages 4D00h to 4D26h
@@ -89,6 +91,7 @@ address,name,status,note
 8011487C,fade_out_start,solid,creates the callback model with fade_out_update
 80114924,fade_in_from_white,solid,fade_in_start with colour white
 80114964,fade_out_to_white,solid,fade_out_start with colour white
+801149A4,chara_face_delete,solid,both texture animations of one face; unused
 80114A10,message_delay,solid,only calls prc_sleep; used after each narration text in demo mode
 80114A2C,no_controller_sprite_create,solid,loads picture 16/5 when no pad was found at boot
 80114AA8,no_controller_sprite_show,solid,shows that sprite when no pad was found at boot

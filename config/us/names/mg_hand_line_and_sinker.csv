@@ -25,6 +25,7 @@ address,name,status,note
 8010A5F0,splash_models_load,solid,loads six copies of models 34/4 and 34/5
 8010A6D0,splash_create,solid,takes a free slot and starts splash model 34/4 or 34/5
 8010A904,splash_small_update,solid,follows its parent and deletes itself at the end of the motion
+8010A9F8,splash_large_update,solid,table entry beside splash_small_update; frees its slot at the end
 8010AAEC,line_solve_curve,solid,Newton iteration with a numeric slope
 8010ABD4,line_length_error,solid,parabola arc length minus the wanted length
 8010AD7C,line_build,solid,points of the hanging fishing line between rod and lure
@@ -33,6 +34,7 @@ address,name,status,note
 8010B5B0,camera_init,solid,one camera with the default callback
 8010B5EC,camera_move_start,solid,stores start and end views and creates the mover
 8010B750,camera_move_update,solid,interpolates eye target and zoom
+8010BA50,camera_move_set_progress,solid,share of the way between both views; unused
 8010BA64,scene_exit,solid,returns one scene
 8010BA80,line_create,solid,custom model with vertex and display list buffers and a colour
 8010BB58,line_draw,solid,writes line vertices; error string Line Count err

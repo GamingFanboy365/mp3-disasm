@@ -8,6 +8,8 @@ address,name,status,note
 80106724,hills_update,solid,hills sink at a fraction of the rocket speed
 8010682C,hills_init,solid,loads model 46/3
 80106894,hills_create,solid,creates the hills object
+801068C8,clouds_update,solid,moves with the height of the flight
+801069D0,clouds_init,solid,loads model 46/4
 80106A38,clouds_create,solid,creates the cloud object
 80106A6C,sky_update,solid,recolours the backdrop by height and scrolls it
 80107338,sky_init,solid,loads backdrops 46/1 and 46/2
@@ -96,11 +98,13 @@ address,name,status,note
 8010F688,smiling_cloud_init,solid,loads model 35/5 at a random side
 8010F8A4,smiling_clouds_create,solid,creates six
 8010F900,camera_init,solid,sets angles from eye and target once
+8010FA20,scene_leave_done,solid,empty state after scene_leave_delay
 8010FA28,scene_leave_delay,solid,counts down then ends the last state
 8010FA64,scene_wait_winner_banner,solid,waits for the banner then sets 20 frames
 8010FAA8,record_is_beaten,solid,compares the higher flight with the saved record
 8010FB70,winner_banner_show,solid,two names and music by record or not
 8010FC64,scene_winner,solid,draw banner or winner banner
+8010FCF8,scene_winner_delay,solid,counts down; then scene_winner; unused
 8010FD34,scene_wait_record_banner,solid,waits for the banner then goes on
 8010FD94,scene_record,solid,record banner if the record is beaten
 8010FE2C,scene_wait_finish_banner,solid,waits for the banner
@@ -117,6 +121,7 @@ address,name,status,note
 8011038C,scene_timer_start,solid,start banner and 301 frames
 801103D8,scene_wait_start_banner,solid,starts music at frame 33
 80110458,scene_ready,solid,first banner
+801104F4,scene_wait_end,solid,waits for an exit request; fades out; then the next exit state
 8011054C,scene_state_advance,solid,adds the pending step to the state
 80110574,scene_main,solid,advances the state and fades at the last one
 801105D8,players_reset,solid,clears four player records
@@ -132,7 +137,9 @@ address,name,status,note
 80110888,shy_guys_reset,solid,clears four records
 801108D8,bullet_bills_reset,solid,clears four records
 8011091C,stars_reset,solid,clears six records
+8011096C,smiling_clouds_reset,solid,clears six records
 801109BC,scene_state_reset,solid,zeroes the state and calls every reset
 80110A78,objects_create,solid,calls every create function
 80110B34,scene_start,solid,objects then fade in and the state object
+80110BB0,unused_empty,solid,empty; nothing refers to it
 80110D28,scene_setup,solid,heaps cameras lights and first objects

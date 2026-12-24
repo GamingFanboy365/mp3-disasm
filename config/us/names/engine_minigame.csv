@@ -92,6 +92,7 @@ address,name,status,note
 800E1830,outcome_set_code_1,solid,sets code 1; no caller
 800E1840,outcome_latch,solid,copies the pending code to the one the mini-games read
 800E1854,floor_find_index,inferred,loops over floors comparing an id; compares a pointer byte so it looks broken
+800E18B4,unused_clear_local,inferred,zeroes one byte on its own stack; no effect
 800E18D8,player_physics_defaults,solid,resets all shared movement constants
 800E19E4,player_use_face_textures,solid,flag that makes player_init load face textures
 800E19F0,shadow_set_flat,solid,flag that changes shadow load attributes and lifts shadows by 2

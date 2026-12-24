@@ -4,6 +4,7 @@ address,name,status,note
 80105E4C,stage_init,solid,spawns the 9 blocks and 7 decorations
 80106268,block_drop_update,solid,every 60 frames picks a random remaining block to drop
 80106434,ground_height,solid,highest block under the player or -100000
+8010675C,stage_update,solid,empty; per-frame callback set by stage_init
 80106764,block_shake,solid,alternates height for 40 frames then falls
 80106854,block_fall,solid,accelerates down and hides at -1500
 801068F4,decor_pulse,solid,scale follows a sine of the object's angle

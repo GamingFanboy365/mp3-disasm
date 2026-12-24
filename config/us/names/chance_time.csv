@@ -80,6 +80,8 @@ address,name,status,note
 8010DAA4,machine_has_landed,solid,flag set in machine_wait_toads
 8010DAB0,reels_hide,solid,hides the three reels
 8010DB1C,reel_uncover,solid,hides the ? cover and shows the reel
+8010DB78,unused_flags_set_a,inferred,flags that nothing reads; unused
+8010DB98,unused_flags_set_b,inferred,flags that nothing reads; unused
 8010DBB0,talk_main,solid,process: message window; 20 coins; 10 stars for the exchange
 8010DF68,talk_destructor,solid,empty; registered as destructor
 8010DF70,talk_idle,solid,empty state

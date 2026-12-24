@@ -37,6 +37,7 @@ address,name,status,note
 8010CF4C,board_fall_process,solid,offset grows until 300
 8010CFF8,shard_update,solid,thrown piece with gravity
 8010D290,shards_spawn,solid,four shards from one cell
+8010D46C,cloud_destructor,solid,frees the memory of the cloud process
 8010D490,cloud_process,inferred,cloud sprites that appear at random times
 8010D8E8,board_shake_process,solid,sine offset for 1080 degrees
 8010D9AC,pause_visibility_process,solid,hides next piece sprites when paused
@@ -52,5 +53,6 @@ address,name,status,note
 8010F810,sprite_batch_draw,solid,builds the display list for all copies
 8010FEDC,batch_sprite_create,solid,takes a free entry; returns its handle
 8010FF78,batch_sprite_set_position,solid,by handle
+8010FFBC,batch_sprite_set_scale,solid,
 80110000,batch_sprite_free,solid,by handle
 8011006C,batch_set_offset,solid,vertical offset per player

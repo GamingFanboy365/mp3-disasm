@@ -14,7 +14,9 @@ address,name,status,note
 80106EAC,fountain_request,solid,next player update starts the particle fountain
 80106EC0,fountain_begin,solid,calls fountain_create once and returns to the normal update
 80106EEC,fountain_create,solid,four particle models with e268p01 texture and their control object
+8010705C,fountain_update,solid,four sources in turn every eighth frame
 801070EC,fountain_emit,solid,starts one free particle with random speed
+801072A8,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants
 801073F4,player_face_happy,inferred,switches the face texture for the win pose
 80107448,player_face_hurt,inferred,switches the face texture when the hammer hits
 801074A0,coin_rain_main,solid,process: 40 coin effects (33/38) and 40 sparkles (0/12)
@@ -44,4 +46,3 @@ address,name,status,note
 80109478,sum_is_counted,solid,flag set after the counting
 80109484,sum_open,solid,vertical scale grows with a sine
 80109710,sum_close,solid,vertical scale to zero then hidden
-801072A8,burst_update,solid,same code as mg_chip_shot_challenge 801073D4 with other constants

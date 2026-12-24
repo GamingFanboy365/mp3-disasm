@@ -98,28 +98,67 @@ def text_at(data, offset):
 
 
 def spread(rom, segs, names):
-    """{segment: {address: (name, status)}} including identical copies."""
-    known = {}
+    """{segment: {address: (name, status)}} including identical copies.
+
+    body() hides addresses inside overlays, so "start process A" and "start
+    process B" look the same. A copy is therefore only kept while the overlay
+    functions both sides refer to have the same names. Where a body has several
+    names, the most common one that fits is used.
+    """
+    known, refs = defaultdict(list), {}
+    starts = {seg: {f.vram for f in funcs} for seg, funcs in segs.items()}
+
+    def targets(seg, f):
+        if (seg, f.vram) not in refs:
+            refs[seg, f.vram] = [(i, p) for i, k, p in references(func_words(rom.data, f))
+                                 if p in starts[seg] and p != f.vram]
+        return refs[seg, f.vram]
+
+    def agrees(seg, f, src_seg, src):
+        mine, theirs = dict(targets(seg, f)), dict(targets(src_seg, src))
+        for i in mine.keys() & theirs.keys():
+            x, y = out[seg].get(mine[i]), out[src_seg].get(theirs[i])
+            if x and y and x[0] != y[0]:
+                return False
+        return True
+
     for seg, rows in names.items():
         for f in segs[seg]:
             if f.vram in rows and f.size // 4 >= MIN_WORDS:
-                known.setdefault(body(rom, f), rows[f.vram])
-    out = {seg: dict(rows) for seg, rows in names.items()}
-    copies = 0
-    for seg, funcs in segs.items():
-        if seg == "main":
-            continue
-        rows = out.setdefault(seg, {})
-        used = {n for n, _ in rows.values()} | {"entry"}
-        for i, f in enumerate(funcs):
-            if f.vram in rows or (i == 0 and seg not in PREFIX) or f.size // 4 < MIN_WORDS:
+                known[body(rom, f)].append((rows[f.vram], seg, f))
+    for group in known.values():
+        n = Counter(row[0] for row, _, _ in group)
+        group.sort(key=lambda g: -n[g[0][0]])
+    out = {seg: dict(names.get(seg, {})) for seg in segs if seg != "main"}
+    todo = []
+    for seg in out:
+        for i, f in enumerate(segs[seg]):
+            if f.vram in out[seg] or (i == 0 and seg not in PREFIX) or f.size // 4 < MIN_WORDS:
                 continue
-            hit = known.get(body(rom, f))
-            if hit and hit[0] not in used:
-                rows[f.vram] = hit
-                used.add(hit[0])
-                copies += 1
-    return out, copies
+            group = known.get(body(rom, f))
+            if group:
+                todo.append((seg, f, group))
+    copied, refused = {}, set()
+    while True:
+        changed = False
+        for seg, f, group in todo:
+            if (seg, f.vram) in copied:
+                row, src_seg, src = copied[seg, f.vram]
+                if agrees(seg, f, src_seg, src):
+                    continue
+                refused.add((seg, f.vram, src_seg, src.vram))
+                del copied[seg, f.vram], out[seg][f.vram]
+                changed = True
+            used = {n for n, _ in out[seg].values()} | {"entry"}
+            for row, src_seg, src in group:
+                if (row[0] not in used and (seg, f.vram, src_seg, src.vram) not in refused
+                        and agrees(seg, f, src_seg, src)):
+                    copied[seg, f.vram] = row, src_seg, src
+                    out[seg][f.vram] = row
+                    changed = True
+                    break
+        if not changed:
+            return out, len(copied)
 
 
 def port(src, dst, sa, sb, rows):

@@ -8,6 +8,7 @@ address,name,status,note
 80106548,motion_set,solid,sets a motion and its loop attribute
 801065B0,motion_shift,solid,blends to another motion
 8010661C,turn_toward,solid,turns the object by 10 degrees a frame toward an angle
+80106730,stage_update,solid,empty; per-frame callback set by stage_init
 80106738,stage_init,solid,background sprites 39/0 and 39/1 with curtain and gate models
 80106960,stage_create,solid,creates the stage object
 8010699C,seeker_motion_set,solid,changes motion only when it differs
@@ -16,6 +17,7 @@ address,name,status,note
 80107638,seeker_init,solid,loads the solo character and motions
 801078E4,seeker_create,solid,creates the player of group 0
 801079E8,hider_update_visibility,solid,hides the model while it passes behind a hideout
+80107B30,runner_voice_tick,solid,same code as mg_crazy_cogs 80107D58 with other constants
 80107BD8,hider_motion_set,solid,changes motion only when it differs
 80107CF4,hider_random_other_spot,solid,random standing hideout other than the last one
 80107D98,path_spot0_to_spot1,solid,route table row 0 column 1; ends at x -250 z -1600
@@ -49,6 +51,7 @@ address,name,status,note
 8010AC78,arrows_fade_in,solid,adds 26 to the alpha up to 255
 8010ACB8,arrows_hide,solid,sets the alpha to 0
 8010ACC4,arrows_draw,solid,callback that draws one arrow sprite for each remaining hideout
+8010AF98,arrows_update,solid,empty; per-frame callback set by arrows_init
 8010AFA0,arrows_init,solid,loads sprites 39/8 to 39/11
 8010B0D0,arrows_create,solid,creates the arrow object
 8010B118,switches_shuffle,solid,random order of the switches for the hideouts left
@@ -57,7 +60,8 @@ address,name,status,note
 8010B55C,switches_create,solid,creates four switch boxes
 8010B600,round_update,solid,jump table: choose then curtain then pound then reveal then return
 8010BBBC,camera_place,solid,fills eye target and zoom arrays once
+8010BCE8,scene_wait_end,solid,waits for an exit request; fades out; then the next exit state
 8010BD40,scene_main,solid,jump table: start banner and rounds and winner
 8010BFE8,scene_start,solid,resets variables and creates every object
+8010C0A4,unused_empty,solid,empty; nothing refers to it
 8010C220,scene_setup,solid,heaps lights cameras and first objects
-80107B30,runner_voice_tick,solid,same code as mg_crazy_cogs 80107D58 with other constants

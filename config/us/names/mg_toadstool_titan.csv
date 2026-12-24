@@ -1,4 +1,5 @@
 address,name,status,note
+80105E48,unused_empty,solid,empty; nothing refers to it
 80105E50,game_state_init,solid,clears state and sorts players by slot
 801060AC,scene_main,solid,jump table by scene state from start to result
 80106984,music_volume_store,solid,keeps the current music volume in state and record

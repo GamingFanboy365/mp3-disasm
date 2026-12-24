@@ -2,6 +2,7 @@ address,name,status,note
 80105A28,lights_init,solid,
 80105A78,camera_init,solid,
 80105BD8,message_window_init,solid,one window created closed
+80105C40,scene_init,solid,
 80105CD0,objects_create,solid,spotlight opening; player data; seven objects and scene update
 80105E10,player_info_init,solid,pad; character; COM level and coins stake of the first player
 80105F70,result_init,solid,random stop place out of 21; COM choice; win flag; spin speed for the place
@@ -24,6 +25,7 @@ address,name,status,note
 801085A4,hud_update,solid,blinking lights and three digit coin number
 801088B0,scene_end,solid,stores coins and the factor of the bet; fades out
 80108998,scene_exit_wait,solid,
+801089EC,scene_abort_check,solid,on an exit request goes to scene_end
 80108A14,sprite_slot_load,solid,file to sprite with attribute
 80108A6C,sprite_slot_set,solid,priority; place; size and scale
 80108A9C,sprite_slot_show,solid,applies the values; show or hide

@@ -31,6 +31,7 @@ address,name,status,note
 801091F8,intro_update,solid,fade in; bridge fall; camera flight
 80109390,result_update,solid,winner walks to a point; camera moves; motions
 80109988,player_probe_floor,solid,nine floor tests around the player
+80109D4C,floor_face_test,solid,callback of player_probe_floor
 80109D6C,point_in_polygon,solid,same side test over all edges
 80109F84,player_push_inside,solid,moves away from sides without floor
 8010A0F4,player_is_near_block,solid,distance under 80
@@ -51,3 +52,6 @@ address,name,status,note
 8010BFD0,effect_spawn,solid,takes a free splash model
 8010C178,effect_update,solid,hides the model after its frames
 8010C1D8,cameras_update,solid,eye from focus distance and angles of four cameras
+8010C46C,map_matrix_build,solid,camera; position; rotation and scale of the model
+8010C738,map_draw_view_triangle,solid,draws the map cells inside the view triangle; own version of the main segment function
+8010CDE4,map_draw_cell_faces,inferred,adds the faces of one cell to the display list of one layer

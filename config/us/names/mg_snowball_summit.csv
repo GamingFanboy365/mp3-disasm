@@ -4,10 +4,13 @@ address,name,status,note
 801061DC,sky_init,solid,night sky sprite
 801062AC,sky_create,solid,one object
 801062E0,background_draw,solid,display list with the two halves of the ice picture
+80106758,background_update,solid,empty; per-frame callback set by background_init
 80106760,background_init,solid,loads the two pictures; callback model
 801067FC,background_create,solid,one object
+80106834,summit_update,solid,empty; per-frame callback set by summit_init
 8010683C,summit_init,solid,hill model for the second camera
 801068B0,summit_create,solid,one object
+801068E4,horizon_update,solid,empty; per-frame callback set by horizon_init
 801068EC,horizon_init,inferred,looped model on the first camera
 80106968,horizon_create,inferred,one object
 8010699C,shooting_star_update,solid,random wait; place; flight
@@ -53,12 +56,15 @@ address,name,status,note
 8010BEE8,gather_puff_update,solid,shown while a player forms a ball
 8010C000,gather_puff_init,solid,snow dust model
 8010C10C,gather_puffs_create,solid,four objects
+8010C168,push_trail_update,solid,empty; per-frame callback set by push_trail_init
 8010C170,push_trail_init,solid,snow trail model
 8010C288,push_trails_create,solid,four objects
+8010C2E4,scene_leave_done,solid,empty state after scene_leave_delay
 8010C36C,find_winner,solid,index of the only player left or minus 1
 8010C3E4,winner_award,solid,ten coins; win banner and music
 8010C46C,result_banner_update,solid,win or draw after a delay
 8010C4F4,result_wait_settled,solid,waits until nobody is falling or moving
+8010C5C0,result_wait_banner,solid,waits for the banner; then result_wait_settled
 8010C600,finish_banner_show,solid,banner 14; music fades
 8010C648,check_remaining,solid,1 for one player left; minus 1 for none
 8010C6A8,timer_update,solid,sixty second countdown; early end
@@ -92,4 +98,6 @@ address,name,status,note
 8010F134,state_clear,solid,zeroes the state and calls all clears
 8010F1B8,objects_create,solid,calls every create function
 8010F234,main_init,solid,objects; fade in; camera and banner tasks
+8010F2B0,unused_empty,solid,empty; nothing refers to it
+8010F2B8,views_init,solid,cameras with scissor viewport and perspective from a table
 8010F42C,scene_init,solid,the real start code; the entry only calls it

@@ -1,4 +1,6 @@
 address,name,status,note
+80105A28,scene_init,solid,
+80105AB8,camera_init,solid,same code as mg_game_guys_roulette 80105A78 with other constants
 80105C18,window_system_init,solid,
 80105C34,player_info_init,solid,
 80105DCC,objects_create,solid,
@@ -14,6 +16,7 @@ address,name,status,note
 80106EE4,eating_sequence,solid,each 30 frames one chomp by chance eats one or two parts of its cake
 801071F8,result_motion_set,solid,win and lose motions; compares choice and winner
 801072B4,scene_end,solid,stores coins and factor; fades out
+801073F0,scene_abort_check,solid,on an exit request goes to scene_end
 80107418,sprites_init,solid,
 80107478,background_init,solid,102/0 with two light patterns
 80107514,odds_board_init,solid,
@@ -42,10 +45,11 @@ address,name,status,note
 8010AA94,burst_update,solid,
 8010AAD8,crumbs_create,solid,one object per cake
 8010AB3C,crumbs_a_init,solid,model 102/14
+8010ABD8,crumbs_b_init,solid,model 102/14
 8010AC74,crumbs_a_update,solid,restarts the motion with random scale
+8010AD04,crumbs_b_update,solid,restarts the motion with random scale
 8010AD94,sprite_create,solid,file to sprite with attribute; priority and position
 8010B004,rules_ask,solid,two entry question
 8010B1F4,world_to_screen,solid,
 8010B5A8,spotlight_update,solid,
-80105AB8,camera_init,solid,same code as mg_game_guys_roulette 80105A78 with other constants
 8010C39C,mask_init,solid,same code as mg_game_guys_roulette 80109E6C with other constants

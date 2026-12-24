@@ -9,6 +9,8 @@ address,name,status,note
 80105FB8,stamp_card_show,solid,starts the card process with the stamp number
 80105FF4,stamp_card_process,solid,draws the card and its stamps with flash and sound
 80106894,stamp_card_done,solid,returns the flag set at the end of the card process
+801068A0,stamp_card_destructor,solid,empty; registered as destructor
+801068A8,unused_empty,solid,empty; nothing refers to it
 801068B0,model_set_texture_animation,solid,shows a static picture or restarts a texture animation of a model
 80106984,message_window_create,solid,one text window at the bottom
 801069EC,message_open,solid,opens the text window
@@ -36,27 +38,35 @@ address,name,status,note
 8010809C,wit_scene_init,solid,entry of the sub-scene table; starts one process per character
 801081D8,wit_obj_idle,solid,empty step used as the resting routine
 801081E0,wit_player_process,solid,loads the story character and runs its step
+801085F0,wit_player_destructor,solid,empty; registered as destructor
 801085F8,wit_player_get_stamp,solid,celebrates; shows the stamp card; then leaves
 80109014,wit_player_gesture,inferred,plays one motion and returns to standing
 801090D8,wit_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
 8010910C,wit_player_turn_aside,inferred,turns to a second fixed angle; no caller
 80109140,wit_tumble_process,solid,loads model A0075h and runs its step
+80109470,wit_tumble_destructor,solid,empty; registered as destructor
 80109478,wit_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
 8010980C,wit_tumble_leave,solid,turns; moves off and hides
 80109888,wit_tumble_hop,solid,12 frame hop with a sine and a new face
 801099F8,wit_rival_process,solid,loads the usual rival or Luigi
+80109C20,wit_rival_destructor,solid,empty; registered as destructor
 80109C28,wit_rival_lament_and_leave,inferred,speaks; then runs off
 80109DC0,wit_bowser_process,solid,loads model A002Fh and runs its step
+80109FD0,wit_bowser_destructor,solid,empty; registered as destructor
 80109FD8,wit_bowser_speech,solid,arrives; speaks with the helpers; ends the scene
 8010A424,wit_koopa_a_process,solid,loads model A00EEh and runs its step
+8010A608,wit_koopa_a_destructor,solid,empty; registered as destructor
 8010A610,wit_koopa_a_speech,solid,enters; jumps; speaks and leaves with Bowser
 8010AA98,wit_koopa_b_process,solid,clones the model of the first helper
 8010AC40,wit_koopa_b_speech,solid,second helper; same routine with its own line
+8010B108,wit_koopa_b_destructor,solid,empty; registered as destructor
 8010B110,wit_star_process,solid,loads the Millennium Star model A0122h
+8010B300,wit_star_destructor,solid,empty; registered as destructor
 8010B308,wit_star_leave,solid,turns; moves off and hides
 8010B384,wit_star_turn,inferred,turns to a fixed angle
 8010B3B8,wit_star_float_process,solid,adds a sine to its height each frame
 8010B4E4,wit_stamp_process,solid,loads the stamp object and a particle emitter
+8010B69C,wit_stamp_destructor,solid,empty; registered as destructor
 8010B6A4,wit_stamp_fly_to_player,solid,two spline flights with a particle trail
 8010B9C0,model_face_model,solid,turns one model towards another with atan2
 8010BB08,loop_sound_start,solid,starts a repeating sound in a numbered slot
@@ -68,27 +78,35 @@ address,name,status,note
 8010C99C,kindness_scene_init,solid,entry of the sub-scene table; starts one process per character
 8010CAD8,kindness_obj_idle,solid,empty step used as the resting routine
 8010CAE0,kindness_player_process,solid,loads the story character and runs its step
+8010CEF0,kindness_player_destructor,solid,empty; registered as destructor
 8010CEF8,kindness_player_get_stamp,solid,celebrates; shows the stamp card; then leaves
 8010D90C,kindness_player_gesture,inferred,plays one motion and returns to standing
 8010D9D0,kindness_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
 8010DA04,kindness_player_turn_aside,inferred,turns to a second fixed angle; no caller
 8010DA38,kindness_tumble_process,solid,loads model A0075h and runs its step
+8010DD68,kindness_tumble_destructor,solid,empty; registered as destructor
 8010DD70,kindness_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
 8010E0B0,kindness_tumble_leave,solid,turns; moves off and hides
 8010E12C,kindness_tumble_hop,solid,12 frame hop with a sine and a new face
 8010E29C,kindness_rival_process,solid,loads the usual rival or Luigi
+8010E4C4,kindness_rival_destructor,solid,empty; registered as destructor
 8010E4CC,kindness_rival_lament_and_leave,inferred,speaks; then runs off
 8010E5FC,kindness_bowser_process,solid,loads model A002Fh and runs its step
+8010E80C,kindness_bowser_destructor,solid,empty; registered as destructor
 8010E814,kindness_bowser_speech,solid,arrives; speaks with the helpers; ends the scene
 8010EC30,kindness_koopa_a_process,solid,loads model A00EEh and runs its step
+8010EE14,kindness_koopa_a_destructor,solid,empty; registered as destructor
 8010EE1C,kindness_koopa_a_speech,solid,enters; jumps; speaks and leaves with Bowser
 8010F244,kindness_koopa_b_process,solid,clones the model of the first helper
 8010F3EC,kindness_koopa_b_speech,solid,second helper; same routine with its own line
+8010F848,kindness_koopa_b_destructor,solid,empty; registered as destructor
 8010F850,kindness_star_process,solid,loads the Millennium Star model A0122h
+8010FA40,kindness_star_destructor,solid,empty; registered as destructor
 8010FA48,kindness_star_leave,solid,turns; moves off and hides
 8010FAC4,kindness_star_turn,inferred,turns to a fixed angle
 8010FAF8,kindness_star_float_process,solid,adds a sine to its height each frame
 8010FC24,kindness_stamp_process,solid,loads the stamp object and a particle emitter
+8010FDDC,kindness_stamp_destructor,solid,empty; registered as destructor
 8010FDE4,kindness_stamp_fly_to_player,solid,two spline flights with a particle trail
 80110100,kindness_model_face_model,solid,turns one model towards another with atan2
 80110248,kindness_loop_sound_start,solid,starts a repeating sound in a numbered slot
@@ -100,27 +118,35 @@ address,name,status,note
 801110DC,strength_scene_init,solid,entry of the sub-scene table; starts one process per character
 80111218,strength_obj_idle,solid,empty step used as the resting routine
 80111220,strength_player_process,solid,loads the story character and runs its step
+8011162C,strength_player_destructor,solid,empty; registered as destructor
 80111634,strength_player_get_stamp,solid,celebrates; shows the stamp card; then leaves
 801121E4,strength_player_gesture,inferred,plays one motion and returns to standing
 801122A8,strength_player_turn_to_tumble,inferred,turns to a fixed angle while Tumble speaks
 801122DC,strength_player_turn_aside,inferred,turns to a second fixed angle; no caller
 80112310,strength_tumble_process,solid,loads model A0075h and runs its step
+8011263C,strength_tumble_destructor,solid,empty; registered as destructor
 80112644,strength_tumble_award_speech,solid,says who gets the stamp; sends the stamp to the player
 80112984,strength_tumble_leave,solid,turns; moves off and hides
 80112A68,strength_tumble_hop,solid,12 frame hop with a sine and a new face
 80112BD8,strength_rival_process,solid,loads the usual rival or Luigi
+80112E14,strength_rival_destructor,solid,empty; registered as destructor
 80112E1C,strength_rival_lament_and_leave,inferred,speaks; then runs off
 80112F4C,strength_bowser_process,solid,loads model A002Fh and runs its step
+80113144,strength_bowser_destructor,solid,empty; registered as destructor
 8011314C,strength_bowser_speech,solid,arrives; speaks with the helpers; ends the scene
 801134B4,strength_koopa_a_process,solid,loads model A00EEh and runs its step
+80113694,strength_koopa_a_destructor,solid,empty; registered as destructor
 8011369C,strength_koopa_a_speech,solid,enters; jumps; speaks and leaves with Bowser
 80113908,strength_koopa_b_process,solid,clones the model of the first helper
 80113AAC,strength_koopa_b_speech,solid,second helper; same routine with its own line
+80113D2C,strength_koopa_b_destructor,solid,empty; registered as destructor
 80113D34,strength_star_process,solid,loads the Millennium Star model A0122h
+80113F20,strength_star_destructor,solid,empty; registered as destructor
 80113F28,strength_star_leave,solid,turns; moves off and hides
 80114050,strength_star_turn,inferred,turns to a fixed angle
 80114084,strength_star_float_process,solid,adds a sine to its height each frame
 801141B0,strength_stamp_process,solid,loads the stamp object and a particle emitter
+80114364,strength_stamp_destructor,solid,empty; registered as destructor
 8011436C,strength_stamp_fly_to_player,solid,two spline flights with a particle trail
 80114688,strength_model_face_model,solid,turns one model towards another with atan2
 801147D0,strength_loop_sound_start,solid,starts a repeating sound in a numbered slot

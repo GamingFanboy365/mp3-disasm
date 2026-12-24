@@ -1,4 +1,5 @@
 address,name,status,note
+80105B44,camera_init,solid,same code as mg_parasol_plummet 8010A75C with other constants
 80105C7C,scene_update,solid,phases: camera; item drop; timer; result banners
 80105FD0,scene_exit_wait,solid,
 8010601C,rafts_init,solid,six rafts 95/2 every 60 degrees with shadow or wake part
@@ -6,11 +7,13 @@ address,name,status,note
 801064FC,rafts_start,solid,sets flag 1 on all six
 80106538,dorrie_init,solid,model 95/5 with five motions
 80106668,dorrie_update,solid,catches the raft at 270 degrees at frame 50 of the dive; hook part item_hook
+80106BC0,dorrie_dive_start,solid,
 80106BEC,dorrie_dive_process,solid,dive motion then back to idle; ends the play phase
 80106D50,dorrie_enter,solid,third motion and flag 4
 80106DB8,player_find_human,solid,first player of group 0 then player_init
 80106E14,player_init,solid,character on Dorrie
 80107360,player_update,solid,pad only in the play phase; a jump press starts the dive
+801074CC,camera_intro_start,solid,
 801074F8,camera_intro_process,solid,30 frame move to the play view
 80107690,items_init,solid,shuffled item sprites on five rafts and Bowser on the sixth
 801079D4,items_update,solid,fall onto the rafts; shadow scale by height
@@ -18,20 +21,28 @@ address,name,status,note
 80107D58,bowser_init,solid,model 10/238 on its raft
 80107EE0,bowser_update,solid,falls in; then rides on its raft
 80108128,bowser_drop_start,solid,
+80108148,drop_process_start,solid,
 80108174,drop_process,solid,items first and Bowser 30 frames later
+801081A8,bowser_result_start,solid,
 801081D4,bowser_result_process,solid,turns to the front; motion depends on being caught
+80108458,time_up_start,solid,
 80108484,time_up_process,solid,removes rafts; bubbles; Bowser turns and laughs
+80108678,wait_a_start,solid,
 801086A4,wait_a_process,solid,waits for the A button of the player then ends
+80108700,timer_start,solid,
 8010872C,timer_process,solid,ten second banner timer; ends the phase
 80108800,stage_init,solid,pillar 95/0; water 95/1 and two more parts
 8010898C,stage_update,solid,water level wave of 10
 80108B98,smoke_init,solid,93/8 for six rafts
 80108C6C,smoke_update,solid,stays at the raft positions; hides after the motion
 80108EA0,raft_vanish,solid,hides raft and item; shows smoke there
+801090C4,player_result_start,solid,
 801090F0,player_result_process,solid,turns the player; win or lose motion with Dorrie motion
+801092E0,item_get_start,solid,
 8010930C,item_get_process,solid,item flies to the player in 30 frames with sparkles
 80109520,ripples_init,solid,nine copies of 95/12
 801095FC,ripples_update,solid,hides finished ones
+801096F0,ripples_start,solid,
 8010971C,ripples_stop,solid,clears flag 2
 80109738,ripples_process,solid,random places at random times while flag 2 is set
 80109978,com_target_choose,solid,weights for each item; success chance by COM level
@@ -39,4 +50,3 @@ address,name,status,note
 80109C14,wakes_update,solid,follow the raft angle; scale changes
 80109E1C,wake_start,solid,at one raft
 80109F00,com_control,solid,presses A when its target raft is at 175 to 185 degrees
-80105B44,camera_init,solid,same code as mg_parasol_plummet 8010A75C with other constants

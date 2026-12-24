@@ -9,6 +9,7 @@ address,name,status,note
 80106868,castle_top_draw,solid,display list callback with the castle picture
 80106B98,yard_draw,solid,display list callback with the yard picture
 80106EDC,castle_sides_draw,solid,display list callback with the two edge pictures
+801071F4,background_update,solid,empty; per-frame callback set by background_init
 801071FC,background_init,solid,loads four pictures and three callback models
 80107344,background_create,solid,one object
 80107384,water_update,solid,moves the water texture
@@ -37,6 +38,9 @@ address,name,status,note
 8010BE64,result_rank,solid,compares the players and stores win or lose
 8010C1B4,cameras_init,solid,focus; angle and distance once
 8010C2DC,exit_scene,solid,frees the sign faces and returns
+8010C358,scene_wait_fade,solid,waits for the fade; then exit_scene
 8010C3E8,main_update,solid,fourteen state switch
 8010C8C0,main_init,solid,creates every object group; clears the state
+8010CA40,unused_empty,solid,empty; nothing refers to it
 8010CA48,views_init,solid,three camera windows
+8010CBBC,scene_init,solid,

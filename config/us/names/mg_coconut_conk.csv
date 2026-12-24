@@ -5,11 +5,14 @@ address,name,status,note
 80105B7C,state_set,solid,only stores the scene state byte read by scene_main
 80105B88,fall_step,solid,subtracts gravity from a speed and adds it to a height
 80105BA4,face_texture_set,solid,replaces the texture animation on the solo character model
+80105C58,floor_update,solid,empty; per-frame callback set by floor_init
 80105C60,floor_init,solid,collision object with a box and height 512 where the others stand
 80105D58,floor_create,solid,creates the floor object
 80105D98,background_draw,solid,model callback that emits textured rectangles
+801060C0,background_update,solid,empty; per-frame callback set by background_init
 801060C8,background_init,solid,loads sky sprite 35/13 and the scenery drawn by background_draw
 801061AC,background_create,solid,creates the background object
+801061EC,grass_update,solid,empty; per-frame callback set by grass_init
 801061F4,grass_init,solid,loads the foreground sprite 35/15 at the bottom of the screen
 80106294,grass_create,solid,creates the foreground sprite object
 801062D4,sea_update,solid,scrolls the texture of the sea grid
@@ -36,6 +39,7 @@ address,name,status,note
 80108FA0,solo_create,solid,creates the player of group 0
 801090C4,tree_player_com_think,solid,COM picks a tree near the barrel and presses jump and pound
 801095A4,tree_player_com_input,solid,wraps the COM routine
+801095C0,tree_player_human_input,solid,empty; takes the place of tree_player_com_input for a human
 801095C8,tree_player_pound_check,solid,ground pound shakes the nearest tree and drops a coconut
 80109940,tree_player_update,solid,update of the three players on the trees
 80109DEC,tree_player_init,solid,character loading motions and start position in random order
@@ -46,5 +50,6 @@ address,name,status,note
 8010A610,scene_wait_end,solid,starts the fade when the end flag is set
 8010A668,scene_main,solid,jump table: start banner timer finish and winner banners
 8010AB4C,scene_start,solid,resets the scene variables and creates every object
+8010AC88,unused_empty,solid,empty; nothing refers to it
 8010AC90,cameras_init,solid,two cameras with scissor viewport and perspective
 8010AE04,scene_setup,solid,heaps lights cameras and the first two objects

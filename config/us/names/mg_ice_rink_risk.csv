@@ -15,6 +15,8 @@ address,name,status,note
 801076EC,player4_init,solid,player_init with index 3
 80107760,spiny_init,solid,loads the hazard models; random direction
 8010796C,spiny_update,solid,moves by angle and speed; bounces; rolls the model
+80107CB4,spiny_collide,solid,other spinies; rink and ground
+80107D14,spiny_land_on_ground,solid,
 80107DEC,shadow_update,solid,scales and places the shadow model by height above ground
 80107F24,ground_flat,solid,returns a fixed ground height and an up normal
 80107F58,spiny_collide_spinies,solid,distance test against the other hazards

@@ -3,9 +3,11 @@ address,name,status,note
 80105BB4,background_update,solid,keeps the two sprites in place
 80105C50,background_init,solid,room picture and pipe frame sprites
 80105DB4,background_create,solid,one object
+80105DE8,pipes_update,solid,empty; per-frame callback set by pipes_init
 80105DF0,pipes_init,solid,pipe and pipe mouth models
 80105E60,pipes_create,solid,one object
 80105E94,smoke_show,solid,shows the smoke effect of one player
+80105EF8,smoke_update,solid,empty; per-frame callback set by smoke_init
 80105F00,smoke_init,solid,loads the hidden smoke effect
 80106078,smokes_create,solid,four objects
 801060D4,hit_stars_show,solid,sets the flag of one pipe
@@ -26,6 +28,7 @@ address,name,status,note
 80106FD8,player_shadow_update,solid,shadow size by swing frame
 80107114,player_swing_update,solid,hit test at frame 16; score; back to idle
 8010731C,player_win_update,solid,holds the last frame of the motion
+801073A4,player_hold_last_frame,solid,pauses the motion two frames before its end
 8010742C,player_update,solid,COM input; state switch; hammer after the finish
 80107598,player_init,solid,character; faces; motions; hammer
 80107A48,players_create,solid,four objects
@@ -48,7 +51,9 @@ address,name,status,note
 801093A4,result_decide,solid,winners; draw; coins; banner and music
 801096C0,cameras_init,solid,fixed focus; distance and angle for four views
 80109784,exit_scene,solid,frees the face data and returns
+8010984C,scene_wait_fade,solid,waits for the fade; then exit_scene
 801098DC,main_update,solid,eight state switch from banner to exit
 80109B74,main_init,solid,creates every object group
+80109BF4,unused_empty,solid,empty; nothing refers to it
 80109BFC,views_init,solid,four camera windows
 80109D70,scene_init,solid,the real start code; the entry only calls it

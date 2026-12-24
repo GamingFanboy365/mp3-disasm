@@ -1,8 +1,10 @@
 address,name,status,note
 80106218,background_init,solid,loads the full-screen arena picture 80/0 as a sprite and registers its object
+8010637C,background_create,solid,
 801063B0,fence_draw,solid,display list that draws the 320 wide front fence strip 80/1
 80106624,fence_update,inferred,empty update of the object that owns fence_draw
 8010662C,fence_init,solid,loads image 80/1 and registers fence_draw as a model callback
+801066BC,fence_create,solid,
 801066F4,smoke_start,solid,puts the smoke of this player at the pot and plays an effect
 80106794,smoke_update,solid,fades the smoke puff out while it grows
 801068C8,smoke_init,solid,loads the smoke model 80/13 for one player
@@ -39,6 +41,7 @@ address,name,status,note
 8010B1B0,player_init,solid,loads the character with shadow and motions
 8010B738,players_create,solid,
 8010B838,flow_idle,solid,empty last step of the scene flow
+8010B840,flow_leave_delay,solid,counts down; then flow_idle
 8010B87C,flow_result_music,solid,plays bgm 0x65 when somebody won otherwise 0x6C
 8010B944,flow_wait_before_music,inferred,short countdown before flow_result_music
 8010B980,flow_wait_plants_grown,solid,waits until every plant reports state 2
@@ -52,6 +55,7 @@ address,name,status,note
 8010C060,flow_wait_start_banner,solid,starts the music and waits for the START banner
 8010C0E0,flow_start,solid,creates the START banner
 8010C120,camera_init,solid,sets centre; zoom and angles once
+8010C29C,scene_wait_end,solid,waits for an exit request; fades out; then the next exit state
 8010C31C,scene_update,solid,advances the state; ambience sound; fade out in state 8
 8010C3A8,players_clear,solid,marks the four player records unused
 8010C3EC,plants_clear,solid,marks the plant records unused
@@ -62,4 +66,5 @@ address,name,status,note
 8010C4C0,work_clear,solid,calls all the clear functions and resets the state
 8010C520,objects_create,solid,creates every object of the scene
 8010C57C,scene_start,solid,creates objects; fades in and starts the flow object
+8010C604,unused_empty,solid,empty; nothing refers to it
 8010C780,scene_init,solid,heap; objects; lights; camera and pause setup

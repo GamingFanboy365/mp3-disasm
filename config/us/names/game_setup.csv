@@ -46,6 +46,7 @@ address,name,status,note
 8010A7EC,lesson_setup_process,solid,reads five messages and starts a map with fixed players
 8010AC78,royal_lesson_setup_process,solid,lesson_setup_process 0: messages 1701h to 1705h
 8010AC94,duel_lesson_setup_process,solid,lesson_setup_process 1: messages 2601h to 2605h
+8010ACB0,scene_exit_hook,solid,empty; called by scene_exit_go
 8010ACC0,host_drop_in,solid,the host falls with a growing shadow and bounces
 8010AF40,host_enter,solid,sound and motions after host_drop_in
 8010B1F4,host_process,solid,loads the host and shadow; enters or hides on command
@@ -68,6 +69,9 @@ address,name,status,note
 8010BEF8,figure_process,solid,player figure with shadow and icons; follows its command word
 8010CC70,burst_particles_set,inferred,stores four values and gives them to each particle
 8010CD14,burst_particles_emit,solid,starts the first free particle at a position with a random angle
+8010D060,model_attr_set_flag80,solid,material attribute by index; unused
+8010D094,model_attr_clear_flag80,solid,unused
+8010D0C8,model_get_attr_index,solid,material attribute by texture name; its error text calls it mSetupGetMpAttrIdx; unused
 8010D234,cursor_find_neighbour,solid,nearest usable position in the pushed direction
 8010D4DC,cursor_find_neighbour_pad,solid,reads stick and pad and calls cursor_find_neighbour
 8010D5EC,pad_get_held,solid,held buttons with the stick turned into d-pad bits
@@ -115,6 +119,7 @@ address,name,status,note
 80115EE0,choose_turns,solid,chooser 5: loads the dial and runs the parts
 801167B8,choose_duel_player_count,solid,chooser 9: message 2403h
 80116FE0,choose_duel_handicap,solid,chooser 10: message 2413h for each player
+80117818,choose_nothing,inferred,first entry of the chooser table; returns 0
 80117820,chooser_process,solid,runs the function from table 80119FF0 for the command
 80117910,sprite_set_world_position,inferred,projects a point and scales the sprite by distance
 80117A3C,new_story_picker_process,solid,one of three pickers: character level or mini-game set

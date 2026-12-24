@@ -36,7 +36,9 @@ address,name,status,note
 8010F6E8,score_update,solid,counts up to the points of each player
 8010FA38,score_init,solid,two digits and the Pts sprite
 8010FBB0,scores_create,solid,three sprites for four players
+8010FC90,camera_place,solid,same code as mg_crazy_cogs 8010AF94 with other constants
+8010FD98,scene_wait_end,solid,waits for an exit request; fades out; then the next exit state
 8010FDF0,main_update,solid,eighteen state switch with timer; result and exit
 801109BC,main_init,solid,clears the tables and creates every object group
+80110D48,unused_empty,solid,empty; nothing refers to it
 80110EC4,scene_init,solid,the real start code; the entry only calls it
-8010FC90,camera_place,solid,same code as mg_crazy_cogs 8010AF94 with other constants

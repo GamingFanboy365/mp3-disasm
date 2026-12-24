@@ -1,4 +1,5 @@
 address,name,status,note
+80105AFC,camera_init,solid,same code as mg_tidal_toss 80105B04 with other constants
 80105E68,world_to_screen,solid,multiplies by the view matrix and scales to 320x240
 80105F74,screen_to_world,solid,inverse of world_to_screen at a given depth
 80106068,stage_create,solid,creates the stage object and clears both scores
@@ -15,6 +16,7 @@ address,name,status,note
 80108CF0,hit_mark_create,solid,takes one of 16 sprite slots and shows it with position and rotation
 80108E74,angle_360,solid,atan2 in degrees moved into 0 to 360
 80108EF4,distance_3d,solid,
+80108F5C,direction_to_angles,solid,
 80109260,spr3d_init,solid,allocates 104-byte billboard records and three display list buffers
 801093A8,spr3d_load_texture,solid,display list for texture and palette loading by colour depth
 80109718,spr3d_build_list,solid,builds the drawing list of one billboard from its sprite data
@@ -24,12 +26,17 @@ address,name,status,note
 8010AC34,spr3d_set_frame,solid,stores frame and clears the counter
 8010AC74,spr3d_set_speed,solid,stores the frame step
 8010ACB4,spr3d_set_pivot,solid,sets the flag 0x4000000 and three offsets
+8010AD14,spr3d_set_pivot_z,solid,third of the three pivot values; unused
 8010AD54,spr3d_set_position,solid,
 8010ADA4,spr3d_move,solid,adds to the position
+8010AE0C,spr3d_set_scale,solid,
+8010AE5C,spr3d_set_rotation,solid,
 8010AEAC,spr3d_set_attr,solid,
 8010AEF0,spr3d_clear_attr,solid,
 8010AF38,spr3d_get_attr,solid,
 8010AF78,spr3d_set_priority,inferred,stores the byte at 0x1A
+8010AFB4,spr3d_get,solid,unused
+8010AFF4,spr3d_get_data,inferred,field 4 of the record; unused
 8010B038,spr3d_scroll_texture,inferred,writes texture coordinates of a four-vertex record
 8010B0D4,spr3d_set_color,solid,stores three bytes and a fourth value of up to 256
 8010B120,spr3d_delete,solid,frees the list and the vertices and clears the record
@@ -45,4 +52,3 @@ address,name,status,note
 8010BC6C,spr3d_draw_one,solid,render modes; matrices and list of one record
 8010C32C,spr3d_animate,solid,runs callbacks and advances the frames
 8010C4EC,spr3d_shutdown,solid,deletes all records and buffers
-80105AFC,camera_init,solid,same code as mg_tidal_toss 80105B04 with other constants

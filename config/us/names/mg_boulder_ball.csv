@@ -17,6 +17,7 @@ address,name,status,note
 801083D8,roller_update,solid,turns by stick within 60 degrees and releases a boulder with A
 80108798,roller_fall_update,solid,solo player drops to the ground after losing
 80108A08,boulder_init,solid,loads boulder 37/2 with shadow and effects and collision callbacks
+80108CF4,boulder_hit_callback,inferred,always returns 1; collision callback
 80108CFC,boulder_smoke_place,solid,puts the oldest smoke model at the boulder
 80108E5C,boulder_update,solid,states: wait then held then rolling then reset
 801093B8,boulder_accelerate,solid,adds 0.3 to the speed up to 35

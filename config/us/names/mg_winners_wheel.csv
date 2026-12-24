@@ -21,17 +21,24 @@ address,name,status,note
 8010701C,player_lose_motion,solid,lose motion for the Bowser result
 801070CC,prizes_init,solid,six sprites from the prize table with Bowser faces 92/7
 801075D4,prizes_update,solid,puts the six prizes on a radius of 70 around the wheel
+801077F4,prize_pulse_start,solid,
 80107820,prize_pulse_process,solid,scale of the chosen prize for 60 frames
 801078D8,plants_init,solid,two piranha plants 10/327 beside the wheel
+80107B04,plants_update,solid,empty; per-frame callback set by plants_init
 80107B0C,plants_flag_motion,inferred,motion change of both plants when the lamp stops
+80107BE0,plants_win_motion,solid,called with player_win_motion
 80107CB4,plants_lose_motion,solid,motion change for the Bowser result
 80107D50,lamps_init,solid,18 clones of lamp 92/5 every 20 degrees
 80107F4C,lamps_update,solid,runs the light around in 20 degree steps; slows down; stops and ends the phase
+8010842C,lamps_intro_start,solid,
 80108458,lamps_intro_process,solid,opening pattern of the lamps
+801089C8,lamps_win_start,solid,
 801089F4,lamps_win_process,solid,eight lamps run in both directions around the wheel
 80108E80,lamp_run_start,solid,light at 340 degrees with the loop sound
 80108F04,lamp_stop_request,solid,random stop position 4 to 7 steps ahead
+80109050,lamp_blink_start,solid,
 8010907C,lamp_blink_process,solid,three blinks of the stopped lamp
+80109104,zoom_to_wheel_start,solid,
 80109130,zoom_to_wheel_process,solid,camera and wheel scale over 30 frames
 80109388,timer_process,solid,ten second banner timer; ends when the button is pressed
 80109454,shutters_init,solid,six wedges 92/3
@@ -40,8 +47,10 @@ address,name,status,note
 80109A18,prize_update,solid,float; turn and rumble
 80109B90,prize_float_start,solid,sets the float flag
 80109BAC,prize_sparkle_start,solid,effect 11/4 that follows the prize
+80109BF0,prize_fly_start,solid,
 80109C1C,prize_fly_process,solid,moves from the wheel to the player in 30 frames
 80109D44,bowser_init,solid,model 10/238 with shadow at a hidden place
 80109E90,bowser_update,solid,position; shadow scale by height
+80109F80,bowser_jump_start,solid,
 80109FAC,bowser_jump_process,solid,jumps out of the wheel over 30 frames
 8010A190,camera_init,solid,11.1 degree view at distance 2887

@@ -11,6 +11,7 @@ address,name,status,note
 80107888,team_win_update,solid,seven step ending of the winners
 8010803C,camera_follow_winner,solid,limits the camera offset to the cart
 801080C8,camera_move_in,solid,brings the camera closer by 30 per frame
+80108124,team_idle,solid,empty state given to the other team
 8010812C,com_choose_lane,solid,asks for coming signs and stores the free lane
 801083D0,com_stick,solid,stick value towards the lane by level
 8010869C,intro_camera,solid,fades in then moves the camera in 30 steps
@@ -26,6 +27,7 @@ address,name,status,note
 8010A244,sign_update,solid,swaps to the broken model when hit
 8010A434,sign_broken_update,solid,deletes itself after the motion
 8010A528,sign_wide_update,solid,swaps to the left or right broken model when hit
+8010A744,sign_wide_broken_update,solid,deletes itself after the motion
 8010A838,star_update,solid,lights the objects within 1600 units
 8010ABE0,meteors_place,solid,random ring positions for 50 entries of type 5
 8010AF04,meteor_init,solid,random spin on three axes

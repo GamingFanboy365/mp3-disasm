@@ -76,6 +76,8 @@ address,name,status,note
 8010FF0C,voice_watch_start,solid,creates the watcher for a sound handle
 80110018,has_three_minigames_of_a_type,inferred,counts found mini-games by type and returns 1 once a type has three
 80110170,slots_clear,solid,clears the sprite model and window slots
+80110230,sprite_data_get,solid,unused
+80110244,sprite_get_id,solid,unused
 80110440,sprite_unload,solid,sprite_delete then sprite_data_free
 8011046C,sprites_unload_all,solid,sprite_unload on all 64 slots
 80110504,sprite_enable,solid,only calls sprite_show
@@ -86,6 +88,7 @@ address,name,status,note
 80110BD4,model_slot_get_scale,solid,reads the stored scale
 80110FC8,background_sprite_create,solid,loads one picture and shows it at the screen centre
 8011102C,background_sprite_delete,solid,deletes that sprite and its data
+80111D90,window_get_id,solid,unused
 80111E74,debug_wait_camera_print,solid,prints a number and the camera position; no caller; other copy at 8010FC40
 80112028,cursor_set_position,solid,only calls sprite_set_position
 80112044,cursor_set_alpha,solid,only calls sprite_set_alpha

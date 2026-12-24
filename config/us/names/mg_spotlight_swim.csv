@@ -6,6 +6,7 @@ address,name,status,note
 80105D4C,motion_shift,solid,blends to one of 10 motions of a character
 80105DC8,turn_to_front,solid,turns an angle by 7 degrees a frame until it is near 0
 80105E9C,world_to_screen,solid,projects a point with the camera matrix into screen coordinates
+80106148,pool_update,solid,empty; per-frame callback set by pool_init
 80106150,pool_init,solid,loads pool model 36/0
 801061A0,pool_create,solid,creates the pool object
 801061DC,water_update,solid,bobs and scrolls the water surface
@@ -60,5 +61,6 @@ address,name,status,note
 8010C52C,scene_exit,solid,returns one scene
 8010C5E0,scene_main,solid,jump table: start banner timer finish and winner
 8010C900,scene_start,solid,resets variables and creates every object
+8010CA00,unused_empty,solid,empty; nothing refers to it
 8010CA08,cameras_init,solid,one camera with scissor viewport and perspective
 8010CB78,scene_setup,solid,heaps lights cameras and first objects
