@@ -231,7 +231,7 @@ address,name,status,note
 800EE40C,host_leave_start,solid,
 800EE468,host_leave,solid,same without a process
 800EE74C,host_spin,solid,five kinds with a light
-800EEC40,game_guy_arrive,solid,actor type 0x3E
+800EEC40,tumble_arrive,solid,host of the Mini-Game Space with a dice for a head; model 10/117
 800EED24,host_get_actor,solid,
 800EED50,com_text_delay_get,solid,
 800EED5C,com_text_delay_set_now,solid,

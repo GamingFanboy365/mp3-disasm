@@ -87,6 +87,9 @@ own and has `--help`:
 
 ## Documentation
 
+The [wiki](wiki/README.md) has an article for every item, character, duel partner,
+board and mini-game. The pages below are about the formats and the code.
+
 - [ROM map](docs/rom-map.md) and [compression](docs/compression.md)
 - [Main segment](docs/main-segment.md): boot, scene loop, services, libraries
 - [RSP microcode](docs/rsp.md): the graphics and audio programs
@@ -103,7 +106,8 @@ own and has `--help`:
 
 ```
 config/<version>/   splat configuration and symbol names
-docs/               documentation
+docs/               documentation of formats and code
+wiki/               articles about the game: items, characters, boards, mini-games
 tools/              build, extraction and analysis scripts
 asm/ assets/ build/ generated from your ROM, never committed
 ```

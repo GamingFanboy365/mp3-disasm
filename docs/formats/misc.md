@@ -43,8 +43,25 @@ other eight 21 to 48.
 
 A chain is a run of spaces in walking order; code of the board decides how
 chains join at junctions. The flags are zero in all but three spaces of 19/581.
-Which file belongs to which board, and what each type number means, is not
-documented yet. In the extracted maps the circles carry the type number.
+In the extracted maps the circles carry the type number.
+
+| Files | Boards |
+|---|---|
+| 19/570 to 19/575 | Chilly Waters, Deep Bloober Sea, Spiny Desert, Woody Woods, Creepy Cavern, Waluigi's Island |
+| 19/576 | party board of the tutorial |
+| 19/577 to 19/582 | Gate Guy, Arrowhead, Pipesqueak, Blowhard, Mr. Mover, Backtrack |
+| 19/583 | duel map of the tutorial |
+
+Types on party boards: 1 Blue, 2 Red, 3 no space drawn, 4 Happening, 5 Chance,
+6 Item, 7 Bank, 9 Battle, 12 Bowser, 13 arrow, 14 star, 15 Game Guy. Type 8 is
+only in 19/573 and 19/575 and is not understood yet.
+
+Types on duel maps: 1 no space drawn, 2 Happening, 3 Game Guy, 4 special fork,
+5 Reverse, 6 Basic, 7 and 9 starts, 8 Mini-Game, 10 Power Up; 11 and up is a
+Basic Space owned by character number type minus 11.
+
+What the spaces do is in the wiki: [party boards](../../wiki/gameplay/spaces.md)
+and [duel maps](../../wiki/gameplay/duel-rules.md).
 
 ## Fonts
 
