@@ -31,8 +31,9 @@ All assets and messages are those of the USA release. Only code differs:
   | Z | story record viewer (102) |
   | B | save setup (89), if the byte at `0x800CEF18` is `0x91` |
 
-- **Crash screen.** A thread started from `0x80035FAC` prints registers and
-  engine state after a fault (code at `0x8000E390`). The releases have neither
+- **Crash screen.** A thread started by `fault_thread_start`
+  prints registers and engine state after a fault (`fault_draw_report`,
+  `0x8000E390`). It draws straight into all three framebuffers. The releases have neither
   the code nor its strings.
 - **Save defaults.** Function `0x800507C0` (USA `0x8004FCF0`) can set ten unlock
   flags where the USA release sets none.
@@ -53,14 +54,31 @@ All assets and messages are those of the USA release. Only code differs:
   | Motor Rooter | 1800 | 1440 | 60 | about 38 |
   | Eye Sore | 1800 | 1250 | 60 | 50 |
 
-  Start values are in game updates. If the PAL game runs 25 updates a second,
-  which is an assumption, the first three last almost as long as before and only
-  the number on screen is lower.
+  Start values are in game updates. At 25 updates a second (see below), the
+  first three last almost as long as before and only the number on screen is
+  lower.
+- **Retimed for 50 Hz.** 825 functions have different code from the USA release,
+  many of them only to keep the original pace. Waits and durations are multiplied
+  by 5/6, and speeds by 6/5, which is what going from 30 to 25 updates a second
+  calls for. In changed functions of equal length, 380 of the 548 changed
+  integer constants are 5/6 of the USA value. A few functions do the sum when
+  called instead, such as `duel_gate_guy_view_shake_start` and
+  `party_view_zoom_ease_process`.
+- `audio_handle_frame` first asks `osAiGetStatus` whether the audio hardware is
+  full, and if so skips the frame. The USA release has no such check, nor that
+  library function.
+- The language screen (`language_select`) shows four options. Left and right
+  move one to the centre and enlarge it.
 
 ## Japan
 
 - The full debug menu has one more entry, `LAST5TURN` (scene 81), and the tidied
   menu leaves the message viewer blank.
+- The message viewer (`debug_message_check`) first loads six characters with
+  their faces, fades out and in several times and shows one message. L hides and
+  shows its window. The other versions go straight to the viewer.
+- Of its 11,654 functions, 504 have different code from the USA release.
+- `osSyncVPrintf`, `rmonPrintf` and `__osInitialize_autodetect` are empty.
 - `rumble_shutdown` turns the motors off; the other versions re-initialise them.
 - It has no development-kit detection constants in its OS library code.
 - After the MainFS comes a small extra table of nine files, at ROM `0x11E4638`.

@@ -1,0 +1,2 @@
+address,name,status,note
+80073070,osAiGetStatus,solid,reads the status register; the USA build has no copy

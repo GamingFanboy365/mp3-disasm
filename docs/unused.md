@@ -75,9 +75,10 @@ of the location. "No caller" means no call or pointer in the disassembly.
 | `mg_tidal_toss` | `0x80108F08` | second version of the player setup; no caller |
 | `mg_dizzy_dinghies` | `0x80106494` | camera move after the goal; no caller |
 | all six duel maps | `0x80110C3C` in `duel_gate_guy` | Japanese debug menu for giving any of the twelve partners to either player. It opens on turn 1 only if player 1 has no partner at all, which normal play does not seem to allow |
-| `file_select` | `0x8010BE30`, `0x8010C25C` | updates for an 18-column keyboard, probably from the Japanese version; no caller |
+| `file_select` | `0x8010BE30`, `0x8010C25C` | updates for an 18-column keyboard that only the Japanese version calls |
 | `story_rating` | `0x801083A4` | fills the story record with test values and opens the viewer |
 | `debug_player_viewer` | `0x80105BB4` | page for the four player records; never started |
+| `debug_message_check`, Japan only | `0x800FA724` | moves a window with the stick, turns it with L and R and enlarges it with Z, while a timer counts down; no caller |
 
 Smaller leftovers without a caller:
 

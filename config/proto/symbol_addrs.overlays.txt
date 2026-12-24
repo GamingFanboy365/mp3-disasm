@@ -7620,6 +7620,7 @@ debug_player_viewer_exit_check = 0x80108F58; // type:func segment:debug_player_v
 debug_player_viewer_story_process = 0x80108F84; // type:func segment:debug_player_viewer rom:0x4689E4
 debug_player_viewer_story_draw = 0x801090F0; // type:func segment:debug_player_viewer rom:0x468B50
 save_corrupted_notice_entry = 0x801087F0; // type:func segment:save_corrupted_notice rom:0x469170
+save_corrupted_notice_notice_process = 0x80108820; // type:func segment:save_corrupted_notice rom:0x4691A0
 save_corrupted_notice_notice_start = 0x80108D04; // type:func segment:save_corrupted_notice rom:0x469684
 save_corrupted_notice_notice_start_copy = 0x80108D44; // type:func segment:save_corrupted_notice rom:0x4696C4
 minigame_stage_select_entry = 0x801087F0; // type:func segment:minigame_stage_select rom:0x469730

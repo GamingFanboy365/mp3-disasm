@@ -45,14 +45,24 @@ def functions(version):
 
 
 def masked(words):
-    """Instruction words with link-time dependent fields cleared."""
-    out = []
+    """Instruction words with link-time dependent fields cleared.
+
+    Hardware registers (0xA4000000 up) stay: they never move, and often are all
+    that tells two short library functions apart.
+    """
+    out, io = [], set()
     for w in words:
-        op, rs = w >> 26, w >> 21 & 31
+        op, rs, rt = w >> 26, w >> 21 & 31, w >> 16 & 31
         if op in (2, 3):
             w = op << 26
         elif op == 15:
-            w &= 0xFFFF0000
+            if w >> 8 & 0xFF == 0xA4:
+                io.add(rt)
+            else:
+                io.discard(rt)
+                w &= 0xFFFF0000
+        elif op == 13 and rs in io:
+            pass
         elif (op in (9, 13) or op >= 32) and rs not in (0, 29):
             w &= 0xFFFF0000
         out.append(w)

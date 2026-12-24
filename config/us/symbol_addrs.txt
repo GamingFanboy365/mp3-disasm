@@ -2430,3 +2430,31 @@ cam_orbit_target = 0x800D6ABC;
 draw_list_counts = 0x800D6AC8;
 fog_near = 0x800D6B64;
 mem_tagged_head = 0x800D6B68;
+
+// Functions that do nothing, or whose purpose shows only in part
+// inferred
+snd_get_usage_stub = 0x80000F08; // type:func
+// inferred
+snd_get_unknown_72 = 0x80000F10; // type:func
+// inferred
+snd_get_fx_params_id = 0x80000FC4; // type:func
+// inferred
+snd_set_unknown_72 = 0x8000110C; // type:func
+// inferred
+sfx_get_sound_byte_3 = 0x800079CC; // type:func
+main_unused_empty_1 = 0x8000E3B0; // type:func
+gfx_begin_frame_stub = 0x800190FC; // type:func
+board_record_noop_0 = 0x80035E3C; // type:func
+board_record_noop_1 = 0x80035E60; // type:func
+board_record_noop_2 = 0x80035E88; // type:func
+banner_stub = 0x800452BC; // type:func
+// inferred
+gfx_task_done_stub = 0x8004D878; // type:func
+perf_draw_stub = 0x8004D880; // type:func
+main_unused_empty_2 = 0x80050044; // type:func
+main_unused_empty_3 = 0x8005004C; // type:func
+main_unused_empty_4 = 0x80050054; // type:func
+main_unused_empty_5 = 0x8005005C; // type:func
+mtx_unused_noop = 0x80056C28; // type:func
+win_set_measure_no_newlines = 0x8005D2FC; // type:func
+win_stub = 0x80060144; // type:func

@@ -1,0 +1,6 @@
+address,name,status,note
+80105AA4,select_process,solid,creates sprites and windows; left and right pick one of four languages
+8010650C,option_zoom_in,solid,moves an option to the centre and grows it over five frames
+80106708,option_zoom_out,solid,the reverse of option_zoom_in
+801068CC,exit_watch,solid,starts the fade out once a language is chosen or a quit is requested
+80106930,exit_wait_fade,solid,writes the save header and goes on to the next scene

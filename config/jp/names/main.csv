@@ -1,0 +1,4 @@
+address,name,status,note
+8007B7F0,osSyncVPrintf,inferred,empty here; same place between proutSprintf and osSyncPrintf as in the USA build
+8007B80C,rmonPrintf,inferred,only spills its arguments; same place after osSyncPrintf as in the USA build
+8007E8B0,__osInitialize_autodetect,solid,empty here; boot_main calls it right after __osInitialize_common

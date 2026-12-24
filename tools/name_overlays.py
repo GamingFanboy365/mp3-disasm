@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Turn config/us/names/<overlay>.csv into overlay symbols for every version.
+"""Turn config/<version>/names/<overlay>.csv into overlay symbols for every version.
 
 Each CSV has the columns address,name,status,note. Names are short and local to
 the overlay; the full symbol is <prefix>_<name>, so that overlays never clash.
-A name spreads to functions with the same body in other USA overlays, and then to the other versions, where
-functions are paired in the same way as in port_symbols.py.
+A name spreads to functions with the same body in other USA overlays, and then
+to the other versions, where functions are paired in the same way as in
+port_symbols.py (run that first). Functions that only exist in one version are
+named in config/<version>/names/<overlay>.csv.
 
   name_overlays.py --check                 validate the CSV files
   name_overlays.py ROM_US [ROM ...]        write symbol_addrs.overlays.txt
@@ -15,29 +17,30 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from mp3.asm import ROOT, func_words, functions, masked, references
+from mp3.asm import ROOT, func_words, functions, references
+from mp3.match import MIN_WORDS, Matcher
 from mp3.rom import Rom
-from port_symbols import pair
+from port_symbols import load
 
 PREFIX = {"engine_party_board": "party", "engine_duel_board": "duel",
           "engine_minigame": "mgengine"}
-NAMES = ROOT / "config/us/names"
+VERSIONS = ("us", "eu", "jp", "proto")
 RESIDENT_END = 0x800D6B70        # calls below this address go to the main segment
-MIN_WORDS = 8                    # shorter bodies say too little to be matched
 
 
-def read_names():
+def read_names(version="us"):
     out, errors = {}, []
-    for path in sorted(NAMES.glob("*.csv")):
+    for path in sorted((ROOT / "config" / version / "names").glob("*.csv")):
         rows, used = {}, {}
         for n, r in enumerate(csv.DictReader(path.open()), 2):
-            where = "%s:%d" % (path.name, n)
+            where = "%s/%s:%d" % (version, path.name, n)
             try:
                 addr = int(r["address"], 16)
             except (ValueError, TypeError, KeyError):
                 errors.append("%s: bad address" % where)
                 continue
-            if not re.fullmatch(r"[a-z][a-z0-9_]*", r["name"] or ""):
+            style = r"\w+" if path.stem == "main" else r"[a-z][a-z0-9_]*"
+            if not re.fullmatch(style, r["name"] or ""):
                 errors.append("%s: bad name %r" % (where, r["name"]))
             if r["status"] not in ("solid", "inferred"):
                 errors.append("%s: status must be solid or inferred" % where)
@@ -161,25 +164,14 @@ def spread(rom, segs, names):
             return out, len(copied)
 
 
-def port(src, dst, sa, sb, rows):
-    wa = [func_words(src.data, f) for f in sa]
-    wb = [func_words(dst.data, f) for f in sb]
-    pairs = list(pair([masked(w) for w in wa], [masked(w) for w in wb]))
-    target = {sa[i].vram: sb[j].vram for i, j in pairs}
-    votes = defaultdict(Counter)
-    for i, j in pairs:
-        for (x, k, p), (y, l, q) in zip(references(wa[i]), references(wb[j])):
-            if x == y and k == l == "jal" and p in rows:
-                votes[p][q] += 1
-    starts = {f.vram for f in sb}
-    for p, v in votes.items():
-        if len(v) == 1 and next(iter(v)) in starts:
-            target[p] = next(iter(v))
-    out, taken = {}, set()
+def port(src, dst, sa, sb, rows, outer, extra):
+    """Names of the paired functions, plus the version's own hand-written ones."""
+    target = Matcher(src.data, sa, dst.data, sb, outer).addresses()
+    out = dict(extra)
+    taken = {n for n, _ in extra.values()}
     for p in sorted(rows):
         q = target.get(p)
-        if q is not None and q not in taken:
-            taken.add(q)
+        if q is not None and q not in out and rows[p][0] not in taken:
             out[q] = rows[p]
     return out
 
@@ -211,26 +203,39 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("roms", nargs="*")
     args = ap.parse_args()
-    names, errors = read_names()
-    segs = by_segment("us")
-    for seg, rows in names.items():
-        starts = {f.vram for f in segs.get(seg, ())}
-        errors += ["%s: %08X is not a function start" % (seg, a) for a in rows if a not in starts]
-        first = segs[seg][0].vram if segs.get(seg) else None
-        if first in rows and seg not in PREFIX:
-            errors.append("%s: the entry point is named automatically" % seg)
+    names, errors = {}, []
+    for version in VERSIONS:
+        names[version], bad = read_names(version)
+        errors += bad
+        segs = by_segment(version) if names[version] else {}
+        for seg, rows in names[version].items():
+            starts = {f.vram for f in segs.get(seg, ())}
+            errors += ["%s/%s: %08X is not a function start" % (version, seg, a)
+                       for a in rows if a not in starts]
+            if seg in segs and segs[seg][0].vram in rows and seg not in PREFIX and seg != "main":
+                errors.append("%s/%s: the entry point is named automatically" % (version, seg))
     if errors:
         sys.exit("\n".join(errors))
     if args.check or not args.roms:
-        print("OK: %d names in %d files" % (sum(map(len, names.values())), len(names)))
+        print("OK: %d names in %d files" % (
+            sum(len(rows) for n in names.values() for rows in n.values()),
+            sum(map(len, names.values()))))
         return
     src = Rom(args.roms[0])
-    table, copies = spread(src, segs, names)
+    segs = by_segment("us")
+    table, copies = spread(src, segs, names["us"])
+    resident = load(ROOT / "config/us/symbol_addrs.txt")
     print("us: %d symbols, %d of them copies" % (write("us", segs, table), copies))
     for path in args.roms[1:]:
         dst = Rom(path)
         other = by_segment(dst.version)
-        ported = {s: port(src, dst, segs[s], other[s], table[s]) for s in table if s in other}
+        there = {n: a for a, (n, _) in load(
+            ROOT / "config" / dst.version / "symbol_addrs.txt").items()}
+        outer = {a: there[n] for a, (n, _) in resident.items() if n in there}
+        extra = names[dst.version]
+        ported = {s: port(src, dst, segs[s], other[s], table[s], outer, extra.get(s, {}))
+                  for s in table if s in other}
+        ported.update({s: rows for s, rows in extra.items() if s not in ported})
         print("%s: %d symbols" % (dst.version, write(dst.version, other, ported)))
 
 

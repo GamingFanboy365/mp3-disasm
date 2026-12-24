@@ -1,0 +1,4 @@
+address,name,status,note
+800FA2C8,characters_viewer_process,solid,loads six characters with faces; fades out and in several times; opens one message and then the viewer
+800FA724,window_test_update,solid,stick moves the window; L and R turn it; Z grows it; also counts a timer down. Nothing refers to it
+800FB130,window_toggle_process,solid,L hides the window and shows it again

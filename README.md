@@ -17,7 +17,7 @@ in this repository; the tools produce all of it from your ROM.
 |---|---|---|---|---|
 | **Rebuilds byte-identical** | ✅ yes | ✅ yes | ✅ yes | ✅ yes |
 | **Code disassembled** | `███████████████████░` 99.36%<br>5,223,300 / 5,256,720 bytes | `███████████████████░` 99.36%<br>5,236,856 / 5,270,336 bytes | `███████████████████░` 99.37%<br>5,200,320 / 5,233,520 bytes | `███████████████████░` 99.36%<br>5,226,188 / 5,259,632 bytes |
-| **Functions named** | `███████████████████░` 99.83%<br>11,729 / 11,749 | `██████████████████░░` 93.95%<br>11,042 / 11,753 | `███████████████████░` 96.25%<br>11,217 / 11,654 | `███████████████████░` 99.72%<br>11,720 / 11,753 |
+| **Functions named** | `████████████████████` 100.00%<br>11,749 / 11,749 | `████████████████████` 100.00%<br>11,754 / 11,754 | `████████████████████` 100.00%<br>11,654 / 11,654 | `████████████████████` 100.00%<br>11,754 / 11,754 |
 | **Overlays identified** | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>131 / 131 | `████████████████████` 100.00%<br>130 / 130 | `████████████████████` 100.00%<br>130 / 130 |
 | **MainFS files decoded** | `████████████████████` 100.00%<br>4,767 / 4,767 | `████████████████████` 100.00%<br>4,777 / 4,777 | `████████████████████` 100.00%<br>4,761 / 4,761 | `████████████████████` 100.00%<br>4,767 / 4,767 |
 <!-- progress:end -->
@@ -30,8 +30,8 @@ What each row measures is described at the top of
 - **Functions named** counts functions that have a descriptive name instead of
   `func_XXXXXXXX`. The names are ours, and those marked `inferred` rest on weaker
   evidence. Some only say that a function is empty or unused (`unused_empty`,
-  `unused_return_zero`), so a high number does not mean that all code is
-  understood.
+  `unused_return_zero`) or that its purpose is unknown (`snd_get_unknown_72`),
+  so 100% does not mean that all code is understood.
 - **MainFS files decoded** counts files whose format the tools read and convert.
   It covers the game's main file archive, not code, text or audio.
 
@@ -108,16 +108,22 @@ asm/ assets/ build/ generated from your ROM, never committed
 ## Names
 
 Names are written for the USA version and carried to the others by tools, so do
-not edit the other versions' symbol files by hand.
+not edit the other versions' symbol files by hand. Functions with the same code
+are paired first; the rest are matched by similarity, in order, between
+neighbours that are already paired (`tools/mp3/match.py`).
 
 | Edit | For | Then run |
 |---|---|---|
 | `config/us/symbol_addrs.txt` | main segment | `tools/port_symbols.py ROM_US ROM...` |
 | `config/us/names/<overlay>.csv` | functions of one overlay | `tools/name_overlays.py ROM_US ROM...` |
+| `config/<version>/names/main.csv` | main segment functions the USA version lacks | `tools/port_symbols.py ROM_US ROM...` |
+| `config/<version>/names/<overlay>.csv` | overlay functions the USA version lacks | `tools/name_overlays.py ROM_US ROM...` |
 | `config/overlays.csv` | overlays themselves | `tools/setup.py --regen ROM`, then `name_overlays.py` |
 
 Finish with `tools/setup.py --regen ROM` to split and verify again. The tools
-need the versions they work on to be set up first.
+need the versions they work on to be set up first, and `port_symbols.py` goes
+before `name_overlays.py`. New names can change where functions are split, so
+repeat until the symbol files no longer change.
 
 Library functions carry their SDK names; all other names are our own
 descriptions. Names marked `inferred` rest on weaker evidence than the rest, and

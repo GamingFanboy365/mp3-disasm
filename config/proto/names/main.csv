@@ -1,0 +1,8 @@
+address,name,status,note
+8000E390,fault_draw_report,solid,thread number then epc and all registers and engine state; ends the faulting thread first
+8000E944,fault_print_outlined,solid,draws the text at eight neighbouring positions and then on top in all three framebuffers
+8000EB5C,fault_draw_string,solid,
+8000EC0C,fault_draw_char,solid,8x8 characters written straight into a framebuffer
+8000ECD4,fault_thread_main,solid,waits for the fault event
+8000ED48,fault_thread_start,solid,
+80073120,__osGetCurrFaultedThread,solid,returns the pointer the exception handler sets
