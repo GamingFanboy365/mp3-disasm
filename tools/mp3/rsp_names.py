@@ -1,8 +1,7 @@
 """Names of the routines and loops inside the RSP microcode.
 
 They describe what the code does and are not Nintendo's. Each table maps a segment to
-{address: name}. Labels missing here keep their address: they only skip a few
-instructions, or their purpose is unclear.
+{address: name}. A label missing here would show its address instead.
 """
 
 DMA = {0x1FB4: "load_overlay", 0x1FC8: "dma_wait", 0x1FCC: "dma_wait_loop", 0x1FD4: "return",
@@ -78,6 +77,9 @@ S2DEX2 = {
         **flush(0x1654, 0x1678, 0x1688, 0x1698, 0x16AC), **DMA,
         0x1180: "load_ovl1", 0x1190: "load_display_list", 0x11A8: "wait_then_next_command",
         0x11AC: "next_command", 0x11E4: "store_scissor",
+        0x1278: "bg_copy_check_visible", 0x1394: "bg_copy_limit_rows", 0x13A4: "bg_copy_load_type",
+        0x13C4: "bg_copy_build_commands", 0x1400: "bg_copy_strip_load_size", 0x143C: "bg_copy_short_block",
+        0x161C: "loadtxtr_write_load", 0x1CC8: "rectangle_next_tile",
         0x1318: "bg_copy_image_address", 0x13E8: "bg_copy_part", 0x1404: "bg_copy_strip",
         0x144C: "bg_copy_draw_strip", 0x149C: "bg_copy_seam", 0x1544: "bg_copy_after_seam",
         0x15C4: "loadtxtr_load", 0x1640: "loadtxtr_second_command",
@@ -87,6 +89,10 @@ S2DEX2 = {
     "ovl1": {0x1000: "dma_io", 0x1074: "store_dl_depth", 0x1154: "segmented_to_physical"},
     "ovl3": {
         0x16C8: "reload_for_sprite", 0x16E8: "reload_for_loadtxtr_sprite", 0x16F4: "bg_1cyc",
+        0x1784: "bg_1cyc_clip", 0x17D4: "bg_1cyc_start_position", 0x1A80: "bg_1cyc_seam_load_top",
+        0x1A90: "bg_1cyc_seam_split_row", 0x1AD0: "bg_1cyc_seam_load_split_row",
+        0x1B08: "bg_1cyc_seam_bottom", 0x1B24: "bg_1cyc_seam_load_bottom",
+        0x1D4C: "bg_1cyc_limit_strip", 0x1D90: "bg_1cyc_load_and_draw",
         0x1800: "bg_1cyc_wrap_x", 0x181C: "bg_1cyc_wrap_y", 0x1834: "bg_1cyc_scale",
         0x19CC: "bg_1cyc_load_at", 0x19E4: "bg_1cyc_write_load", 0x1A18: "bg_1cyc_load_strip",
         0x1A4C: "bg_1cyc_load_seam", 0x1B38: "bg_1cyc_wrap_image", 0x1B78: "bg_1cyc_entry",
@@ -96,6 +102,8 @@ S2DEX2 = {
 
 # recursive_filter has no command: slot 14 of the jump table, unused, holds no code address.
 ASPMAIN = {"text": {
+    0x1138: "load_commands_start", 0x1544: "adpcm_predict", 0x1670: "recursive_filter_prepare",
+    0x18E8: "resample_first_positions",
     0x10A0: "start_wait_rdp", 0x10AC: "load_first_commands", 0x10BC: "load_commands_wait",
     0x10C8: "run_command", 0x10EC: "next_command", 0x110C: "task_done", 0x1118: "halt",
     0x1120: "load_commands", 0x114C: "dma_read", 0x1150: "dma_read_wait_semaphore",

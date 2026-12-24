@@ -69,8 +69,8 @@ bytes), so it swaps parts of itself in and out:
 - `<program>_<segment>_<name>` is a routine or loop inside the program. The names are
   our own descriptions, from reading the code; `tools/mp3/rsp_names.py` holds them.
   The same work has the same name in every graphics program.
-- 21 labels keep their address in instruction memory instead, such as
-  `s2dex2_main_1278`. They only skip a few instructions, or their purpose is unclear.
+  Those for the backgrounds of S2DEX2 are the least certain, because nothing was found
+  that runs that program.
 - GNU `as` does not know the vector instructions. `tools/rsp.inc` defines them and
   explains the notation.
 - `bne $6, $0, . + 4 + (0x5 << 2) # label` is a branch into another segment. The label
