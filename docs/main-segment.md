@@ -30,16 +30,18 @@ object file boundaries.
 | `8000A230` | Decompressors |
 | `8000B0A0` | Loading wrappers, random numbers, overlay loader, simple sprite objects |
 | `8000C210` | EEPROM access |
-| `8000CBA0` | Geometry helpers for characters and shadows |
+| `8000CBA0` | Particle emitters and pools |
+| `8000DC24` | Sphere and triangle tests |
 | `8000E3C0` | Main processes |
 | `8000EA10` | Graphics thread |
 | `8000F0A0` | HMF model parser |
 | `80012220` | Cameras |
-| `80013390` | Model engine: skinning, lights, motion, materials, effects |
+| `80013390` | Particle system (faces of a model become camera-facing particles), then the model engine: skinning, lights, motion, materials |
 | `800354A0` | Main thread, heap wrappers, saved values and flags |
 | `800360D0` | Heap allocator |
 | `80036380` | Message bank |
-| `80036610` | Banner lettering, then further model and effect code |
+| `80036610` | Banners: START, FINISH, WON, NEW RECORD, timers and similar lettering |
+| `800453BC` | Mini-game pause, character voices tied to motions, light editor |
 | `80047160` | Scene objects and object processes |
 | `80048128` | Scene manager, pause, sound wrappers |
 | `8004B340` | Views and screen helpers |
@@ -63,6 +65,26 @@ object file boundaries.
 | `800880D0` | Vector, matrix and trigonometry library, angles in degrees |
 
 Both libaudio and n_audio are linked. The game's own players sit on n_audio.
+
+### Banners
+
+`banner_create` fills one of 8 slots with one of 38 types. Types 3 to 9 are START
+and 14 to 20 FINISH, one for each kind of mini-game: 4-player, 1-vs-3, 2-vs-2, duel,
+battle, item and Game Guy. The others are WON with one to four names, LOST, NEW
+RECORD, READY and GO, the timer, and pictures for FINISH, TIME UP, GOAL, DRAW and
+GAME OVER.
+
+### Screen fades
+
+| Type | Shape | Type | Shape |
+|---|---|---|---|
+| 0 | blinds | 7 | Koopa |
+| 1 | circle | 8 | Goomba |
+| 2 | stars | 9 | Shy Guy |
+| 3 | Bowser | `0xA` | Toad with a dice head |
+| 4 | `?` | `0xB` | plain |
+| 5 | `!` | `0xC` | Boo |
+| 6 | Toad | `0xFE` | captured screen |
 
 ## Boot flow
 
@@ -226,8 +248,8 @@ static search, so an address computed in some other way would be missed.
 | Address | Size | Function |
 |---|---|---|
 | `80048EE8` | `0xAC8` | A pause menu drawn with the debug text ("- PAUSE -" and a `>` cursor) |
-| `80062A30` | `0xA24` | Not identified |
-| `80052A90` | `0x348` | Not identified, between the sprite functions |
+| `80062A30` | `0xA24` | Fading out with a mosaic of the screen |
+| `80052A90` | `0x348` | Inserting members into a sprite group |
 | `8006E4A0` | `0x298` | n_audio sequence function, not identified |
 | `80055DBC` | `0x238` | Another way to load sprite data |
 | `80009F64`-`8000A228` | `0x2C4` | Reading a MainFS file as a stream: open, close, get byte, read, seek |

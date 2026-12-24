@@ -13,7 +13,7 @@ The next chunk starts at an even offset.
 
 | Chunk | US count | Content |
 |---|---|---|
-| `MODE` | 1197 | 32 bytes, not parsed |
+| `MODE` | 1197 | 32 bytes. Bit 1 of the word at 4 sets a flag, and the byte at `0x14` selects the rotation order; it is `0x45` in every model |
 | `OBJ1` | 1197 | scene nodes |
 | `COL1` | 1197 | colours |
 | `MAT1` | 1197 | materials |
@@ -39,8 +39,8 @@ rotation in degrees, scale.
 | 0x10 skeleton | 388 | u16 `SKL1` id, TRS |
 | 0x61 point | 3591 | TRS; camera eye, interest and up points, going by their names |
 | 0x3E | 328 | none |
-| 0x5D | 11 | not parsed; a light is a guess |
-| 0x3B | 1 | not parsed |
+| 0x5D camera | 11 | read by the game, not by our tools |
+| 0x3B light | 1 | read by the game, not by our tools |
 
 A node's matrix is T · Rz · Ry · Rx · S. This order is inferred from models that
 assemble correctly.

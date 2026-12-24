@@ -43,7 +43,21 @@ leftovers. The notable ones, also described in
 | `0x8004F23C`, `0x8004F26C` | allocate and free on a process heap |
 | `0x800528EC` | removes sprite group members |
 | `0x80055DBC` | another sprite data loader |
-| `0x80052A90`, `0x80062A30` | not identified |
+| `0x80052A90` | inserts members into a sprite group |
+| `0x80062A30` | screen fade that dissolves into a mosaic |
+| `0x8000CAC0` | overwrites the signature at the start of the EEPROM, which invalidates all save data |
+| `0x80019E84` | leak check: prints the memory blocks that are new since the last call |
+
+Nothing refers to these either. The names are ours, from
+`config/us/symbol_addrs.txt`:
+
+- models: `model_change_attr_all`, `model_change_named_object_attr`, `model_get_override_motion_time`, `model_get_override_motion_length`, `model_blend_object_vertices`, `model_blend_object_pair_vertices`, `model_burst_object_faces`, `model_set_object_vertex_color`, `model_change_motion_attr_select`, `model_is_lod_far`, `model_set_prim_env_color`, `model_disable_lighting`
+- collision maps: `map_is_square`, `map_point_in_face`, `map_draw_rect`, `map_draw_circle`, `map_face_near_circle`, `map_face_list_seek`, `map_face_list_free`
+- motions: `motion_set_frame_step`, `hmf_advance_color_animation`, `hmf_advance_motion`, `hmf_rewind_motion`, `hmf_motion_to_start`, `hmf_motion_to_end`, `hmf_get_motion_time`
+- textures: `hmf_free_palettes`, `texture_replace_with_placeholder`, `texture_animation_get_frame_count`
+
+A light editor (`0x80046728`) and a debug backdrop (`0x8004DF4C`) are called only
+from the unused developer pause menu.
 
 ### In the overlays
 
@@ -130,3 +144,16 @@ Whether each of the other songs and effects is played has not been traced.
   screenshot. Entry 64 of the mini-game table refers to it; whether that entry
   can appear has not been traced.
 - All 35 backgrounds are referenced.
+
+## Code that does not do what it seems meant to
+
+Read from the USA code, not tested in a running game.
+
+- **Board play counter** (`0x80035D1C`): limited to 999 but stored in one byte,
+  so it would wrap to 0 after 255.
+- **LOST banner** (`0x8003E4A4`): reads the character from another field than the
+  one `banner_create` fills, so it would always say MARIO.
+- **Sound reload** (`0x8004B2C0`): the check always answers no, so the reload in
+  the scene loop never runs.
+- **Rotation matrix** (`0x80018978`): one element has the wrong sign. It is only
+  used for models with another rotation order, and there are none.

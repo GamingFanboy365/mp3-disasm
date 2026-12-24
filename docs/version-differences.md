@@ -61,5 +61,6 @@ All assets and messages are those of the USA release. Only code differs:
 
 - The full debug menu has one more entry, `LAST5TURN` (scene 81), and the tidied
   menu leaves the message viewer blank.
+- `rumble_shutdown` turns the motors off; the other versions re-initialise them.
 - It has no development-kit detection constants in its OS library code.
 - After the MainFS comes a small extra table of nine files, at ROM `0x11E4638`.
