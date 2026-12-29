@@ -1,6 +1,7 @@
 # Running on a real GBA
 
-What a real GBA with a flash cart needs beyond an emulator, and where this game does
+What a real GBA with a flash cart needs beyond an emulator (the general list is the
+[checklist](../../docs/GBA-HARDWARE-CHECKLIST.md)), and where this game does
 it. On a real EZ-Flash Omega the game runs and "Return to menu" works. Everything else
 here was tested in mGBA only.
 

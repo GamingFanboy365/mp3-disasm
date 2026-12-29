@@ -115,6 +115,8 @@ board and mini-game. The pages below are about the formats and the code.
 - [Version differences](docs/version-differences.md), prototype included
 - [Emulator tests](docs/emulator-tests.md) of the debug menus, unused code and bugs
 - [Mini-game ROMs](docs/minigame-roms.md): each mini-game on its own, and what it uses
+- [GBA hardware checklist](docs/GBA-HARDWARE-CHECKLIST.md): what a GBA game needs to run
+  on a real console with a flash cart
 - Formats: [sprites](docs/formats/sprite.md), [models](docs/formats/hmf.md),
   [motions](docs/formats/motion.md), [backgrounds](docs/formats/hvq.md),
   [text](docs/formats/text.md), [audio](docs/formats/audio.md),
