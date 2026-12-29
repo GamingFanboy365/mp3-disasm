@@ -39,6 +39,7 @@ enum { KEY_A = 1, KEY_B = 2, KEY_SELECT = 4, KEY_START = 8, KEY_RIGHT = 16, KEY_
 
 /* cartbus.c */
 void cartbus_setup(int force_safe);
+void exit_to_loader(void) __attribute__((noreturn));
 
 /* sound.c */
 enum { MUSIC_NONE, MUSIC_TITLE, MUSIC_PUZZLE, MUSIC_RECORD, MUSIC_OVER };

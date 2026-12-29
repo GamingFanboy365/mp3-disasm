@@ -95,11 +95,12 @@ tools/make_minigame_rom.py rom.z64 coconut-conk
 makes a ROM that holds one mini-game and starts straight into it, out of your own
 ROM. [How it works](docs/minigame-roms.md). Nothing it writes may be shared.
 
-## Puzzle Party Pro on the GBA
+## Mario Puzzle Party Advance
 
-[`gba/puzzle-pro`](gba/puzzle-pro/README.md) is a new Game Boy Advance version of
-Mario's Puzzle Party Pro, with the five best scores on its title screen. It is written in
-C from what the disassembly shows, and takes graphics and sound from your own ROM.
+[`gba/puzzle-party-advance`](gba/puzzle-party-advance/README.md) is a new Game Boy
+Advance version of Mario's Puzzle Party Pro, with the five best scores on its title
+screen. It is written in C from what the disassembly shows, and takes graphics and sound
+from your own ROM.
 
 ## Documentation
 
@@ -126,7 +127,7 @@ config/<version>/   splat configuration and symbol names
 docs/               documentation of formats and code
 wiki/               articles about the game: items, characters, boards, mini-games
 tools/              build, extraction and analysis scripts
-gba/puzzle-pro/     Puzzle Party Pro for Game Boy Advance
+gba/puzzle-party-advance/  Mario Puzzle Party Advance for GBA
 asm/ assets/ build/ generated from your ROM, never committed
 ```
 

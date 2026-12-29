@@ -23,6 +23,8 @@ def library():
         getattr(lib, n).restype = C.c_uint32
         getattr(lib, n).argtypes = [C.c_void_p, C.c_uint32]
     lib.gba_w32.argtypes = lib.gba_w8.argtypes = [C.c_void_p, C.c_uint32, C.c_uint32]
+    lib.gba_pc.restype = C.c_uint32
+    lib.gba_pc.argtypes = [C.c_void_p]
     lib.gba_run.argtypes = [C.c_void_p, C.c_int, C.c_int]
     lib.gba_open.argtypes = [C.c_char_p, C.c_char_p]
     lib.gba_close.argtypes = [C.c_void_p]
@@ -34,7 +36,7 @@ def library():
 class Gba:
     def __init__(self, build, sav=None):
         self.lib = library()
-        rom = HERE.parent / build / "puzzle-pro.gba"
+        rom = HERE.parent / build / "puzzle-party-advance.gba"
         self.core = self.lib.gba_open(str(rom).encode(), str(sav).encode() if sav else None)
         assert self.core, "mGBA did not load " + str(rom)
         nm = subprocess.run(["arm-none-eabi-nm", rom.with_suffix(".elf")], capture_output=True,
@@ -43,6 +45,15 @@ class Gba:
 
     def run(self, frames=1, *keys):
         self.lib.gba_run(self.core, frames, sum(KEYS[k] for k in keys))
+
+    def late(self, frames, step=lambda: None):
+        """How many pictures were not ready in time: the CPU was not yet waiting."""
+        n = 0
+        for _ in range(frames):
+            step()
+            self.run(1)
+            n += self.lib.gba_pc(self.core) > 0x4000
+        return n
 
     def tap(self, *keys, hold=3, wait=3):
         self.run(hold, *keys)

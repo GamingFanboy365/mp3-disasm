@@ -13,3 +13,4 @@ include/
 *.gba
 *.sav
 build-fail/
+build-no-menu/

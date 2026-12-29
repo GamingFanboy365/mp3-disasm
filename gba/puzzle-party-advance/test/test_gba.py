@@ -22,7 +22,7 @@ import make_cartridge                                               # noqa: E402
 
 FAST, SAFE = 0x4317, 0x0003
 WAITCNT, SRAM = 0x04000204, 0x0E000000
-BUILD, FAILING = "build", "build-fail"
+BUILD, FAILING, NO_MENU = "build", "build-fail", "build-no-menu"
 
 
 def temp(name="save.sav", data=None):
@@ -79,8 +79,8 @@ def full_speed(g, frames):
 
 
 def test_header():
-    for b in (BUILD, FAILING):
-        make_cartridge.check((HERE.parent / b / "puzzle-pro.gba").read_bytes())
+    for b in (BUILD, FAILING, NO_MENU):
+        make_cartridge.check((HERE.parent / b / "puzzle-party-advance.gba").read_bytes())
     nm = Gba(BUILD).sym
     return "header right, one save marker, IWRAM ends at %08X" % nm["__bss_end"]
 
@@ -166,7 +166,8 @@ def test_quit():
         assert bot.read(g).ticks > a
         g.tap("START")
         g.run(10)
-        g.tap("SELECT")
+        g.tap("DOWN")
+        g.tap("A")
         g.run(60)
         out.append(table(g, mode)[0][0])
     assert out == [33, 0], out
@@ -291,7 +292,7 @@ def test_stack():
 
 def test_random_keys():
     names = "A B SELECT START RIGHT LEFT UP DOWN R L".split()
-    frames = 0
+    frames = restarts = 0
     for seed in range(6):
         r = random.Random(seed)
         g = Gba(BUILD, temp())
@@ -302,12 +303,94 @@ def test_random_keys():
             before = g.r32("vblanks")
             g.run(n, *keys)
             frames += n
-            assert n - 2 <= g.r32("vblanks") - before <= n + 1, "stopped, seed %d" % seed
+            now = g.r32("vblanks")
+            if now < before:             # "Return to menu" starts the game anew in mGBA
+                restarts += 1
+                g.run(30)
+                continue
+            assert n - 2 <= now - before <= n + 1, "stopped, seed %d" % seed
         assert 0 <= bot.read(g).phase <= bot.OVER and g.picture().std() > 5
         for mode in (0, 1):
             top = [s for s, _ in table(g, mode)]
             assert top == sorted(top, reverse=True) and all(0 <= s <= 99999 for s in top)
-    return "%d frames of random keys, nothing stopped" % frames
+    return "%d frames of random keys, nothing stopped, %d restarts from the menu" % (frames, restarts)
+
+
+def test_no_menu():
+    """The build without "Return to menu": two lines, and nothing in it that could leave."""
+    g = Gba(NO_MENU, temp())
+    assert "exit_to_loader" not in g.sym
+    begin(g)
+    bot.poke(g, "score", 55)
+    for keys, over in ((("DOWN", "DOWN"), False), (("UP",), True)):
+        a = bot.read(g).ticks
+        g.tap("START")
+        g.run(10)
+        for k in keys:
+            g.tap(k)
+        g.tap("A")
+        g.run(60)
+        assert (table(g)[0][0] == 55) == over and (bot.read(g).ticks > a or over)
+    return "two lines in the pause menu, both work"
+
+
+def test_full_screens():
+    """The longest texts and the most objects, on both screens."""
+    g = Gba(BUILD, temp())
+    g.run(60)
+    a = g.sym["save"]
+    for i in range(10):
+        g.w32(a + 8 * i, 99999)
+        g.w8(a + 8 * i + 4, 6)
+    g.tap("UP")
+    g.run(20)
+    out = [g.late(200)]
+    begin(g)
+
+    def crowd():
+        a = g.sym["game"]
+        for c in range(1, 5):
+            for r in range(1, 17):
+                g.w8(a + 40 * c + r, 2 - r % 2)
+        bot.poke(g, "phase", bot.DEAL)
+        bot.poke(g, "count", 9)
+        bot.poke(g, "score", 99999)
+        g.w32("chain_shown", 9)
+        g.w32("chain_left", 60)
+    out.append(g.late(200, crowd))
+    assert max(out) <= 5, "pictures late: %d on the title, %d in the game" % tuple(out)
+    return "%d and %d of 200 pictures late" % tuple(out)
+
+
+def test_loader():
+    """The way back to the menu of an EZ-Flash, with a pretended cartridge: the page
+    write replaces the whole ROM, as on the real one, by a small program."""
+    out = []
+    for mode in (0, 1):
+        sav = temp()
+        g = Gba(BUILD, sav)
+        g.lib.gba_fake_loader.argtypes = [__import__("ctypes").c_void_p]
+        g.lib.gba_fake_loader(g.core)
+        g.run(60)
+        if mode:
+            g.tap("RIGHT")
+        begin(g)
+        bot.poke(g, "score", 44)
+        g.tap("START")
+        g.run(10)
+        g.tap("UP")                      # from the first line to the last
+        g.tap("A")
+        g.run(60)
+        assert g.r32(0x02000000) == 0x600DCAFE, "the menu did not start"
+        state = [g.r32(0x02000000 + 4 * i) & 0xFFFFFFFF for i in range(1, 8)]
+        assert state[0] & 1 == 0 and not any(state[2:6]), "left running: %s" % state
+        assert state[1] & 0xFFFF == 0, "cartridge timing %X" % state[1]
+        g.close()
+        g = Gba(BUILD, sav)
+        g.run(60)
+        out.append(table(g, mode)[0][0])
+    assert out == [44, 0], out
+    return "the menu starts, with interrupts, DMA and sound off; the score is saved first"
 
 
 TESTS = {n[5:]: f for n, f in list(globals().items()) if n.startswith("test_")}

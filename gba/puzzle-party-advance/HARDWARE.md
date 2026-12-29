@@ -5,7 +5,7 @@ it. **Nobody has tried it on a real GBA yet**: everything here was tested in mGB
 
 ## 1. Cartridge header
 
-`make_cartridge.py` writes the logo, title `PUZZLEPRO`, code `CMPE`, the fixed value 0x96
+`make_cartridge.py` writes the logo, title `PUZZLEADV`, code `CMPE`, the fixed value 0x96
 and the checksum into the finished file, then checks that file again.
 
 ## 2. Start-up
@@ -38,7 +38,7 @@ one good copy. Records are written on the result screen, where nothing depends o
 
 ## 5. Memory
 
-`gba.ld` stops the build if IWRAM data go beyond 0x03007500. They end near 0x03001500.
+`gba.ld` stops the build if IWRAM data go beyond 0x03007500. They end near 0x03003D00.
 EWRAM is not used. *Test `stack`:* about 500 bytes of stack are used at most.
 
 ## 6. Interrupts
@@ -51,6 +51,8 @@ Only VBlank is used. The handler acknowledges it in `IF` and in the BIOS word at
 - Video memory, palettes and OAM get only 16-bit and 32-bit writes.
 - OAM, text and display registers change right after VBlank begins. Larger loads happen
   with the screen blanked.
+- Text is drawn into IWRAM, and only the tiles in use are copied. *Test `full_screens`:*
+  no picture is late even with the longest texts and a full board.
 - ROM copies use DMA3 and wait until it has finished. **A trap found here:** writing 0 to
   `DMA3CNT` right after starting it stops the copy, since DMA starts two cycles later.
 - The sound DMAs are stopped before their source changes. When the music loops, the new
@@ -61,6 +63,32 @@ Only VBlank is used. The handler acknowledges it in `IF` and in the BIOS word at
 Thumb from ROM, ARM from IWRAM, long calls between them. No pointer is cast to a wider
 type unless its data are aligned.
 
+## 9. Return to the menu
+
+`exit_to_loader` in `cartbus.c` turns off interrupts, DMA, timer and sound, and sets the
+slow cartridge timing. Then it makes six writes, which on an EZ-Flash IV or Omega unlock
+the page register and select page 0x8000, the cartridge's own loader:
+
+| Address | Value |
+|---|---|
+| 0x09FE0000 | 0xD200 |
+| 0x08000000 | 0x1500 |
+| 0x08020000 | 0xD200 |
+| 0x08040000 | 0x1500 |
+| 0x09880000 | page |
+| 0x09FC0000 | 0x1500 |
+
+After the last write the game is gone from the address space, so all of this runs from
+IWRAM. The BIOS then clears memory and registers and restarts. The records are saved
+before.
+
+The sequence is the one in EZ-Flash's published Omega kernel; the emulator PocketNES
+leaves in the same way.
+
+*Test `loader`:* a pretended cartridge swaps the whole ROM for a small program after
+exactly these writes; that program starts and finds the hardware quiet. Whether a real
+EZ-Flash shows its menu has not been tried.
+
 ## Before a release
 
 | Test | State |
@@ -69,6 +97,7 @@ type unless its data are aligned.
 | mGBA, fresh start, full speed | passes |
 | Forced-failure build, Select at power-on | passes, slow timing used |
 | Save, power off, load; old and broken saves | passes |
+| Return to the menu | passes with a pretended EZ-Flash |
 | Same source and ROM give the same file | yes |
 | A second compiler version | not tried, only GCC 13.2 |
 | VBA-M or another emulator | not tried |

@@ -42,7 +42,7 @@ best five beside the board; places 2 to 5 use the save space of other mini-games
 records, which this ROM does not need. With `--endless` the clock stands still, and the
 score counts when the board is full.
 
-There is also a [version for Game Boy Advance](../gba/puzzle-pro/README.md), written
+There is also a [version for Game Boy Advance](../gba/puzzle-party-advance/README.md), written
 anew.
 
 ## How it works
@@ -96,7 +96,7 @@ did, models that come later may be missing.
 This also tells how hard a new version for a weaker console would be. The code cannot be
 compiled for one: it is N64 machine code and calls the N64's 3D engine all the time. A
 mini-game has to be written anew, as was done for
-[Puzzle Party Pro on the GBA](../gba/puzzle-pro/README.md). The two puzzle games (31 and
+[Mario Puzzle Party Advance](../gba/puzzle-party-advance/README.md). The two puzzle games (31 and
 72) suit that best: they are the only ones without 3D models of their own.
 
 | No. | Mini-game | Kind | Instructions | Floating-point | Models |
@@ -177,6 +177,7 @@ mini-game has to be written anew, as was done for
 
 Every ROM of the USA version was run in Mupen64Plus from the explanation through the start
 of the mini-game with random input, most of them until the mini-game had ended and the ROM
-had started over. A trace of all file loads checked that no mini-game asks for a file that
+had started over. Those of Europe, Japan and the prototype ran for 4,000 frames each, which is
+past the start of the mini-game but not always to its end. A trace of all file loads checked that no mini-game asks for a file that
 was left out.
 They were not played properly, not tried on a real N64, and only in one emulator.

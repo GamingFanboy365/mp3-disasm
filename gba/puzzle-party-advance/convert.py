@@ -24,7 +24,8 @@ PUZZLE = 64                              # directory of the puzzle's graphics
 FONT = 0, 44
 SONG_PUZZLE, SONG_TITLE, SONG_RECORD, SONG_OVER = 0x38, 0x10, 0x65, 0x6A
 BANNER = 12                              # directory of the large lettering
-WORDS = dict(MARIOS="Mario's", TITLE="Puzzle Party Pro", PAUSE="Pause", GAME_OVER="Game Over",
+WIDTHS = dict(us=0xA2D94, eu=0xA2C24, jp=0x9DD84, proto=0xA38E4)       # win_char_widths
+WORDS = dict(TITLE_1="Mario Puzzle Party", TITLE_2="Advance", PAUSE="Pause", GAME_OVER="Game Over",
              TIME_UP="Time Up!", NEW_RECORD="New Record!", TOP_5="Top 5!")
 CHARS = " !'+-.0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz<>^~"
 
@@ -130,6 +131,7 @@ class Art:
         raw = np.frombuffer(b, np.uint8, offset=start)
         raw = raw[:len(raw) // 60 * 60].reshape(-1, 12, 5)
         self.glyphs = np.stack([raw >> 4, raw & 15], -1).reshape(-1, 12, 10)
+        self.widths = rom.data[WIDTHS[rom.version]:][:256]
         # the Japanese ROM lacks the comma before the small letters
         self.small = BANNER, 36 if rom.version == "jp" else 37
 
@@ -137,21 +139,28 @@ class Art:
         s = sprite.parse(self.fs[d][i].read())
         return Image.fromarray(s.frames[frame].image)
 
+    @staticmethod
+    def code(ch):
+        return {" ": 0x20, "!": 0xC2, "'": 0x5C, "+": 0x3C, "-": 0x3D, ".": 0x85, ":": 0x7B,
+                "~": 0xFF, "^": 0xFF, "<": 0xFF, ">": 0xFF}.get(ch, ord(ch))
+
     def glyph(self, ch):
         """A character of the message font: 0, 8 (half) or 15."""
-        codes = {"!": 0xC2, "'": 0x5C, "+": 0x3C, "-": 0x3D, ".": 0x85, ":": 0x7B,
-                 "~": 0xFF, "^": 0xFF, "<": 0xFF, ">": 0xFF}
         if ch == " ":
             return np.zeros((12, 10), np.uint8)
-        g = self.glyphs[codes.get(ch, ord(ch)) - 0x30]
+        g = self.glyphs[self.code(ch) - 0x30]
         if ch in "^<>":                  # the font has only the arrow down
             ys, xs = np.nonzero(g)
             a = g[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
             a = a[::-1] if ch == "^" else a.T[:, ::-1] if ch == "<" else a.T
             g = np.zeros_like(g)
-            y = (12 - a.shape[0]) // 2
+            y = (14 - a.shape[0]) // 2   # level with the middle of the capitals
             g[y:y + a.shape[0], :a.shape[1]] = a
         return g
+
+    def width(self, ch):
+        """How far the N64 moves on after a character."""
+        return 10 if ch in "<>^~" else self.widths[self.code(ch)]
 
     def banner(self, text):
         """Lettering as banner_text_create sets it, with the same spacing."""
@@ -261,7 +270,7 @@ class Output:
         (self.path / (name + ".bin")).write_bytes(data)
         self.asm += ["    .balign 4", "    .global %s" % name, "%s:" % name,
                      '    .incbin "%s.bin"' % name]
-        size = len(data) // {"uint32_t": 4, "uint16_t": 2, "int8_t": 1}[kind]
+        size = len(data) // {"uint32_t": 4, "uint16_t": 2, "uint8_t": 1, "int8_t": 1}[kind]
         self.h.append("extern const %s %s[%d];" % (kind, name, size))
         self.total += len(data)
 
@@ -286,35 +295,26 @@ def graphics(art, out):
         out.add(name + "_map", m, "uint16_t")
         out.add(name + "_pal", rgb555(pal), "uint16_t")
 
-    faces, face_pals, icons, icon_pals = [], [], [], []
+    faces, face_pals = [], []
     for i in range(8):
         im = art.sprite(PUZZLE, 5 + i)
         ix, pal = with_holes(pad(im, 56, 56, 3, 3), 63, True)
         faces.append(tiles(np.where(ix, ix + 64, 0), 8))
         face_pals.append(rgb555(pal))
-        small = im.convert("RGBa").resize((16, 16), Image.Resampling.LANCZOS).convert("RGBA")
-        ix, pal = with_holes(small, 15)
-        icons.append(tiles(ix, 4))
-        icon_pals.append(rgb555(pal))
     out.add("face_tiles", b"".join(faces))
     out.add("face_pals", np.array(face_pals), "uint16_t")
 
     font = []
     for ch in CHARS:
-        m = np.zeros((16, 8), np.uint8)
-        g = art.glyph(ch)
-        cols = np.nonzero(g.any(0))[0]
-        if len(cols):
-            g = g[:, cols[0]:cols[-1] + 1]
-            g = g[:, (g.shape[1] - 8 + 1) // 2:][:, :8] if g.shape[1] > 8 else g
-            x = (8 - g.shape[1]) // 2
-            m[2:14, x:x + g.shape[1]] = g
-        edge = np.zeros(m.shape, bool)
-        edge[1:, 1:] |= m[:-1, :-1] > 0
-        edge[1:] |= m[:-1] > 0
-        edge[:, 1:] |= m[:, :-1] > 0
-        font.append(tiles(np.select([m > 8, m > 0, edge], [1, 3, 2]), 4))
-    out.add("font_tiles", b"".join(font))
+        m = np.zeros((14, 16), np.uint8)  # with an outline, so one dot up and left
+        m[1:13, 1:11] = art.glyph(ch)
+        edge = np.pad(grow(art.glyph(ch) > 0), ((0, 0), (0, 4)))
+        v = np.select([m > 8, m > 0, edge], [1, 3, 2]).astype(np.uint8)
+        font.append((v[:, ::2] | v[:, 1::2] << 4).astype(np.uint8).tobytes())
+    out.add("font_glyphs", b"".join(font))
+    out.add("font_widths", bytes(art.width(ch) for ch in CHARS), "uint8_t")
+    rows = np.nonzero(art.glyph("H").any(1))[0]
+    out.define("CAPITAL_MIDDLE", int(rows[0] + rows[-1] + 1) // 2)
 
     # words in large letters: an even number of tiles wide, the word in the middle
     strips = []
@@ -386,11 +386,8 @@ def graphics(art, out):
         base = np.percentile(a, 70, axis=0) + 24
         pals.append(rgb555(np.vstack([[0, 0, 0], [np.minimum(255, base * (0.35 + k / 14 * 0.9))
                                                   for k in range(15)]])))
-    put("ICON", np.zeros((0, 8), int))
-    obj += icons
     out.add("obj_tiles", b"".join(obj))
     out.add("obj_pal", np.array(pals), "uint16_t")
-    out.add("icon_pal", np.array(icon_pals), "uint16_t")
     codes = np.zeros(128, "<u2")
     for i, ch in enumerate(CHARS):
         codes[ord(ch)] = i
@@ -434,7 +431,10 @@ def main():
                      NEXT_X=(NEXT_BOX[0] + NEXT_BOX[2]) // 2, NEXT_Y=(NEXT_BOX[1] + NEXT_BOX[3]) // 2,
                      FACE_X=FACE[0], FACE_Y=FACE[1], TITLE_FACE_X=TITLE_FACE[0],
                      TITLE_FACE_Y=TITLE_FACE[1], SCORE_X=SCORE_BOX[0], SCORE_Y=SCORE_BOX[1],
-                     TIME_X=TIME_BOX[0], TIME_Y=TIME_BOX[1], LIST_X=LIST_BOX[0],
+                     SCORE_RIGHT=SCORE_BOX[2], SCORE_BOTTOM=SCORE_BOX[3],
+                     TIME_X=TIME_BOX[0], TIME_Y=TIME_BOX[1], TIME_RIGHT=TIME_BOX[2],
+                     TIME_BOTTOM=TIME_BOX[3], LIST_X=LIST_BOX[0], LIST_RIGHT=LIST_BOX[2],
+                     LIST_BOTTOM=LIST_BOX[3],
                      LIST_Y=LIST_BOX[1]).items():
         out.define(n, v)
     graphics(Art(rom), out)

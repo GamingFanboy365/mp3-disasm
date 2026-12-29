@@ -65,7 +65,7 @@ second). `sfx_channel_run_script` runs them through a table at `0x800A67E0` (USA
 
 The nine curves are lists of (time, value) that command `23` plays as pitch.
 
-`gba/puzzle-pro/sound_from_rom.py` plays the scripts that the puzzle needs. It leaves out
+`gba/puzzle-party-advance/sound_from_rom.py` plays the scripts that the puzzle needs. It leaves out
 panning, reverb, slides, curves, random changes and variables.
 
 ## FXD0: reverb

@@ -1,11 +1,12 @@
-# Mario's Puzzle Party Pro for Game Boy Advance
+# Mario Puzzle Party Advance
 
-A new GBA version of the puzzle from the N64 game's mini-game room. The program is
+A new Game Boy Advance version of Mario's Puzzle Party Pro, the puzzle from the N64
+game's mini-game room. The program is
 written from scratch in C after the rules in the N64 code. Graphics and sound come
 out of your own Mario Party 3 ROM when you build it, so nothing of Nintendo's is in
 this folder, except for the boot logo that every GBA cartridge must contain.
 
-- **Title screen** with the five best scores of each mode and the character of each.
+- **Title screen** with the five best scores of each mode and who set them.
 - **Endless** goes on until the board is full; every score counts.
 - **3 Minutes** is the mode of the N64 game. As there, a round counts only if you last
   until the time is up.
@@ -20,7 +21,7 @@ You need `arm-none-eabi-gcc` with newlib, `make`, Python 3.9 or later with `nump
 make ROM=/path/to/mario-party-3.z64
 ```
 
-The game is `build/puzzle-pro.gba` (4 MB). It holds Nintendo's graphics and music, so it
+The game is `build/puzzle-party-advance.gba` (4 MB). It holds Nintendo's graphics and music, so it
 is for your own use: do not share or commit it. The USA, Europe and prototype ROMs give
 the same file; with the Japanese one the lettering differs a little.
 
@@ -29,12 +30,18 @@ the same file; with the Japanese one the lettering differs a little.
 | Key | Title | Game |
 |---|---|---|
 | Left, Right | mode | move |
-| Up | character | drop at once |
-| Down | character | fall faster |
-| A, B | A starts | swap the two colours |
+| Up | character | drop at once; line in the pause menu |
+| Down | character | fall faster; line in the pause menu |
+| A, B | A starts | swap the two colours; in the pause menu A chooses, B goes on |
 | R | | drop at once |
 | Start | start | pause; again to go on |
-| Select | | quit, during the pause |
+
+The pause menu has **Continue**, **Title screen** and **Return to menu**. The last one goes
+back to the menu of an EZ-Flash IV or Omega; elsewhere it starts the game anew. Either way
+out of an endless game keeps its score.
+
+For other cartridges and for emulators, `make MENU=no ROM=...` makes a build without that
+line: `build-no-menu/puzzle-party-advance.gba`. Both builds use the same save file.
 
 **White screen on a real GBA?** Hold Select while you switch it on. That forces the slow
 cartridge timing; see [HARDWARE.md](HARDWARE.md#3-cartridge-speed).
@@ -60,14 +67,14 @@ They are those of the N64 code (overlay 31, `mg_marios_puzzle_party`):
 | `main.c` | screens, drawing, keys |
 | `sound.c` | music and effects by DMA |
 | `save.c` | records in SRAM |
-| `cartbus.c`, `crt0.S`, `gba.ld` | cartridge speed, start-up, memory layout |
+| `cartbus.c`, `crt0.S`, `gba.ld` | cartridge speed, return to the menu, start-up, memory layout |
 | `convert.py`, `sound_from_rom.py` | make graphics and sound from the ROM |
 | `make_cartridge.py` | writes and checks the cartridge header |
 | `test/` | tests |
 
 The lettering is the N64 game's own: the headings are set from the letters and with the
-spacing of the explanation screen, the rest is the font of the messages. On the N64 the
-title is one line of 252 pixels. The GBA's screen has 240, so here it takes two.
+spacing of the explanation screen, the rest is the font of the messages with its own
+letter widths, drawn dot by dot.
 
 The background is scaled from 320 to 240 pixels and uses 128 colours, chosen so that the
 rainbow keeps its own.
@@ -85,4 +92,4 @@ make test ROM=/path/to/mario-party-3.z64
 This needs `gcc` and the mGBA library (`libmgba-dev`) as well. It plays 3000 random
 games against the rules on the computer, then tests the finished cartridge in mGBA:
 records, both modes, damaged saves, a start with garbage in every register, sound,
-stack depth and speed.
+stack depth, speed and the return to the menu.

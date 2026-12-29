@@ -92,3 +92,56 @@ void gba_restart_dirty(struct mCore *c)
     ARMWritePC(cpu);
 }
 uint32_t gba_pc(struct mCore *c) { return ((struct ARMCore *)c->cpu)->gprs[15]; }
+
+/* A pretended EZ-Flash. Its page register opens after the same writes as the real
+ * one's; page 0x8000 then shows a program that notes in EWRAM how it was started. */
+static const uint32_t menu[] = {
+    0xE3A00402,  /* mov r0, #0x02000000 */
+    0xE3A01404,  /* mov r1, #0x04000000 */
+    0xE2812F82,  /* add r2, r1, #0x208    IME */
+    0xE5923000, 0xE5803004,
+    0xE2812F81,  /* add r2, r1, #0x204    WAITCNT */
+    0xE5923000, 0xE5803008,
+    0xE59130B8, 0xE580300C,  /* DMA 0-3 control */
+    0xE59130C4, 0xE5803010,
+    0xE59130D0, 0xE5803014,
+    0xE59130DC, 0xE5803018,
+    0xE5913084, 0xE580301C,  /* sound */
+    0xE59F3004,  /* ldr r3, [pc, #4] */
+    0xE5803000,
+    0xEAFFFFFE,  /* b . */
+    0x600DCAFE
+};
+static void (*real_store16)(struct ARMCore *, uint32_t, int16_t, int *);
+static int unlocked;
+
+static void ez_store16(struct ARMCore *cpu, uint32_t a, int16_t v, int *cycles)
+{
+    static const struct { uint32_t a; uint16_t v; } want[6] = {
+        { 0x09FE0000, 0xD200 }, { 0x08000000, 0x1500 }, { 0x08020000, 0xD200 },
+        { 0x08040000, 0x1500 }, { 0x09880000, 0x8000 }, { 0x09FC0000, 0x1500 }
+    };
+    struct GBA *gba = (struct GBA *)cpu->master;
+    if (a >> 24 < 8 || a >> 24 > 13) {
+        real_store16(cpu, a, v, cycles);
+        return;
+    }
+    unlocked = a == want[unlocked].a && (uint16_t)v == want[unlocked].v ? unlocked + 1 : 0;
+    if (unlocked == 6) {
+        uint32_t *rom = malloc(0x2000000);   /* undefined instructions but for the menu */
+        memset(rom, 0xE7, 0x2000000);
+        memcpy(rom, menu, sizeof menu);
+        gba->memory.rom = rom;
+        gba->memory.romSize = 0x2000000;
+        gba->memory.romMask = 0x1FFFFFF;
+        unlocked = 0;
+    }
+}
+
+void gba_fake_loader(struct mCore *c)
+{
+    struct ARMCore *cpu = c->cpu;
+    real_store16 = cpu->memory.store16;
+    cpu->memory.store16 = ez_store16;
+    unlocked = 0;
+}

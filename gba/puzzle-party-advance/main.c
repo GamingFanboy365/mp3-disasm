@@ -1,4 +1,4 @@
-/* Mario's Puzzle Party Pro for the Game Boy Advance: screens, drawing, controls.
+/* Mario Puzzle Party Advance: screens, drawing, controls.
  * The rules are in rules.c and run 30 times a second; the picture is drawn 60
  * times, with the pieces half way between two ticks on every other frame. */
 #include "hw.h"
@@ -7,16 +7,18 @@
 
 /* Video memory: tiles in 0x0000-0xDFFF, the three maps above. */
 enum {
-    FACE_TILES = 0x9600, BLANK_TILE = 0xA240, FONT_TILES = 0xA280,
+    FACE_TILES = 0x9600, BLANK_TILE = 0xA240, TEXT_TILES = 0xA280,
+    WORD_TILES = 0xE000 - sizeof word_tiles,
     MAP_SCENE = 28, MAP_FACE = 29, MAP_TEXT = 30,
-    FONT_FIRST = (FONT_TILES - 0x8000) / 32,
-    WORD_FIRST = FONT_FIRST + sizeof font_tiles / 32
+    TEXT_FIRST = (TEXT_TILES - 0x8000) / 32, WORD_FIRST = (WORD_TILES - 0x8000) / 32,
+    TEXT_COUNT = WORD_FIRST - TEXT_FIRST
 };
-enum { WHITE, YELLOW, GREY, WORDS };     /* text palettes */
-enum { PAL_THWOMP = 7, PAL_DIGITS = 8, PAL_SHARDS = 9, PAL_ICONS = 8 };
+enum { WHITE, YELLOW, GREY };            /* text colours */
+enum { PAL_WORDS = 3 };
+enum { PAL_THWOMP = 7, PAL_DIGITS = 8, PAL_SHARDS = 9 };
 
 static const char *const names[8] = {
-    "MARIO", "LUIGI", "PEACH", "YOSHI", "WARIO", "DK", "WALUIGI", "DAISY"
+    "Mario", "Luigi", "Peach", "Yoshi", "Wario", "DK", "Waluigi", "Daisy"
 };
 
 volatile uint32_t vblanks;
@@ -46,23 +48,95 @@ static void copy(volatile void *to, const void *from, unsigned bytes)
         ;
 }
 
-static void print(int x, int y, const char *s, int color)
+/* Text is drawn dot by dot, with the letter widths of the N64 game. Only the tiles
+ * that it touches exist: they are handed out as needed, and tile 0 stays empty. */
+static uint32_t text_tiles[TEXT_COUNT][8];
+static int text_used = 1;
+
+static IWRAM_CODE int draw_char(int x, int y, int c, uint32_t color)
 {
-    for (; *s; s++, x++) {
-        int t = FONT_FIRST + 2 * char_index[(uint8_t)*s & 127];
-        if (x < 0 || x > 29)
+    const uint32_t *glyph = font_glyphs + 28 * c;
+    int shift = (x & 7) * 4;
+    for (int row = 0; row < 14; row++, y++) {
+        uint32_t a = *glyph++, b = *glyph++;
+        uint32_t w[3] = { a << shift, b << shift, 0 };
+        if (!(a | b))
             continue;
-        text_map[y * 32 + x] = t | color << 12;
-        text_map[y * 32 + x + 32] = (t + 1) | color << 12;
+        if (shift) {
+            w[1] |= a >> (32 - shift);
+            w[2] = b >> (32 - shift);
+        }
+        for (int i = 0; i < 3 && (i == 0 || w[1] | w[2]); i++) {
+            uint32_t v = w[i], letter, full, *line;
+            int column = (x >> 3) + i, t;
+            uint16_t *cell = &text_map[(y >> 3) * 32 + column];
+            if (!v || column < 0 || column > 29 || y < 0 || y > 159)
+                continue;
+            t = *cell - TEXT_FIRST;
+            if (!t) {
+                if (text_used == TEXT_COUNT)
+                    continue;
+                t = text_used++;
+                *cell = TEXT_FIRST + t;
+                for (int k = 0; k < 8; k++)
+                    text_tiles[t][k] = 0;
+            } else if (t < 0 || t >= TEXT_COUNT) {
+                continue;                /* large letters are there */
+            }
+            /* The outline, value 2, gives way to what is there; the letter does not. */
+            line = &text_tiles[t][y & 7];
+            letter = v & 0x11111111;
+            full = (*line | *line >> 1) & 0x11111111;
+            v = (v & letter * 15) | (v & 0x22222222 & ~(full * 15));
+            *line = (*line & ~(letter * 15)) | v | letter * color * 4;
+        }
     }
+    return font_widths[c];
 }
 
-static void print_centered(int y, const char *s, int color)
+/* y is the middle of the capital letters. */
+static void print(int x, int y, const char *s, int color)
+{
+    for (; *s; s++)
+        x += draw_char(x - 1, y - CAPITAL_MIDDLE - 1, char_index[(uint8_t)*s & 127], color);
+}
+
+static int text_width(const char *s)
 {
     int n = 0;
-    while (s[n])
-        n++;
-    print(15 - n / 2, y, s, color);
+    for (; *s; s++)
+        n += font_widths[char_index[(uint8_t)*s & 127]];
+    return n;
+}
+
+static void print_centered(int x, int y, const char *s, int color)
+{
+    print(x - text_width(s) / 2, y, s, color);
+}
+
+/* "text" and a number of at least so many digits; returns the end */
+static char *compose(char *to, const char *text, unsigned v, int digits)
+{
+    char b[10];
+    int n = 0;
+    while (*text)
+        *to++ = *text++;
+    do
+        b[n++] = '0' + v % 10;
+    while ((v /= 10) || n < digits);
+    while (n)
+        *to++ = b[--n];
+    *to = 0;
+    return to;
+}
+
+/* x is the right end */
+static void print_number(int x, int y, unsigned v, const char *unit, int color)
+{
+    char b[24], *p = compose(b, "", v, 1);
+    while ((*p++ = *unit++))
+        ;
+    print(x - text_width(b), y, b, color);
 }
 
 /* A word in the large letters: its first tile << 8 | its width, both in tiles. */
@@ -70,37 +144,16 @@ static void print_word(int y, int word)
 {
     int w = word & 255, t = WORD_FIRST + (word >> 8);
     for (int i = 0; i < w; i++) {
-        text_map[y * 32 + 15 - w / 2 + i] = (t + i) | WORDS << 12;
-        text_map[y * 32 + 47 - w / 2 + i] = (t + i + WORD_ROW) | WORDS << 12;
+        text_map[y * 32 + 15 - w / 2 + i] = (t + i) | PAL_WORDS << 12;
+        text_map[y * 32 + 47 - w / 2 + i] = (t + i + WORD_ROW) | PAL_WORDS << 12;
     }
-}
-
-static void print_number(int x, int y, unsigned v, int width, int color)
-{
-    char b[8];
-    b[width] = 0;
-    for (int i = width - 1; i >= 0; i--) {
-        b[i] = v || i == width - 1 ? '0' + v % 10 : ' ';
-        v /= 10;
-    }
-    print(x, y, b, color);
-}
-
-static void print_number_centered(int y, unsigned v, int color)
-{
-    char b[8];
-    int i = 7;
-    b[7] = 0;
-    do
-        b[--i] = '0' + v % 10;
-    while ((v /= 10) && i);
-    print_centered(y, b + i, color);
 }
 
 static void clear_text(void)
 {
     for (int i = 0; i < 32 * 20; i++)
-        text_map[i] = FONT_FIRST;
+        text_map[i] = TEXT_FIRST;
+    text_used = 1;
 }
 
 /* size: shape << 2 | size as in the OAM attributes */
@@ -154,6 +207,7 @@ static void show(void)
     __asm__ volatile("swi 0x05" ::: "r0", "r1", "r2", "r3", "memory");
     copy(OAM, oam, sizeof oam);
     copy(VRAM + MAP_TEXT * 0x400, text_map, sizeof text_map);
+    copy(VRAM + TEXT_TILES / 2, text_tiles, text_used * 32);
     BLDCNT = fade ? 0xFF : 0xFA;
     BLDY = fade ? fade : dark;
     show_box();
@@ -198,15 +252,15 @@ static void fade_in(void)
 
 static void video_init(void)
 {
-    /* letters, their shadow, their half-tones */
-    static const uint16_t text_pal[3][4] = {
-        { 0, 0x7FFF, 0x1C42, 0x5AD6 }, { 0, 0x1F7F, 0x1C42, 0x1E57 }, { 0, 0x4E73, 0x1C42, 0x3DCF }
+    /* for each text colour: nothing, letters, their outline, their half-tones */
+    static const uint16_t text_pal[12] = {
+        0, 0x7FFF, 0x1C42, 0x5AD6, 0, 0x1F7F, 0x1C42, 0x1E57, 0, 0x4E73, 0x1C42, 0x3DCF
     };
     /* no DMA with a fixed source: plain halfword writes are quick enough here */
     for (int i = 0; i < 0x400; i++) {
         VRAM[MAP_FACE * 0x400 + i] = (BLANK_TILE - 0x8000) / 64;
         VRAM[MAP_SCENE * 0x400 + i] = 0;
-        VRAM[MAP_TEXT * 0x400 + i] = FONT_FIRST;
+        VRAM[MAP_TEXT * 0x400 + i] = TEXT_FIRST;
     }
     for (int i = 0; i < 32; i++)
         VRAM[BLANK_TILE / 2 + i] = 0;
@@ -215,13 +269,12 @@ static void video_init(void)
             VRAM[MAP_FACE * 0x400 + y * 32 + x] = (FACE_TILES - 0x8000) / 64 + y * 7 + x;
     for (int i = 0; i < 256; i++)
         PAL_BG[i] = 0;
-    for (int p = 0; p < 3; p++)
-        for (int i = 0; i < 4; i++)
-            PAL_BG[p * 16 + i] = text_pal[p][i];
+    for (int i = 0; i < 12; i++)
+        PAL_BG[i] = text_pal[i];
     PAL_BG[0] = 0x75C7;                  /* the rim of the box; hidden elsewhere */
-    copy(PAL_BG + WORDS * 16, word_pal, sizeof word_pal);
-    copy(VRAM + FONT_TILES / 2, font_tiles, sizeof font_tiles);
-    copy(VRAM + (FONT_TILES + sizeof font_tiles) / 2, word_tiles, sizeof word_tiles);
+    copy(PAL_BG + PAL_WORDS * 16, word_pal, sizeof word_pal);
+    copy(VRAM + TEXT_TILES / 2, text_tiles, 32);
+    copy(VRAM + WORD_TILES / 2, word_tiles, sizeof word_tiles);
     copy(VRAM + 0x8000, obj_tiles, sizeof obj_tiles);
     BGCNT(0) = 0 | 2 << 2 | MAP_TEXT << 8;
     BGCNT(1) = 1 | 2 << 2 | 0x80 | MAP_FACE << 8;
@@ -237,63 +290,56 @@ static unsigned dice(void)
     return s >> 16;
 }
 
+enum { LINE = 16, LIST_MIDDLE = (LIST_Y + LIST_BOTTOM + 1) / 2, NAME_X = 190 };
+
+/* The line with the mode and the five places, in the middle of their box. */
+static int list_line(int n) { return LIST_MIDDLE - 5 * LINE / 2 + n * LINE; }
+
 static void draw_title(int mode, int face, int mark)
 {
+    int middle = (LIST_X + LIST_RIGHT + 1) / 2, y = list_line(0);
+    char b[4];
+
     clear_text();
-    print_word(0, WORD_MARIOS);
-    print_word(2, WORD_TITLE);
-    print(4, 5, mode == MODE_ENDLESS ? "<  ENDLESS  >" : "< 3 MINUTES >", YELLOW);
+    print_word(0, WORD_TITLE_1);
+    print_word(2, WORD_TITLE_2);
+    print_centered(middle, y, mode == MODE_ENDLESS ? "Endless" : "3 Minutes", YELLOW);
+    print(LIST_X + 14, y, "<", YELLOW);
+    print(LIST_RIGHT - 20, y, ">", YELLOW);
     for (int i = 0; i < PLACES; i++) {
         const Record *r = &save.top[mode][i];
         int color = i == mark ? YELLOW : r->score ? WHITE : GREY;
-        print_number(3, 7 + 2 * i, i + 1, 1, color);
+        y = list_line(i + 1);
+        compose(b, "", i + 1, 1);
+        print(LIST_X + 14, y, b, color);
         if (r->score) {
-            print_number(9, 7 + 2 * i, r->score, 5, color);
-            print(14, 7 + 2 * i, "pts", color);
+            print_number(LIST_RIGHT - 12, y, r->score, " pts", color);
+            print(LIST_X + 30, y, names[r->face], color);
         } else {
-            print(9, 7 + 2 * i, "-----", color);
+            print(LIST_RIGHT - 12 - text_width("-----"), y, "-----", color);
         }
     }
-    int n = 0;
-    while (names[face][n])
-        n++;
-    print(24 - (n + 1) / 2, 15, names[face], WHITE);
-    print(23, 6, "^", YELLOW);
-    print(23, 17, "~", YELLOW);
+    print_centered(NAME_X, 126, names[face], WHITE);
+    print_centered(NAME_X, 57, "^", YELLOW);
+    print_centered(NAME_X, 140, "~", YELLOW);
 }
 
 static void title(int mark)
 {
-    struct { int16_t x, y; uint8_t color, speed; } rain[7];
-    int blink = 0, leaving = 0;
+    int blink = 0, leaving = 0, shown = -1;
 
     load_scene(title_tiles, sizeof title_tiles, title_map, title_pal);
-    copy(PAL_OBJ + PAL_ICONS * 16, icon_pal, sizeof icon_pal);
     place_face(TITLE_FACE_X, TITLE_FACE_Y, save.face);
-    for (int i = 0; i < 7; i++) {
-        rain[i].x = 146 + i * 13;
-        rain[i].y = dice() % 176 - 16;
-        rain[i].color = dice() % COLORS;
-        rain[i].speed = 1 + (i * 5 & 1);
-    }
     music_play(MUSIC_TITLE);
     fade_in();
     while (leaving < 16) {
-        draw_title(save.mode, save.face, mark);
-        if (leaving ? leaving & 2 : (blink++ & 63) < 44)
-            print(10, 18, "PRESS START", WHITE);
-        for (int i = 0; i < PLACES; i++) {
-            const Record *r = &save.top[save.mode][i];
-            if (r->score)
-                object(46, 56 + 16 * i, T_ICON + 4 * r->face, PAL_ICONS + r->face, O_16x16, 1);
-        }
-        for (int i = 0; i < 7; i++) {
-            if ((rain[i].y += rain[i].speed) > 160) {
-                rain[i].y = -16;
-                rain[i].color = dice() % COLORS;
-            }
-            object(rain[i].x, rain[i].y, T_BLOCK + 4 * rain[i].color, rain[i].color, O_16x16, 2);
-        }
+        int start = leaving ? leaving & 2 : (blink++ & 63) < 44;
+        int now = save.mode | save.face << 1 | (mark + 1) << 4 | !!start << 7;
+        if (now != shown)                /* all that text takes most of a frame */
+            draw_title(save.mode, save.face, mark);
+        if (now != shown && start)
+            print_centered(120, 151, "Press Start", WHITE);
+        shown = now;
         if (leaving)
             fade = ++leaving;
         else if (fade)
@@ -407,25 +453,28 @@ static void draw_board(const Game *g, int late)
 
 static void draw_panel(const Game *g)
 {
+    enum {
+        SCORE_MIDDLE = (SCORE_Y + SCORE_BOTTOM + 1) / 2, SCORE_END = SCORE_RIGHT - 12,
+        TIME_MIDDLE = (TIME_Y + TIME_BOTTOM + 1) / 2, TIME_CENTER = (TIME_X + TIME_RIGHT + 1) / 2
+    };
     unsigned best = save.top[g->mode][0].score, score = g->score;
+    char b[24];
+
     clear_text();
-    print_number(22, 1, best > score ? best : score, 5, YELLOW);
-    print_number(22, 3, score, 5, WHITE);
+    print_number(SCORE_END, SCORE_MIDDLE - LINE / 2, best > score ? best : score, "", YELLOW);
+    print_number(SCORE_END, SCORE_MIDDLE + LINE / 2, score, "", WHITE);
     if (g->mode == MODE_TIMED) {
         int s = (g->time + 29) / 30;
-        print(20, 8, "TIME", WHITE);
-        print_number(25, 8, s / 60, 1, s <= 10 ? YELLOW : WHITE);
-        print(26, 8, ":", WHITE);
-        print_number(27, 8, s / 10 % 6, 1, s <= 10 ? YELLOW : WHITE);
-        print_number(28, 8, s % 10, 1, s <= 10 ? YELLOW : WHITE);
+        compose(compose(b, "Time  ", s / 60, 1), ":", s % 60, 2);
+        print_centered(TIME_CENTER, TIME_MIDDLE, b, s <= 10 ? YELLOW : WHITE);
     } else {
-        print(20, 8, "LEVEL", WHITE);
-        print_number(26, 8, g->level, 2, WHITE);
+        compose(b, "Level  ", g->level, 1);
+        print_centered(TIME_CENTER, TIME_MIDDLE, b, WHITE);
     }
     if (chain_left) {
         chain_left--;
-        print(1, 10, "CHAIN", YELLOW);
-        print_number(7, 10, chain_shown, 1, YELLOW);
+        compose(b, "Chain  ", chain_shown, 1);
+        print_centered(NEXT_X, 82, b, YELLOW);
     }
 }
 
@@ -491,34 +540,73 @@ static unsigned side_steps(void)
     return out;
 }
 
+enum { GO_ON, TO_TITLE, TO_LOADER };
+#ifdef NO_RETURN_TO_MENU
+enum { CHOICES = 2 };
+#else
+enum { CHOICES = 3 };
+#endif
+
 static int paused_menu(void)
 {
+    static const char *const lines[3] = { "Continue", "Title screen", "Return to menu" };
+    int at = GO_ON;
+
     music_pause(1);
     dark = 9;
-    box_open(8, 6, 14);
+    box_open(8, 6, 9 + 2 * CHOICES);
     for (;;) {
         clear_text();
         print_word(6, WORD_PAUSE);
-        print_centered(9, "START  GO ON", WHITE);
-        print_centered(12, "SELECT QUIT ", WHITE);
+        for (int i = 0; i < CHOICES; i++)
+            print(88, 77 + LINE * i, lines[i], i == at ? YELLOW : WHITE);
+        print(74, 77 + LINE * at, ">", YELLOW);
         show();
-        if (pressed & (KEY_START | KEY_SELECT)) {
-            int quit = pressed & KEY_SELECT;
+        if (pressed & (KEY_UP | KEY_DOWN)) {
+            at = (at + (pressed & KEY_DOWN ? 1 : CHOICES - 1)) % CHOICES;
+            effect_play(FX_CURSOR, 9);
+        }
+        if (pressed & (KEY_START | KEY_B))
+            at = GO_ON;
+        if (pressed & (KEY_START | KEY_B | KEY_A)) {
             dark = box.right = 0;
-            if (!quit)
+            if (at == GO_ON)
                 music_pause(0);
-            return quit;
+            return at;
         }
     }
 }
 
+/* An endless game counts even if it is given up, a timed one only if it is finished. */
+static int counts(int quit)
+{
+    return game.mode == MODE_ENDLESS || (!game.lost && !quit);
+}
+
+#ifndef NO_RETURN_TO_MENU
+static void leave(void)
+{
+    if (counts(1))
+        save_enter(game.mode, game.score, save.face);
+    save_store();
+    music_play(MUSIC_NONE);
+    for (fade = 1; fade < 16; fade++) {
+        draw_panel(&game);
+        draw_board(&game, 1);
+        show();
+    }
+    exit_to_loader();
+}
+#endif
+
 /* Returns the place in the list, or -1. */
 static int result(int quit)
 {
-    int counts = game.mode == MODE_ENDLESS || (!game.lost && !quit);
-    int place = counts ? save_enter(game.mode, game.score, save.face) : -1;
+    int place = counts(quit) ? save_enter(game.mode, game.score, save.face) : -1;
     int frames = 0;
+    char score[12];
 
+    compose(score, "", game.score, 1);
     save_store();
     music_play(place >= 0 ? MUSIC_RECORD : MUSIC_OVER);
     box_open(4, 4, 17);
@@ -527,16 +615,16 @@ static int result(int quit)
         clear_text();
         draw_board(&game, 1);
         print_word(4, game.lost || quit ? WORD_GAME_OVER : WORD_TIME_UP);
-        print_centered(7, "SCORE", WHITE);
-        print_number_centered(9, game.score, WHITE);
+        print_centered(120, 64, "Score", WHITE);
+        print_centered(120, 80, score, WHITE);
         if (place >= 0) {
             if (frames & 16)
                 print_word(12, place ? WORD_TOP_5 : WORD_NEW_RECORD);
-        } else if (!counts) {
-            print_centered(12, "ONLY FULL ROUNDS COUNT", WHITE);
+        } else if (!counts(quit)) {
+            print_centered(120, 104, "Only full rounds count", WHITE);
         }
         if (frames > 40)
-            print_centered(15, "PRESS A", WHITE);
+            print_centered(120, 128, "Press A", WHITE);
         frames++;
         show();
     }
@@ -581,6 +669,10 @@ static int play(void)
             break;
     }
     fade = 0;
+#ifndef NO_RETURN_TO_MENU
+    if (quit == TO_LOADER)
+        leave();
+#endif
     if (!quit) {
         music_play(MUSIC_NONE);
         effect_play(FX_LOSE, 9);
