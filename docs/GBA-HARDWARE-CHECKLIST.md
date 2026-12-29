@@ -10,8 +10,9 @@ GBA project (a person, or Claude in a new session) before a release.
 This file is released under CC0 1.0, like the rest of this repository's own
 code: copy it into any project.
 
-**Confirmed on real hardware:** the game starts from an EZ-Flash Omega, and
-"Return to menu" goes back to the Omega's menu (section 10). What else was
+**Confirmed on real hardware:** the game starts from an EZ-Flash Omega, its
+saves work (section 4), and "Return to menu" goes back to the Omega's menu
+(section 10). What else was
 tested, and what was not, is in the port's own
 [HARDWARE.md](../gba/puzzle-party-advance/HARDWARE.md).
 
