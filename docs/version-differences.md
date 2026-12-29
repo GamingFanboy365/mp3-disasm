@@ -37,6 +37,9 @@ All assets and messages are those of the USA release. Only code differs:
   the code nor its strings.
 - **Save defaults.** Function `0x800507C0` (USA `0x8004FCF0`) can set ten unlock
   flags where the USA release sets none.
+- **Save chip.** Without a 16 Kbit EEPROM the prototype starts and does not save. The
+  releases check the size too and hang on purpose, in an empty loop at `0x8000C2A8` (no
+  chip) or `0x8000C2C0` (a smaller one).
 - Of the overlays, only 103 differs: it repeats the A button check.
 
 ## Europe

@@ -30,13 +30,43 @@ every song exists in the bank that song names.
 ## SBF0: effects and voices
 
 A header at 40 gives the sample count, pointer block, wave data, effect scripts
-(1344) and curves (9). A sample entry is 16 bytes: envelope offset, sample
+(1344) and pitch curves (9). A sample entry is 16 bytes: envelope offset, sample
 rate, wave table offset, pan, volume. Envelopes and wave tables are libultra
 structures.
 
-**Not decoded:** the effect scripts are split into files but their commands are
-not understood. The curves look like (time, value) lists, probably pitch or
-volume shapes; that is inferred.
+### Effect scripts
+
+An effect starts with the number of its layers. From offset 8 each layer has 8 bytes:
+a mask and the offset of its script in the script block. All layers play at once.
+
+A script is a list of commands. The low 7 bits of a command byte are its number. If bit 7
+is clear, a wait follows the operands, as a variable-length number of ticks (60 per
+second). `sfx_channel_run_script` runs them through a table at `0x800A67E0` (USA).
+
+| Command | Operands | Effect |
+|---|---|---|
+| `00` | | end, or return from `04` |
+| `02` | count, s16 | loop: jump relative to this command |
+| `03`, `04` | u32 | jump; call |
+| `10`, `11` | s16 cents | key on; `11` key off, no operand |
+| `12`, `13` | u16 | choose a sample |
+| `14`, `15` | u8 | set, change volume |
+| `16`, `17` | u8 | set, change panning |
+| `19`, `1A` | s16 cents | set, change pitch |
+| `1B` | u8 | reverb mix |
+| `20` | shape, rate, u16 delay | vibrato: 1 sine, 2 triangle, 3 saw, 4 square, 5 random |
+| `21` | s16 cents | depth of the vibrato |
+| `22` | type, s16 cents, u16 ticks | slide to a pitch |
+| `23`, `24`, `25` | u8 + u16; s16; none | start, scale, stop a pitch curve |
+| `30`-`34` | u8, u8, u32, u32, u32 | volumes and times of the envelope |
+| `35` | u16 | sample rate |
+| `40`-`45` | 3, 3 or 5 bytes; none | random volume, panning, pitch: on, off |
+| `50`-`5A` | 1 or 3 bytes | variables |
+
+The nine curves are lists of (time, value) that command `23` plays as pitch.
+
+`gba/puzzle-pro/sound_from_rom.py` plays the scripts that the puzzle needs. It leaves out
+panning, reverb, slides, curves, random changes and variables.
 
 ## FXD0: reverb
 

@@ -10,3 +10,6 @@ __pycache__/
 *.pyc
 .splache
 include/
+*.gba
+*.sav
+build-fail/

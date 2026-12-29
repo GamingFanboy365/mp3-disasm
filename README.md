@@ -85,6 +85,22 @@ own and has `--help`:
 | `tools/extract_text.py` | all message banks, round-trippable |
 | `tools/extract_audio.py` | songs as MIDI, samples as WAV |
 
+## Mini-game ROMs
+
+```sh
+tools/make_minigame_rom.py rom.z64 --list
+tools/make_minigame_rom.py rom.z64 coconut-conk
+```
+
+makes a ROM that holds one mini-game and starts straight into it, out of your own
+ROM. [How it works](docs/minigame-roms.md). Nothing it writes may be shared.
+
+## Puzzle Party Pro on the GBA
+
+[`gba/puzzle-pro`](gba/puzzle-pro/README.md) is a new Game Boy Advance version of
+Mario's Puzzle Party Pro, with the five best scores on its title screen. It is written in
+C from what the disassembly shows, and takes graphics and sound from your own ROM.
+
 ## Documentation
 
 The [wiki](wiki/README.md) has an article for every item, character, duel partner,
@@ -97,6 +113,7 @@ board and mini-game. The pages below are about the formats and the code.
 - [Unused content](docs/unused.md) and [unused graphics and models](docs/unused-assets.md)
 - [Version differences](docs/version-differences.md), prototype included
 - [Emulator tests](docs/emulator-tests.md) of the debug menus, unused code and bugs
+- [Mini-game ROMs](docs/minigame-roms.md): each mini-game on its own, and what it uses
 - Formats: [sprites](docs/formats/sprite.md), [models](docs/formats/hmf.md),
   [motions](docs/formats/motion.md), [backgrounds](docs/formats/hvq.md),
   [text](docs/formats/text.md), [audio](docs/formats/audio.md),
@@ -109,6 +126,7 @@ config/<version>/   splat configuration and symbol names
 docs/               documentation of formats and code
 wiki/               articles about the game: items, characters, boards, mini-games
 tools/              build, extraction and analysis scripts
+gba/puzzle-pro/     Puzzle Party Pro for Game Boy Advance
 asm/ assets/ build/ generated from your ROM, never committed
 ```
 
