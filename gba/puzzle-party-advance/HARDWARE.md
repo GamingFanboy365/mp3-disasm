@@ -1,7 +1,8 @@
 # Running on a real GBA
 
 What a real GBA with a flash cart needs beyond an emulator, and where this game does
-it. **Nobody has tried it on a real GBA yet**: everything here was tested in mGBA only.
+it. On a real EZ-Flash Omega the game runs and "Return to menu" works. Everything else
+here was tested in mGBA only.
 
 ## 1. Cartridge header
 
@@ -87,8 +88,8 @@ The sequence is the one in EZ-Flash's published Omega kernel; the emulator Pocke
 leaves in the same way.
 
 *Test `loader`:* a pretended cartridge swaps the whole ROM for a small program after
-exactly these writes; that program starts and finds the hardware quiet. Whether a real
-EZ-Flash shows its menu has not been tried.
+exactly these writes; that program starts and finds the hardware quiet. A player has
+confirmed that it works on a real EZ-Flash Omega; an EZ-Flash IV has not been tried.
 
 ## Before a release
 
@@ -98,12 +99,12 @@ EZ-Flash shows its menu has not been tried.
 | mGBA, fresh start, full speed | passes |
 | Forced-failure build, Select at power-on | passes, slow timing used |
 | Save, power off, load; old and broken saves | passes |
-| Return to the menu | passes with a pretended EZ-Flash |
+| Return to the menu | passes with a pretended EZ-Flash, works on a real Omega |
 | Same source and ROM give the same file | yes |
 | A second compiler version | not tried, only GCC 13.2 |
 | VBA-M or another emulator | not tried |
 | The real BIOS | not tried, mGBA's replacement was used |
-| A real GBA | not tried |
+| Real hardware | starts from an EZ-Flash Omega; saves, sound and long play not reported yet |
 
 If it fails on hardware, these help to find out why: the GBA model, the flash cart and
 its firmware, which extras of its loader were on, whether the screen was white, frozen at
