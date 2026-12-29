@@ -9,9 +9,10 @@
 enum {
     FACE_TILES = 0x9600, BLANK_TILE = 0xA240, FONT_TILES = 0xA280,
     MAP_SCENE = 28, MAP_FACE = 29, MAP_TEXT = 30,
-    FONT_FIRST = (FONT_TILES - 0x8000) / 32
+    FONT_FIRST = (FONT_TILES - 0x8000) / 32,
+    WORD_FIRST = FONT_FIRST + sizeof font_tiles / 32
 };
-enum { WHITE, YELLOW, GREY };            /* text palettes */
+enum { WHITE, YELLOW, GREY, WORDS };     /* text palettes */
 enum { PAL_THWOMP = 7, PAL_DIGITS = 8, PAL_SHARDS = 9, PAL_ICONS = 8 };
 
 static const char *const names[8] = {
@@ -62,6 +63,16 @@ static void print_centered(int y, const char *s, int color)
     while (s[n])
         n++;
     print(15 - n / 2, y, s, color);
+}
+
+/* A word in the large letters: its first tile << 8 | its width, both in tiles. */
+static void print_word(int y, int word)
+{
+    int w = word & 255, t = WORD_FIRST + (word >> 8);
+    for (int i = 0; i < w; i++) {
+        text_map[y * 32 + 15 - w / 2 + i] = (t + i) | WORDS << 12;
+        text_map[y * 32 + 47 - w / 2 + i] = (t + i + WORD_ROW) | WORDS << 12;
+    }
 }
 
 static void print_number(int x, int y, unsigned v, int width, int color)
@@ -119,17 +130,10 @@ static void box_open(int column, int row, int end_row)
     box.bottom = end_row * 8 + 8;
 }
 
-/* The falling blocks of the title screen come out from under its lettering. */
-static int objects_below;
-
-static void show_windows(void)
+static void show_box(void)
 {
     if (!box.right) {
-        REG16(0x40) = 240;
-        REG16(0x44) = objects_below;
-        REG16(0x48) = 0x2F;
-        REG16(0x4A) = 0x3F;
-        DISPCNT = (DISPCNT & ~0x6000) | (objects_below ? 0x2000 : 0);
+        DISPCNT &= ~0x6000;
         return;
     }
     REG16(0x40) = (box.left + 2) << 8 | (box.right - 2);
@@ -152,7 +156,7 @@ static void show(void)
     copy(VRAM + MAP_TEXT * 0x400, text_map, sizeof text_map);
     BLDCNT = fade ? 0xFF : 0xFA;
     BLDY = fade ? fade : dark;
-    show_windows();
+    show_box();
     oam_n = 0;
     keys = ~KEYINPUT & 0x3FF;
     pressed = keys & ~before;
@@ -179,7 +183,7 @@ static void load_scene(const uint32_t *tiles, unsigned size, const uint16_t *map
     copy(PAL_OBJ, obj_pal, sizeof obj_pal);
     clear_text();
     copy(VRAM + MAP_TEXT * 0x400, text_map, sizeof text_map);
-    dark = box.right = objects_below = 0;
+    dark = box.right = 0;
 }
 
 static void fade_in(void)
@@ -194,8 +198,9 @@ static void fade_in(void)
 
 static void video_init(void)
 {
-    static const uint16_t text_pal[3][3] = {
-        { 0, 0x7FFF, 0x1C42 }, { 0, 0x1F7F, 0x1C42 }, { 0, 0x4E73, 0x1C42 }
+    /* letters, their shadow, their half-tones */
+    static const uint16_t text_pal[3][4] = {
+        { 0, 0x7FFF, 0x1C42, 0x5AD6 }, { 0, 0x1F7F, 0x1C42, 0x1E57 }, { 0, 0x4E73, 0x1C42, 0x3DCF }
     };
     /* no DMA with a fixed source: plain halfword writes are quick enough here */
     for (int i = 0; i < 0x400; i++) {
@@ -211,10 +216,12 @@ static void video_init(void)
     for (int i = 0; i < 256; i++)
         PAL_BG[i] = 0;
     for (int p = 0; p < 3; p++)
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 4; i++)
             PAL_BG[p * 16 + i] = text_pal[p][i];
     PAL_BG[0] = 0x75C7;                  /* the rim of the box; hidden elsewhere */
+    copy(PAL_BG + WORDS * 16, word_pal, sizeof word_pal);
     copy(VRAM + FONT_TILES / 2, font_tiles, sizeof font_tiles);
+    copy(VRAM + (FONT_TILES + sizeof font_tiles) / 2, word_tiles, sizeof word_tiles);
     copy(VRAM + 0x8000, obj_tiles, sizeof obj_tiles);
     BGCNT(0) = 0 | 2 << 2 | MAP_TEXT << 8;
     BGCNT(1) = 1 | 2 << 2 | 0x80 | MAP_FACE << 8;
@@ -233,6 +240,8 @@ static unsigned dice(void)
 static void draw_title(int mode, int face, int mark)
 {
     clear_text();
+    print_word(0, WORD_MARIOS);
+    print_word(2, WORD_TITLE);
     print(4, 5, mode == MODE_ENDLESS ? "<  ENDLESS  >" : "< 3 MINUTES >", YELLOW);
     for (int i = 0; i < PLACES; i++) {
         const Record *r = &save.top[mode][i];
@@ -267,7 +276,6 @@ static void title(int mark)
         rain[i].color = dice() % COLORS;
         rain[i].speed = 1 + (i * 5 & 1);
     }
-    objects_below = 38;
     music_play(MUSIC_TITLE);
     fade_in();
     while (leaving < 16) {
@@ -490,7 +498,7 @@ static int paused_menu(void)
     box_open(8, 6, 14);
     for (;;) {
         clear_text();
-        print_centered(6, "PAUSE", YELLOW);
+        print_word(6, WORD_PAUSE);
         print_centered(9, "START  GO ON", WHITE);
         print_centered(12, "SELECT QUIT ", WHITE);
         show();
@@ -518,12 +526,12 @@ static int result(int quit)
     while (frames < 40 || !(pressed & (KEY_A | KEY_START))) {
         clear_text();
         draw_board(&game, 1);
-        print_centered(4, game.lost || quit ? "GAME OVER" : "TIME UP!", YELLOW);
+        print_word(4, game.lost || quit ? WORD_GAME_OVER : WORD_TIME_UP);
         print_centered(7, "SCORE", WHITE);
         print_number_centered(9, game.score, WHITE);
         if (place >= 0) {
             if (frames & 16)
-                print_centered(12, place ? "TOP 5!" : "NEW RECORD!", YELLOW);
+                print_word(12, place ? WORD_TOP_5 : WORD_NEW_RECORD);
         } else if (!counts) {
             print_centered(12, "ONLY FULL ROUNDS COUNT", WHITE);
         }

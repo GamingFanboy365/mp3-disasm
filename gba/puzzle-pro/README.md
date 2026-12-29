@@ -65,6 +65,13 @@ They are those of the N64 code (overlay 31, `mg_marios_puzzle_party`):
 | `make_cartridge.py` | writes and checks the cartridge header |
 | `test/` | tests |
 
+The lettering is the N64 game's own: the headings are set from the letters and with the
+spacing of the explanation screen, the rest is the font of the messages. On the N64 the
+title is one line of 252 pixels. The GBA's screen has 240, so here it takes two.
+
+The background is scaled from 320 to 240 pixels and uses 128 colours, chosen so that the
+rainbow keeps its own.
+
 Songs and effects are played on the computer while building, with the note data and
 samples of the ROM, and stored as finished 8-bit recordings at 18157 Hz. The music
 therefore takes most of the space, and hardly any time while playing.

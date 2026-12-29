@@ -71,3 +71,22 @@ and [duel maps](../../wiki/gameplay/duel-rules.md).
 characters. Three u32 offsets (palettes, icons, glyphs), then RGBA5551 palettes,
 10x12 icons with 8 bits per pixel, and 10x12 glyphs with 4 bits per pixel, 60
 bytes each, starting at character `0x30`.
+
+### Large lettering
+
+Headings such as the title on the explanation screen, START or GAME OVER are made of
+sprites, one file per letter, in MainFS directory 12. `banner_text_create_scaled` sets
+them, `banner_char_load` finds the file:
+
+| Characters | Small, 16x16 | Large, 24x24 |
+|---|---|---|
+| A-Z | 0-25 | 63-88 |
+| symbols (`!` first, `?` third, `'` fifth) | 27- | 90- |
+| a-z | 37-62 | the small ones |
+| accented letters | 97-133 | the small ones |
+| 0-9, one frame each | 134 | 135 |
+
+The numbers are those of the USA, Europe and prototype ROMs. The Japanese one lacks file
+36, a comma, so everything after it is one lower. A small capital or digit takes 15
+pixels, a small letter 10, an apostrophe or space 8; a large capital takes 22, an
+apostrophe 12, a space 11.

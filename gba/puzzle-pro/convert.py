@@ -23,6 +23,9 @@ import sound_from_rom as snd                                        # noqa: E402
 PUZZLE = 64                              # directory of the puzzle's graphics
 FONT = 0, 44
 SONG_PUZZLE, SONG_TITLE, SONG_RECORD, SONG_OVER = 0x38, 0x10, 0x65, 0x6A
+BANNER = 12                              # directory of the large lettering
+WORDS = dict(MARIOS="Mario's", TITLE="Puzzle Party Pro", PAUSE="Pause", GAME_OVER="Game Over",
+             TIME_UP="Time Up!", NEW_RECORD="New Record!", TOP_5="Top 5!")
 CHARS = " !'+-.0123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz<>^~"
 
 # places on the screen; layout.h gets the ones that the game needs
@@ -45,13 +48,44 @@ FLAT = set()                             # colours of drawn parts, kept exactly
 
 
 def quantise_scene(im, colors):
-    """Like quantise, but the drawn parts keep their colours and get no dither."""
-    a = np.array(im)
+    """A picture in the 15-bit colours of the GBA, dithered.
+
+    Drawn parts keep their colours. The others are found by k-means, in which strong
+    colours count more: otherwise the wide sky takes them all from the thin rainbow.
+    """
+    a = np.array(im).astype(float)
+    ix = np.full(a.shape[:2], -1)
     flat = sorted(c for c in FLAT if (a == c).all(-1).any())
-    ix, pal = quantise(im, colors - len(flat))
+    n = colors - len(flat)
     for i, c in enumerate(flat):
-        ix[(a == c).all(-1)] = colors - len(flat) + i
-    return ix, np.vstack([pal, np.array(flat, np.uint8)])
+        ix[(a == c).all(-1)] = n + i
+    scale = np.sqrt([0.35, 0.45, 0.20])
+    px = a[ix < 0]
+    weight = 1 + 6 * (px.max(1) - px.min(1)) / 255
+    pal = np.array(im.quantize(n).getpalette()[:n * 3], float).reshape(-1, 3)
+    pal = np.vstack([pal, px[np.linspace(0, len(px) - 1, n - len(pal)).astype(int)]])
+    for _ in range(25):
+        near = (((px[:, None] - pal) * scale) ** 2).sum(-1).argmin(1)
+        total = np.bincount(near, weight, n)
+        for k in range(3):
+            mean = np.bincount(near, weight * px[:, k], n) / np.maximum(total, 1e-9)
+            pal[:, k] = np.where(total > 0, mean, pal[:, k])
+    pal = np.round(pal * 31 / 255) * 255 / 31
+    err = np.zeros((a.shape[0] + 1, a.shape[1] + 2, 3))
+    for y in range(a.shape[0]):
+        step = 1 if y % 2 == 0 else -1
+        for x in range(a.shape[1])[::step]:
+            if ix[y, x] >= 0:
+                continue
+            want = a[y, x] + 0.7 * err[y, x + 1]
+            i = (((pal - want) * scale) ** 2).sum(1).argmin()
+            ix[y, x] = i
+            e = np.clip(want - pal[i], -24, 24)
+            err[y, x + 1 + step] += e * 7 / 16
+            err[y + 1, x + 1 - step] += e * 3 / 16
+            err[y + 1, x + 1] += e * 5 / 16
+            err[y + 1, x + 1 + step] += e / 16
+    return ix, np.vstack([pal, np.array(flat, float).reshape(-1, 3)])
 
 
 def quantise(im, colors, dither=True):
@@ -95,42 +129,51 @@ class Art:
         start = int.from_bytes(b[8:12], "big")
         raw = np.frombuffer(b, np.uint8, offset=start)
         raw = raw[:len(raw) // 60 * 60].reshape(-1, 12, 5)
-        self.glyphs = np.stack([raw >> 4, raw & 15], -1).reshape(-1, 12, 10) >= 8
+        self.glyphs = np.stack([raw >> 4, raw & 15], -1).reshape(-1, 12, 10)
+        # the Japanese ROM lacks the comma before the small letters
+        self.small = BANNER, 36 if rom.version == "jp" else 37
 
     def sprite(self, d, i, frame=0):
         s = sprite.parse(self.fs[d][i].read())
         return Image.fromarray(s.frames[frame].image)
 
     def glyph(self, ch):
-        own = {"<": ["...#", "..##", ".###", "####", ".###", "..##", "...#"],
-               "!": ["##", "##", "##", "##", "..", "##", "##"],
-               ".": ["##", "##"],
-               "^": ["...#...", "..###..", ".#####.", "#######"]}
-        g = np.zeros((12, 10), bool)
-        if ch in "<>!.^~":
-            a = np.array([[c == "#" for c in r] for r in own[{">": "<", "~": "^"}.get(ch, ch)]])
-            a = a[:, ::-1] if ch == ">" else a[::-1] if ch == "~" else a
-            g[11 - len(a):11, 1:1 + a.shape[1]] = a
-        elif ch.isalnum():
-            g = self.glyphs[ord(ch) - 0x30]
-        elif ch in "+-:'":
-            a = {"+": ["..#..", "..#..", "#####", "..#..", "..#.."], "-": ["####"],
-                 ":": ["##", "##", "..", "##", "##"], "'": ["##", "##", ".#"]}[ch]
-            a = np.array([[c == "#" for c in r] for r in a])
-            y = {"+": 5, "-": 7, ":": 5, "'": 3}[ch]
-            g[y:y + a.shape[0], 1:1 + a.shape[1]] = a
+        """A character of the message font: 0, 8 (half) or 15."""
+        codes = {"!": 0xC2, "'": 0x5C, "+": 0x3C, "-": 0x3D, ".": 0x85, ":": 0x7B,
+                 "~": 0xFF, "^": 0xFF, "<": 0xFF, ">": 0xFF}
+        if ch == " ":
+            return np.zeros((12, 10), np.uint8)
+        g = self.glyphs[codes.get(ch, ord(ch)) - 0x30]
+        if ch in "^<>":                  # the font has only the arrow down
+            ys, xs = np.nonzero(g)
+            a = g[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            a = a[::-1] if ch == "^" else a.T[:, ::-1] if ch == "<" else a.T
+            g = np.zeros_like(g)
+            y = (12 - a.shape[0]) // 2
+            g[y:y + a.shape[0], :a.shape[1]] = a
         return g
 
-    def text(self, s, scale=1, gap=1):
-        """The text as a mask, letters set close together."""
-        parts = []
-        for ch in s:
-            g = self.glyph(ch)
-            cols = np.nonzero(g.any(0))[0]
-            parts.append(g[:, cols[0]:cols[-1] + 1] if len(cols) else np.zeros((12, 3), bool))
-            parts.append(np.zeros((12, gap), bool))
-        m = np.hstack(parts[:-1])
-        return m.repeat(scale, 0).repeat(scale, 1)
+    def banner(self, text):
+        """Lettering as banner_text_create sets it, with the same spacing."""
+        parts, x = [], 0
+        for ch in text:
+            if ch == " ":
+                x += 8
+                continue
+            if ch.isupper():
+                im, step = self.sprite(BANNER, ord(ch) - ord("A")), 15
+            elif ch.islower():
+                im, step = self.sprite(BANNER, self.small[1] + ord(ch) - ord("a")), 10
+            elif ch.isdigit():
+                im, step = self.sprite(BANNER, self.small[1] + 97, int(ch)), 15
+            else:
+                im, step = self.sprite(BANNER, 26 + {"!": 1, "'": 5}[ch]), {"!": 15, "'": 8}[ch]
+            parts.append((im.convert("RGBA"), x))
+            x += step
+        out = Image.new("RGBA", (parts[-1][1] + 16, 16))
+        for im, x in parts:
+            out.alpha_composite(im, (x, 0))
+        return out.crop(out.getbbox()[:1] + (0,) + out.getbbox()[2:3] + (16,))
 
 
 def grow(m, n=1):
@@ -147,13 +190,6 @@ def stamp(im, mask, x, y, color):
     FLAT.add(color)
     im.paste(Image.new("RGB", (mask.shape[1], mask.shape[0]), color), (x, y),
              Image.fromarray(mask.astype(np.uint8) * 255))
-
-
-def label(im, art, s, x, y, color, edge=(24, 24, 72), scale=1, width=1):
-    m = art.text(s, scale)
-    stamp(im, grow(m, width), x - width, y - width, edge)
-    stamp(im, m, x, y, color)
-    return m.shape[1]
 
 
 def panel(im, box, inside, alpha, rim=(56, 112, 232), light=(168, 208, 255), r=7):
@@ -196,7 +232,8 @@ def scene_game(art):
     dark = Image.new("RGBA", grid.size, (24, 28, 56, 255))
     im.paste(Image.blend(dark, grid, 0.55).convert("RGB"), (x, y))
     panel(im, NEXT_BOX, (24, 28, 56), 0.85)
-    label(im, art, "NEXT", 24, 4, (255, 224, 64))
+    word = art.banner("Next")
+    im.paste(word, ((NEXT_BOX[0] + NEXT_BOX[2] + 1 - word.width) // 2, 1), word)
     panel(im, SCORE_BOX, (8, 72, 40), 0.9)
     crown = np.array([[c == "#" for c in r] for r in CROWN])
     stamp(im, grow(crown), SCORE_BOX[0] + 9, SCORE_BOX[1] + 9, (96, 56, 0))
@@ -207,29 +244,6 @@ def scene_game(art):
 
 def scene_title(art):
     im = scene_sky(art)
-    label(im, art, "MARIO'S", 22, 1, (255, 255, 255), (32, 32, 96))
-    colors = [(248, 64, 48), (72, 144, 255), (255, 216, 40), (64, 208, 72)]
-    x = 20
-    for word in ("PUZZLE", "PARTY"):
-        for ch in word:
-            m = art.text(ch, 2)
-            stamp(im, grow(m, 2), x, 12, (24, 24, 80))
-            x += m.shape[1] + 3
-        x += 8
-    x, k = 20, 0
-    for word in ("PUZZLE", "PARTY"):
-        for ch in word:
-            m = art.text(ch, 2)
-            stamp(im, m, x + 2, 14, colors[k % 4])
-            shine = m.copy()
-            shine[1:] &= ~m[:-1]
-            stamp(im, shine, x + 2, 14, (255, 255, 255))
-            x += m.shape[1] + 3
-            k += 1
-        x += 8
-    m = art.text("PRO", 2, 2)
-    stamp(im, grow(m, 2), x, 12, (128, 16, 16))
-    stamp(im, m, x + 2, 14, (255, 240, 96))
     panel(im, LIST_BOX, (16, 24, 72), 0.85)
     return im
 
@@ -287,19 +301,37 @@ def graphics(art, out):
 
     font = []
     for ch in CHARS:
-        m = np.zeros((16, 8), bool)
+        m = np.zeros((16, 8), np.uint8)
         g = art.glyph(ch)
         cols = np.nonzero(g.any(0))[0]
         if len(cols):
             g = g[:, cols[0]:cols[-1] + 1]
+            g = g[:, (g.shape[1] - 8 + 1) // 2:][:, :8] if g.shape[1] > 8 else g
             x = (8 - g.shape[1]) // 2
-            m[2:14, x:x + g.shape[1]] = g[:, :8]
-        edge = np.zeros_like(m)
-        edge[1:, 1:] |= m[:-1, :-1]
-        edge[1:] |= m[:-1]
-        edge[:, 1:] |= m[:, :-1]
-        font.append(tiles(np.where(m, 1, np.where(edge, 2, 0)), 4))
+            m[2:14, x:x + g.shape[1]] = g
+        edge = np.zeros(m.shape, bool)
+        edge[1:, 1:] |= m[:-1, :-1] > 0
+        edge[1:] |= m[:-1] > 0
+        edge[:, 1:] |= m[:, :-1] > 0
+        font.append(tiles(np.select([m > 8, m > 0, edge], [1, 3, 2]), 4))
     out.add("font_tiles", b"".join(font))
+
+    # words in large letters: an even number of tiles wide, the word in the middle
+    strips = []
+    for text in WORDS.values():
+        im = art.banner(text)
+        w = -(-im.width // 16) * 16
+        strips.append(pad(im, w, 16, (w - im.width) // 2))
+    row = Image.new("RGBA", (sum(im.width for im in strips), 16))
+    x = 0
+    for name, im in zip(WORDS, strips):
+        out.define("WORD_%s" % name, x // 8 << 8 | im.width // 8)
+        row.paste(im, (x, 0))
+        x += im.width
+    ix, pal = with_holes(row, 15)
+    out.add("word_tiles", tiles(ix, 4))
+    out.define("WORD_ROW", row.width // 8)
+    out.add("word_pal", rgb555(pal), "uint16_t")
 
     # objects, in the order of the tile numbers in layout.h
     obj, pals, number = [], [], 0
