@@ -205,6 +205,29 @@ static void situations(void)
     drop(Y, G, 1);
     SAME(g.x, 0);
 
+    for (int mode = 0; mode < MODES; mode++)     /* only the speed mode gets faster */
+        for (int level = 1; level <= 12; level++) {
+            int up = mode != MODE_SPEED ? 0 : level > 9 ? 8 : level - 1;
+            empty(mode);
+            g.phase = PHASE_PIECE;
+            g.y = 16 * HALF;
+            g.level = level;
+            for (int i = 0; i < 10; i++)
+                game_tick(&g, 0, 0);
+            assert(16 * HALF - g.y == 20 + 5 * up);
+        }
+    empty(MODE_SPEED);                   /* at top speed there is time for two columns */
+    g.level = 20;
+    for (int c = 1; c <= COLS; c++)
+        column(c, c & 1 ? "WKRBY" : "KRBYW");
+    g.piece = (Piece){ 4, 5 };
+    g.phase = PHASE_PIECE;
+    g.x = g.old_x = g.goal_x = CELL;
+    g.y = g.old_y = 16 * HALF;
+    while (g.phase == PHASE_PIECE)
+        game_tick(&g, IN_RIGHT, 0);
+    SAME(column_height(&g, 4), 15);
+
     game_start(&g, MODE_TIMED, 5);       /* three minutes */
     g.time = 3;
     game_tick(&g, 0, 0);
@@ -227,7 +250,7 @@ int main(int argc, char **argv)
     srand(first + 1);
     for (int n = first; n < first + games; n++) {
         int phase = -1, t = 0;
-        game_start(&g, n & 1 ? MODE_TIMED : MODE_ENDLESS, n * 7919u);
+        game_start(&g, n % MODES, n * 7919u);
         while (g.phase != PHASE_OVER && t < 200000) {
             unsigned held = rand() & 7 & rand(), taps = rand() % 6 ? 0 : IN_ROTATE;
             if (rand() % 12 == 0)

@@ -34,7 +34,8 @@ other. SRAM is read and written byte by byte, at 8 wait cycles. Two copies are k
 with a checksum, so a save cut short by a power loss or a snapshot of the loader leaves
 one good copy. Records are written on the result screen, where nothing depends on time.
 
-*Tests `records`, `bad_saves`:* power off and on; empty, 0xFF, random and damaged saves.
+*Tests `records`, `bad_saves`, `old_save`:* power off and on; empty, 0xFF, random and
+damaged saves; a save of version 1, which had no list for Speed Up.
 
 ## 5. Memory
 

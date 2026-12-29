@@ -295,6 +295,12 @@ enum { LINE = 16, LIST_MIDDLE = (LIST_Y + LIST_BOTTOM + 1) / 2, NAME_X = 190 };
 /* The line with the mode and the five places, in the middle of their box. */
 static int list_line(int n) { return LIST_MIDDLE - 5 * LINE / 2 + n * LINE; }
 
+static const char *const mode_names[MODES] = { "Endless", "3 Minutes", "Speed Up" };
+/* On the title they stand in the order Endless, Speed Up, 3 Minutes. */
+static const uint8_t mode_after[MODES] = { MODE_SPEED, MODE_ENDLESS, MODE_TIMED };
+static const uint8_t mode_before[MODES] = { MODE_TIMED, MODE_SPEED, MODE_ENDLESS };
+_Static_assert(sizeof save.top / sizeof save.top[0] == MODES, "a list for every mode");
+
 static void draw_title(int mode, int face, int mark)
 {
     int middle = (LIST_X + LIST_RIGHT + 1) / 2, y = list_line(0);
@@ -303,7 +309,7 @@ static void draw_title(int mode, int face, int mark)
     clear_text();
     print_word(0, WORD_TITLE_1);
     print_word(2, WORD_TITLE_2);
-    print_centered(middle, y, mode == MODE_ENDLESS ? "Endless" : "3 Minutes", YELLOW);
+    print_centered(middle, y, mode_names[mode], YELLOW);
     print(LIST_X + 14, y, "<", YELLOW);
     print(LIST_RIGHT - 20, y, ">", YELLOW);
     for (int i = 0; i < PLACES; i++) {
@@ -334,7 +340,7 @@ static void title(int mark)
     fade_in();
     while (leaving < 16) {
         int start = leaving ? leaving & 2 : (blink++ & 63) < 44;
-        int now = save.mode | save.face << 1 | (mark + 1) << 4 | !!start << 7;
+        int now = save.mode | save.face << 2 | (mark + 1) << 5 | !!start << 8;
         if (now != shown)                /* all that text takes most of a frame */
             draw_title(save.mode, save.face, mark);
         if (now != shown && start)
@@ -348,7 +354,7 @@ static void title(int mark)
         if (leaving)
             continue;
         if (pressed & (KEY_LEFT | KEY_RIGHT)) {
-            save.mode ^= 1;
+            save.mode = (pressed & KEY_RIGHT ? mode_after : mode_before)[save.mode];
             mark = -1;
             effect_play(FX_CURSOR, 0);
         }
@@ -580,7 +586,7 @@ static int paused_menu(void)
 /* An endless game counts even if it is given up, a timed one only if it is finished. */
 static int counts(int quit)
 {
-    return game.mode == MODE_ENDLESS || (!game.lost && !quit);
+    return game.mode != MODE_TIMED || (!game.lost && !quit);
 }
 
 #ifndef NO_RETURN_TO_MENU

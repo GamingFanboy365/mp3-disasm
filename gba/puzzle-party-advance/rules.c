@@ -47,7 +47,17 @@ static int count_blocks(const Game *g, int c)
     return n;
 }
 
-enum { SLOW = 2, HELD = 7, DROP = 14 };     /* pixels per tick; it never gets faster */
+enum { SLOW = 2, HELD = 7, DROP = 14 };     /* pixels per tick */
+
+/* The fall of a piece that is left alone. On the N64 it never gets faster. In the
+ * speed mode it gains half a pixel per level, up to 6 pixels at level 9. */
+static int own_speed(const Game *g)
+{
+    int more = g->mode == MODE_SPEED ? g->level - 1 : 0;
+    if (more > 8)
+        more = 8;
+    return SLOW + ((more + (g->ticks & 1)) >> 1);
+}
 
 /* ---- pieces ---------------------------------------------------------------- */
 
@@ -389,7 +399,7 @@ static void steer(Game *g, unsigned held, int wide)
 
 static void piece_tick(Game *g, unsigned held, unsigned pressed)
 {
-    int speed = g->dropping ? DROP : held & IN_DOWN ? HELD : SLOW;
+    int speed = g->dropping ? DROP : held & IN_DOWN ? HELD : own_speed(g);
 
     if (pressed & IN_ROTATE && !g->dropping) {
         int8_t t = g->piece.a;
@@ -468,7 +478,7 @@ static void after_crush(Game *g)
 
 static void thwomp_tick(Game *g, unsigned held, unsigned pressed)
 {
-    int speed = g->thwomp_again ? HELD : g->dropping ? DROP : held & IN_DOWN ? HELD : SLOW;
+    int speed = g->thwomp_again ? HELD : g->dropping ? DROP : held & IN_DOWN ? HELD : own_speed(g);
     if (!g->thwomp_again)
         steer(g, held, 1);
     if (move_down(g, speed, 1) && !g->dir) {

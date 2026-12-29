@@ -25,7 +25,8 @@ enum {
 
 enum { EMPTY, LOWER, UPPER, SQUASHED, WALL };     /* what a half row holds */
 
-enum { MODE_ENDLESS, MODE_TIMED, MODES };
+/* MODE_SPEED is not in the N64 game: endless, but the pieces fall faster and faster. */
+enum { MODE_ENDLESS, MODE_TIMED, MODE_SPEED, MODES };
 
 enum {
     PHASE_DEAL,           /* the next piece moves to the board */

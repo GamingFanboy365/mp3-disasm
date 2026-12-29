@@ -3,14 +3,16 @@
  * bus: every access here is one byte wide. */
 #include "hw.h"
 
-enum { MAGIC = 0x50, VERSION = 1, COPY_SPACE = 128 };
-enum { BODY = 2 + 2 * PLACES * 4, SIZE = 4 + BODY };
+Save save;
+
+enum { MAGIC = 0x50, VERSION = 2, COPY_SPACE = 128 };
+enum { LISTS = sizeof save.top / sizeof save.top[0], LIST = PLACES * 4 };
+enum { SIZE = 4 + 2 + LISTS * LIST };
+_Static_assert((int)SIZE <= (int)COPY_SPACE, "the two copies overlap");
 
 /* Flash carts look for this text to choose the kind of save memory. */
 __attribute__((section(".save_marker"), aligned(4), used))
 const char save_marker[12] = "SRAM_V113";
-
-Save save;
 
 static void pack(uint8_t *b)
 {
@@ -20,7 +22,7 @@ static void pack(uint8_t *b)
     b[1] = VERSION;
     *p++ = save.face;
     *p++ = save.mode;
-    for (int m = 0; m < 2; m++)
+    for (int m = 0; m < LISTS; m++)
         for (int i = 0; i < PLACES; i++) {
             const Record *r = &save.top[m][i];
             *p++ = r->score;
@@ -28,25 +30,30 @@ static void pack(uint8_t *b)
             *p++ = r->score >> 16;
             *p++ = r->face;
         }
-    for (int i = 0; i < BODY; i++)
-        sum = (sum << 1 | sum >> 15) ^ b[4 + i];
+    for (int i = 4; i < SIZE; i++)
+        sum = (sum << 1 | sum >> 15) ^ b[i];
     b[2] = sum;
     b[3] = sum >> 8;
 }
 
+/* Version 1 had two lists. They come first in version 2, so both are read here. */
 static int unpack(const uint8_t *b)
 {
     const uint8_t *p = b + 4;
     uint16_t sum = 0x1234;
-    if (b[0] != MAGIC || b[1] != VERSION)
+    int lists = b[1] == 1 ? 2 : LISTS;
+    if (b[0] != MAGIC || b[1] < 1 || b[1] > VERSION)
         return 0;
-    for (int i = 0; i < BODY; i++)
+    for (int i = 0; i < 2 + lists * LIST; i++)
         sum = (sum << 1 | sum >> 15) ^ p[i];
     if (b[2] != (sum & 255) || b[3] != sum >> 8)
         return 0;
+    save = (Save){ 0 };
     save.face = *p++ & 7;
-    save.mode = *p++ & 1;
-    for (int m = 0; m < 2; m++)
+    save.mode = *p++;
+    if (save.mode >= lists)
+        save.mode = 0;
+    for (int m = 0; m < lists; m++)
         for (int i = 0; i < PLACES; i++) {
             Record *r = &save.top[m][i];
             r->score = p[0] | p[1] << 8 | p[2] << 16;

@@ -53,7 +53,7 @@ void effect_play(int which, int priority);
 enum { PLACES = 5 };
 typedef struct { uint32_t score; uint8_t face; } Record;
 typedef struct {
-    Record top[2][PLACES];               /* [mode][place] */
+    Record top[3][PLACES];               /* [mode][place] */
     uint8_t face, mode;                  /* last choice on the title screen */
 } Save;
 extern Save save;

@@ -22,6 +22,7 @@ import make_cartridge                                               # noqa: E402
 
 FAST, SAFE = 0x4317, 0x0003
 WAITCNT, SRAM = 0x04000204, 0x0E000000
+MODE_KEY = {1: "LEFT", 2: "RIGHT"}          # from Endless on the title screen
 BUILD, FAILING, NO_MENU = "build", "build-fail", "build-no-menu"
 
 
@@ -125,7 +126,7 @@ def test_records():
 def test_timed():
     g = Gba(BUILD, temp())
     g.run(60)
-    g.tap("RIGHT")
+    g.tap(MODE_KEY[1])
     begin(g)
     assert bot.read(g).mode == 1
     lose(g, 50)
@@ -149,11 +150,11 @@ def test_timed():
 
 def test_quit():
     out = []
-    for mode in (0, 1):
+    for mode in range(3):
         g = Gba(BUILD, temp())
         g.run(60)
         if mode:
-            g.tap("RIGHT")
+            g.tap(MODE_KEY[mode])
         begin(g)
         bot.poke(g, "score", 33)
         g.tap("START")
@@ -170,8 +171,8 @@ def test_quit():
         g.tap("A")
         g.run(60)
         out.append(table(g, mode)[0][0])
-    assert out == [33, 0], out
-    return "pause stops the clock; quitting counts in the endless game only"
+    assert out == [33, 0, 33], out
+    return "pause stops the clock; quitting counts in the endless modes only"
 
 
 def test_bad_saves():
@@ -197,6 +198,29 @@ def test_bad_saves():
         got = table(g)[0][0]
         assert got == want, "%s: best %d" % (name, got)
     return "empty, 0xFF, random and damaged saves all start; the second copy rescues the first"
+
+
+def test_old_save():
+    """A save of the first version, with two lists instead of three."""
+    lists = [[(500, 3), (300, 1), (20, 6), (0, 0), (0, 0)], [(410, 7)] + [(0, 0)] * 4]
+    body = bytes([5, 1]) + b"".join(s.to_bytes(3, "little") + bytes([f]) for t in lists for s, f in t)
+    n = 0x1234
+    for x in body:
+        n = (n << 1 & 0xFFFF | n >> 15) ^ x
+    copy = (bytes([0x50, 1]) + n.to_bytes(2, "little") + body).ljust(128, b"\xff")
+    sav = temp(data=(copy * 2).ljust(32768, b"\xff"))
+    for again in range(2):
+        g = Gba(BUILD, sav)
+        g.run(60)
+        assert [table(g, m) for m in (0, 1)] == lists, "round %d" % again
+        assert table(g, 2)[0][0] == (77 if again else 0)
+        if not again:
+            g.tap(MODE_KEY[1])           # it starts on "3 Minutes", the last choice
+            begin(g)
+            assert bot.read(g).mode == 2
+            lose(g, 77)
+        g.close()
+    return "both old lists are kept, the new one starts empty and is saved beside them"
 
 
 def test_dirty_start():
@@ -310,7 +334,7 @@ def test_random_keys():
                 continue
             assert n - 2 <= now - before <= n + 1, "stopped, seed %d" % seed
         assert 0 <= bot.read(g).phase <= bot.OVER and g.picture().std() > 5
-        for mode in (0, 1):
+        for mode in range(3):
             top = [s for s, _ in table(g, mode)]
             assert top == sorted(top, reverse=True) and all(0 <= s <= 99999 for s in top)
     return "%d frames of random keys, nothing stopped, %d restarts from the menu" % (frames, restarts)
@@ -339,7 +363,7 @@ def test_full_screens():
     g = Gba(BUILD, temp())
     g.run(60)
     a = g.sym["save"]
-    for i in range(10):
+    for i in range(15):
         g.w32(a + 8 * i, 99999)
         g.w8(a + 8 * i + 4, 6)
     g.tap("UP")
@@ -373,7 +397,7 @@ def test_loader():
         g.lib.gba_fake_loader(g.core)
         g.run(60)
         if mode:
-            g.tap("RIGHT")
+            g.tap(MODE_KEY[mode])
         begin(g)
         bot.poke(g, "score", 44)
         g.tap("START")

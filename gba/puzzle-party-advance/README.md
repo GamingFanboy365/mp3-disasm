@@ -8,6 +8,8 @@ this folder, except for the boot logo that every GBA cartridge must contain.
 
 - **Title screen** with the five best scores of each mode and who set them.
 - **Endless** goes on until the board is full; every score counts.
+- **Speed Up** is Endless with pieces that fall faster on every level, up to three times as
+  fast from level 9 on. The N64 game has nothing like it.
 - **3 Minutes** is the mode of the N64 game. As there, a round counts only if you last
   until the time is up.
 - Records, the last character and the last mode are saved on the cartridge.
@@ -38,7 +40,7 @@ the same file; with the Japanese one the lettering differs a little.
 
 The pause menu has **Continue**, **Title screen** and **Return to menu**. The last one goes
 back to the menu of an EZ-Flash IV or Omega; elsewhere it starts the game anew. Either way
-out of an endless game keeps its score.
+out of Endless or Speed Up keeps its score.
 
 For other cartridges and for emulators, `make MENU=no ROM=...` makes a build without that
 line: `build-no-menu/puzzle-party-advance.gba`. Both builds use the same save file.
@@ -57,7 +59,15 @@ They are those of the N64 code (overlay 31, `mg_marios_puzzle_party`):
   higher one down to the other, which leaves flat blocks.
 - At 100, 200, 300… points garbage falls: 4, 5, 6, 7 and then always 8 blocks. It
   vanishes when something beside it does, for no points.
-- The game is lost when the next pair has no room. It never gets faster, only fuller.
+- The game is lost when the next pair has no room. It never gets faster, only fuller,
+  except in Speed Up: there the fall gains 15 pixels a second per level, which is every
+  100 points, from 60 up to 180.
+
+## Saves
+
+The records are in ordinary 32 KB SRAM, so the save file is a plain `.sav` that emulators
+and flash carts can exchange. It must have the same name as the game. Saves from before
+Speed Up existed are read and keep their two lists.
 
 ## Files
 
